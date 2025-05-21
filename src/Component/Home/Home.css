@@ -1,0 +1,43 @@
+.Home .home_content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 20px;
+}
+.Home .home_content .items {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  max-width: 530px;
+  min-width: 250px;
+  justify-content: center;
+  gap: 8px;
+}
+.Home .home_content .items .offerScale {
+  transform: scale(1);
+}
+.Home .home_content .items .offerScale:hover img {
+  filter: blur(10px);
+}
+.Home .home_content .items .offerScale:hover .cart {
+  background-color: #33334d;
+}
+.Home .home_content .items .offerScale:hover .cart .StartOffer {
+  opacity: 1;
+}
+.Home .home_content .items .home_content_item {
+  transform: scale(0.8);
+}
+.Home .home_content .items .home_content_item:hover img {
+  filter: blur(10px);
+}
+.Home .home_content .items .home_content_item:hover .cart {
+  background-color: #33334d;
+}
+.Home .home_content .items .home_content_item:hover .cart .StartOffer {
+  opacity: 1;
+}
+.Home .home_content .home_content_signup {
+  flex: 1;
+}/*# sourceMappingURL=Home.css.map */

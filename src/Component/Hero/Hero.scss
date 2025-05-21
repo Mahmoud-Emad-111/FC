@@ -1,0 +1,57 @@
+.hero{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 70vh;
+    
+    color: white;
+    .hero_image{
+        position: absolute;
+        z-index: -1;
+        background: url('../../Assets/home.png')  ;
+        opacity: .1;
+        height: 300px;
+        -webkit-background-size: 190%;
+        background-size: 190%;
+        left: 0px;
+        right: 0px;
+        top: 110px;
+        pointer-events: none;
+        -webkit-transform: rotate(-5deg);
+        -moz-transform: rotate(-5deg);
+        -ms-transform: rotate(-5deg);
+        transform: rotate(-5deg);
+        transform-origin: 18px center;
+        background-color: red;
+        background-size:contain;
+        width: 100vw;
+        &::after{
+                content: '';
+    position: absolute;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    height: 320px;
+    background: linear-gradient(to bottom, transparent, #141524);
+        }
+    }
+    h1{
+        max-width: 75%;
+        span{
+            color: var(--btn-color);
+        }
+
+    }
+    .hero_text{
+        margin-top: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--text-color);
+        span{
+            color: white;
+        }
+    }
+    
+}

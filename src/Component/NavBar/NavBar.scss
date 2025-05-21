@@ -1,0 +1,87 @@
+.navbar{
+    display: flex;
+    align-items: center;
+    text-transform: capitalize;
+    justify-content: space-between;
+    min-height: 66px;
+    max-height: 66px;
+    height: 66px;
+    overflow-y: hidden;
+   
+    padding-left: 1rem;
+    background: #1d1e30fa;
+      a{
+            display: flex;
+            align-items: center;
+
+        }
+    .logo{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        a{
+            
+            color:#7d7d9e ;
+            font-size: 16px;
+            font-weight: bold;
+            gap: 5px;
+        }
+        h1{
+            font-style: italic;
+            margin: 0px;
+            margin-right: 40px;
+            span{
+                color: var(--btn-color);
+            }
+            position: relative;
+            &::after{
+                content: '';
+                position: absolute;
+                height: 151%;
+                width: 1px;
+                background-color:#7d7d9e;
+                top: -11px;
+                right: -20px;
+            }
+        }
+    }
+    .btn_auth{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: 1rem;
+        button{
+            transition-duration: 0.3s;
+            cursor: pointer;
+            color: white;
+            font-weight: 600;
+            padding: 0.8em 2em;
+            height: 40px;
+            font-size: 15px;
+            border-radius: 5px;
+                display: flex;
+                  align-items: center;
+            svg{
+                font-size: 14px;
+                margin-right: 5px;
+            }
+            &:first-of-type{
+                margin-right: 10px;
+                border: 1px solid #7d7d9e;
+                background-color: #7d7d9e36;
+                &:hover{
+                    background-color:#24242d;
+                }
+            }
+            &:last-of-type{
+                margin-right: 10px;
+                border: 1px solid var(--btn-color);
+                background-color: var(--btn-color);
+                color: black;
+            
+            }
+        }
+    }
+
+}

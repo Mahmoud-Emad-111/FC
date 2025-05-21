@@ -1,0 +1,130 @@
+.SingnUpHero .container {
+  background-color: #1d1e30;
+  color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+.SingnUpHero .title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.SingnUpHero .inputWrapper {
+  position: relative;
+  margin-bottom: 1rem;
+}
+.SingnUpHero .inputIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c7293;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.SingnUpHero .inputIcon svg {
+  width: 20px;
+  height: 20px;
+}
+.SingnUpHero .input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 2.5rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #2d2e3d;
+  color: #a9b1d6;
+  font-size: 1rem;
+}
+.SingnUpHero .input::-moz-placeholder {
+  color: #6c7293;
+}
+.SingnUpHero .input::placeholder {
+  color: #6c7293;
+}
+.SingnUpHero .input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+.SingnUpHero .primaryButton {
+  width: 100%;
+  padding: 0.875rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #00e389;
+  color: #000;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.SingnUpHero .primaryButton:hover {
+  background-color: #00cc7a;
+}
+.SingnUpHero .divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1rem 0;
+}
+.SingnUpHero .divider::before,
+.SingnUpHero .divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #3a3c4e;
+}
+.SingnUpHero .divider span {
+  padding: 0 1rem;
+  color: #6c7293;
+  font-size: 0.875rem;
+}
+.SingnUpHero .googleButton,
+.SingnUpHero .facebookButton {
+  width: 100%;
+  padding: 0.875rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s;
+}
+.SingnUpHero .googleButton svg,
+.SingnUpHero .facebookButton svg {
+  width: 20px;
+  height: 20px;
+}
+.SingnUpHero .googleButton {
+  background-color: white;
+  color: #000;
+}
+.SingnUpHero .googleButton:hover {
+  background-color: #f2f2f2;
+}
+.SingnUpHero .googleButton svg {
+  color: #4285f4;
+}
+.SingnUpHero .facebookButton {
+  background-color: #1877f2;
+  color: white;
+}
+.SingnUpHero .facebookButton:hover {
+  background-color: #166fe5;
+}
+.SingnUpHero .counter {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #6c7293;
+}/*# sourceMappingURL=SingnUpHero.css.map */

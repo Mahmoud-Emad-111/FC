@@ -1,0 +1,82 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  text-transform: capitalize;
+  justify-content: space-between;
+  min-height: 66px;
+  max-height: 66px;
+  height: 66px;
+  overflow-y: hidden;
+  padding-left: 1rem;
+  background: rgba(29, 30, 48, 0.9803921569);
+}
+.navbar a {
+  display: flex;
+  align-items: center;
+}
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.navbar .logo a {
+  color: #7d7d9e;
+  font-size: 16px;
+  font-weight: bold;
+  gap: 5px;
+}
+.navbar .logo h1 {
+  font-style: italic;
+  margin: 0px;
+  margin-right: 40px;
+  position: relative;
+}
+.navbar .logo h1 span {
+  color: var(--btn-color);
+}
+.navbar .logo h1::after {
+  content: "";
+  position: absolute;
+  height: 151%;
+  width: 1px;
+  background-color: #7d7d9e;
+  top: -11px;
+  right: -20px;
+}
+.navbar .btn_auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 1rem;
+}
+.navbar .btn_auth button {
+  transition-duration: 0.3s;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  padding: 0.8em 2em;
+  height: 40px;
+  font-size: 15px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+}
+.navbar .btn_auth button svg {
+  font-size: 14px;
+  margin-right: 5px;
+}
+.navbar .btn_auth button:first-of-type {
+  margin-right: 10px;
+  border: 1px solid #7d7d9e;
+  background-color: rgba(125, 125, 158, 0.2117647059);
+}
+.navbar .btn_auth button:first-of-type:hover {
+  background-color: #24242d;
+}
+.navbar .btn_auth button:last-of-type {
+  margin-right: 10px;
+  border: 1px solid var(--btn-color);
+  background-color: var(--btn-color);
+  color: black;
+}/*# sourceMappingURL=NavBar.css.map */

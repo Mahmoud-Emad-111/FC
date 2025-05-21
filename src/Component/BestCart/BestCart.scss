@@ -1,0 +1,122 @@
+.BestCart{
+    text-transform: capitalize;
+    .head{
+        text-align:center;
+        margin: 1rem 0px;
+        span{
+            color:var(--btn-color)
+        }
+    }
+    .top{
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 40px;    
+        .BestItem{
+            overflow: hidden;
+            max-height: 460px;
+            flex-direction: column;
+            display: flex;
+            padding: 30px 24px 0;
+            border-radius: 16px;
+            width: 100%;
+            background-color: #1d1e30;
+            align-items: center;
+
+            .image{
+                width:100%;
+                position: relative;
+        
+            
+                .main-image{
+                    height: 145px;
+                    width: 80%;
+                    position: relative; 
+                    margin-inline-end: auto;
+                    img{
+                        position: absolute;
+                        height: 100%;
+                        width: 100%;
+                        left: 0;
+                        bottom: 0;
+                        right: 0;
+                        bottom: 0;
+                        object-fit: contain;
+                        color: transparent;
+                        transform: translateX(10%);
+                    }
+                }
+
+                
+                .icon1{
+                    position: absolute;
+                    left: 30px;
+                    top: 5px;
+                    z-index: 1;
+                    animation: moveRightToLeft 2.5s infinite alternate;
+
+                    img{
+                        width: 50px;
+                    }
+                }
+
+                .icon2{
+                    position: absolute;
+                    left: 50px;
+                    bottom: 15px;
+                    z-index: 1;
+                    animation: moveRightToLeft 2.5s infinite alternate;
+
+                    img{
+                        width: 50px;
+                    }
+                }
+
+                .icon3{
+                    position: absolute;
+                    right: 50px;
+                    bottom: 0;
+                    z-index: 1;
+                    animation: moveRightToLeft 2.5s infinite alternate;
+
+                    img{
+                        width: 100px;
+                    }
+                }
+                 
+                .icon4{
+                    position: absolute;
+                    right: 50px;
+                    bottom: 30%;
+                    z-index: 1;
+                    animation: moveRightToLeft 2.5s infinite alternate;
+                    img{
+                        width: 50px;
+                    }
+                }
+                
+            }
+            }
+            h2,h1{
+                color:#646464;
+                margin-bottom:1.4rem;
+            }
+            p{
+                text-align: center;
+                color :var(--text-color);
+                font-weight: 700;
+                line-height: 1.5;
+
+            }
+    }
+  @keyframes moveRightToLeft {
+        0% {
+            transform: translateY(0);
+        }
+        100% {
+            transform: translateY(-20px);
+        }
+    }
+
+   
+    
+}

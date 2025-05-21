@@ -1,0 +1,107 @@
+.BestCart {
+  text-transform: capitalize;
+}
+.BestCart .head {
+  text-align: center;
+  margin: 1rem 0px;
+}
+.BestCart .head span {
+  color: var(--btn-color);
+}
+.BestCart .top {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+}
+.BestCart .top .BestItem {
+  overflow: hidden;
+  max-height: 460px;
+  flex-direction: column;
+  display: flex;
+  padding: 30px 24px 0;
+  border-radius: 16px;
+  width: 100%;
+  background-color: #1d1e30;
+  align-items: center;
+}
+.BestCart .top .BestItem .image {
+  width: 100%;
+  position: relative;
+}
+.BestCart .top .BestItem .image .main-image {
+  height: 145px;
+  width: 80%;
+  position: relative;
+  margin-inline-end: auto;
+}
+.BestCart .top .BestItem .image .main-image img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  bottom: 0;
+  -o-object-fit: contain;
+     object-fit: contain;
+  color: transparent;
+  transform: translateX(10%);
+}
+.BestCart .top .BestItem .image .icon1 {
+  position: absolute;
+  left: 30px;
+  top: 5px;
+  z-index: 1;
+  animation: moveRightToLeft 2.5s infinite alternate;
+}
+.BestCart .top .BestItem .image .icon1 img {
+  width: 50px;
+}
+.BestCart .top .BestItem .image .icon2 {
+  position: absolute;
+  left: 50px;
+  bottom: 15px;
+  z-index: 1;
+  animation: moveRightToLeft 2.5s infinite alternate;
+}
+.BestCart .top .BestItem .image .icon2 img {
+  width: 50px;
+}
+.BestCart .top .BestItem .image .icon3 {
+  position: absolute;
+  right: 50px;
+  bottom: 0;
+  z-index: 1;
+  animation: moveRightToLeft 2.5s infinite alternate;
+}
+.BestCart .top .BestItem .image .icon3 img {
+  width: 100px;
+}
+.BestCart .top .BestItem .image .icon4 {
+  position: absolute;
+  right: 50px;
+  bottom: 30%;
+  z-index: 1;
+  animation: moveRightToLeft 2.5s infinite alternate;
+}
+.BestCart .top .BestItem .image .icon4 img {
+  width: 50px;
+}
+.BestCart .top h2, .BestCart .top h1 {
+  color: #646464;
+  margin-bottom: 1.4rem;
+}
+.BestCart .top p {
+  text-align: center;
+  color: var(--text-color);
+  font-weight: 700;
+  line-height: 1.5;
+}
+@keyframes moveRightToLeft {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-20px);
+  }
+}/*# sourceMappingURL=BestCart.css.map */

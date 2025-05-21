@@ -1,0 +1,72 @@
+.cart{
+    padding: 10px 14px;
+    border-radius: 15px;
+    background-color: #252539;
+    cursor: pointer;
+    .image{
+        position: relative;
+        width: 134px;
+        img{
+            width: 100%;
+            border-radius: 6px;
+            transition-duration: 0.5s ease;
+        }
+        .StartOffer{
+            position: absolute;
+            top:50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            
+
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 6px;
+            transition-duration: 0.5s;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            p{
+                font-weight: bold;
+                font-size: 20px;
+                margin: 0px;
+            }
+            svg{
+                font-size: 30px;
+                color: var(--btn-color);
+            }
+        }
+
+    }
+    .cart_data{
+        margin-top: 8px;
+        span{
+            color: white;
+            font-size: 12px;
+            display: block;
+        }
+        .task{
+            color: var(--text-color);
+        }
+        .price{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            .rate{
+                display: flex;
+                align-items: center;
+                gap: 3px;
+                font-size: 10px;
+                font-weight: 700;
+                svg{
+                    color: yellow;
+                }
+            }
+        }
+    }
+}
