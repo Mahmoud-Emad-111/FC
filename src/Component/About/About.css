@@ -1,25 +1,75 @@
+@charset "UTF-8";
 .About {
   display: grid;
   grid-gap: 60px;
-  grid-template-columns: 1fr;
+  grid-template-columns: 358px 600px;
   justify-content: space-between;
   margin: 0 auto;
   max-width: 1100px;
   width: 100%;
   padding: 0 16px;
   position: relative;
-  /* grid-gap: unset; */
-  grid-template-columns: 358px 600px;
 }
-.About .AboutText {
+@media (max-width: 1200px) {
+  .About {
+    grid-template-columns: 1fr 2fr;
+    grid-gap: 40px;
+  }
+}
+@media (max-width: 992px) {
+  .About {
+    grid-template-columns: 1fr;
+    grid-gap: 30px;
+  }
+}
+@media (max-width: 768px) {
+  .About {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 576px) {
+  .About {
+    padding: 0 8px;
+    grid-gap: 20px;
+  }
+}
+.About .mainText {
+  position: relative;
+}
+@media (max-width: 992px) {
+  .About .mainText {
+    margin-bottom: 20px;
+  }
+}
+.About .AboutText { /* لدعم سفاري */
   position: sticky;
+  top: 100px;
   margin-bottom: 0px;
-  top: 160px;
-  position: -webkit-sticky;
+}
+@media (max-width: 992px) {
+  .About .AboutText {
+    position: static;
+    text-align: center;
+  }
 }
 .About .AboutText h1 {
   line-height: 1.4;
   color: #646464;
+}
+@media (max-width: 1200px) {
+  .About .AboutText h1 {
+    font-size: 28px;
+  }
+}
+@media (max-width: 768px) {
+  .About .AboutText h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 576px) {
+  .About .AboutText h1 {
+    font-size: 24px;
+  }
 }
 .About .AboutText h1:last-of-type {
   color: var(--btn-color);
@@ -47,29 +97,94 @@
   margin-top: 64px;
   margin-bottom: 33px;
 }
+@media (max-width: 992px) {
+  .About .AboutText button {
+    max-width: 300px;
+    margin: 40px auto;
+  }
+}
+@media (max-width: 576px) {
+  .About .AboutText button {
+    margin: 30px auto;
+    min-height: 44px;
+    font-size: 15px;
+  }
+}
 .About .AboutItmes {
   display: flex;
   flex-direction: column;
   gap: 56px;
+  padding-bottom: 40px;
+}
+@media (max-width: 768px) {
+  .About .AboutItmes {
+    gap: 40px;
+  }
+}
+@media (max-width: 576px) {
+  .About .AboutItmes {
+    gap: 30px;
+  }
 }
 .About .AboutItmes .AboutImage .icon {
   display: flex;
   align-items: center;
   color: #646464;
   gap: 15px;
+  margin-bottom: 10px;
+}
+@media (max-width: 576px) {
+  .About .AboutItmes .AboutImage .icon {
+    gap: 10px;
+  }
 }
 .About .AboutItmes .AboutImage .icon svg {
   font-size: 30px;
 }
+@media (max-width: 576px) {
+  .About .AboutItmes .AboutImage .icon svg {
+    font-size: 24px;
+  }
+}
+@media (max-width: 768px) {
+  .About .AboutItmes .AboutImage .icon h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 576px) {
+  .About .AboutItmes .AboutImage .icon h2 {
+    font-size: 18px;
+  }
+}
 .About .AboutItmes .AboutImage p {
   color: var(--text-color);
   font-weight: 800;
+  margin-bottom: 15px;
+}
+@media (max-width: 768px) {
+  .About .AboutItmes .AboutImage p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 576px) {
+  .About .AboutItmes .AboutImage p {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
 }
 .About .AboutItmes .AboutImage .image {
   max-height: 350px;
   width: 100%;
   border-radius: 10px;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .About .AboutItmes .AboutImage .image {
+    max-height: 300px;
+  }
 }
 .About .AboutItmes .AboutImage .image img {
   width: 100%;
+  height: auto;
+  display: block;
 }/*# sourceMappingURL=About.css.map */

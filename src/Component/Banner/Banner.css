@@ -4,6 +4,16 @@
   width: 100%;
   max-width: 1100px;
 }
+@media (max-width: 768px) {
+  .Banner {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 576px) {
+  .Banner {
+    padding: 0 8px;
+  }
+}
 .Banner .BannerContent {
   padding: 48px 0;
   background-color: #1e1e2e;
@@ -13,14 +23,102 @@
   justify-content: space-between;
   text-align: center;
 }
+@media (max-width: 992px) {
+  .Banner .BannerContent {
+    padding: 40px 0;
+  }
+}
+@media (max-width: 768px) {
+  .Banner .BannerContent {
+    padding: 30px 0;
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+@media (max-width: 576px) {
+  .Banner .BannerContent {
+    padding: 25px 0;
+    gap: 25px;
+  }
+}
 .Banner .BannerContent .item2 {
   border-left: 1px solid #2f3043;
   border-right: 1px solid #2f3043;
+}
+@media (max-width: 768px) {
+  .Banner .BannerContent .item2 {
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid #2f3043;
+    border-bottom: 1px solid #2f3043;
+    padding: 20px 0;
+    width: 80%;
+  }
+}
+@media (max-width: 576px) {
+  .Banner .BannerContent .item2 {
+    width: 90%;
+    padding: 15px 0;
+  }
 }
 .Banner .BannerContent .Banner_item {
   padding: 0 32px;
   text-align: center;
 }
+@media (max-width: 992px) {
+  .Banner .BannerContent .Banner_item {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 768px) {
+  .Banner .BannerContent .Banner_item {
+    padding: 0 20px;
+    width: 100%;
+  }
+}
+@media (max-width: 576px) {
+  .Banner .BannerContent .Banner_item {
+    padding: 0 15px;
+  }
+}
+.Banner .BannerContent .Banner_item h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+@media (max-width: 1200px) {
+  .Banner .BannerContent .Banner_item h1 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 768px) {
+  .Banner .BannerContent .Banner_item h1 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 576px) {
+  .Banner .BannerContent .Banner_item h1 {
+    font-size: 22px;
+    gap: 8px;
+  }
+}
+.Banner .BannerContent .Banner_item h1 svg {
+  color: var(--btn-color);
+}
 .Banner .BannerContent .Banner_item p {
   color: #ccccdd;
+  font-size: 16px;
+}
+@media (max-width: 768px) {
+  .Banner .BannerContent .Banner_item p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 576px) {
+  .Banner .BannerContent .Banner_item p {
+    font-size: 14px;
+  }
 }/*# sourceMappingURL=Banner.css.map */

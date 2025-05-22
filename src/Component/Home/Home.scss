@@ -1,52 +1,140 @@
-.Home{
- .home_content{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
+// Variables
+$mobile: 576px;
+$tablet: 768px;
+$desktop-small: 992px;
+$desktop: 1200px;
+
+// Mixins
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: $mobile) { @content; }
+  } @else if $breakpoint == tablet {
+    @media (max-width: $tablet) { @content; }
+  } @else if $breakpoint == desktop-small {
+    @media (max-width: $desktop-small) { @content; }
+  } @else if $breakpoint == desktop {
+    @media (max-width: $desktop) { @content; }
+  }
+}
+
+.Home {
+  width: 100%;
+  overflow-x: hidden;
+  
+  .home_content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 20px;
+    
+    @include respond-to(desktop-small) {
+      flex-direction: column-reverse;
+      gap: 40px;
+    }
+    
+    .items {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      max-width: 530px;
+      min-width: 250px;
+      justify-content: center;
+      gap: 8px;
+      
+      @include respond-to(desktop-small) {
+        max-width: 100%;
+        order: 2;
+      }
+      
+      @include respond-to(tablet) {
+        flex-direction: column;
         gap: 20px;
-        .items{
-            flex:1;
-            display: flex;
-            align-items: center;
-
-            max-width: 530px;
-            min-width: 250px;
-            justify-content: center;
-            gap: 8px;
-            .offerScale{
-                transform: scale(1);
-                &:hover{
-                    img{
-                        filter: blur(10px);
-                    }
-                    .cart{
-                        background-color: #33334d;
-                        .StartOffer{
-                            opacity: 1;
-                        }
-                    }
-                }
-            }
-            .home_content_item{
-                transform: scale(0.8);
-                  &:hover{
-                img{
-                        filter: blur(10px);
-                    }
-                    .cart{
-                        background-color: #33334d;
-                        .StartOffer{
-                            opacity: 1;
-                        }
-                    }
-                }
-
-            }
+      }
+      
+      .offerScale {
+        transform: scale(1);
+        transition: all 0.3s ease;
+        
+        @include respond-to(tablet) {
+          transform: scale(0.95);
         }
-
-        .home_content_signup{
-            flex: 1;
+        
+        @include respond-to(mobile) {
+          transform: scale(0.9);
         }
-    }   
+        
+        &:hover {
+          img {
+            filter: blur(10px);
+          }
+          .cart {
+            background-color: #33334d;
+            .StartOffer {
+              opacity: 1;
+            }
+          }
+        }
+      }
+      
+      .home_content_item {
+        transform: scale(0.8);
+        transition: all 0.3s ease;
+        
+        @include respond-to(tablet) {
+          transform: scale(0.9);
+        }
+        
+        @include respond-to(mobile) {
+          transform: scale(1);
+        }
+        
+        &:hover {
+          img {
+            filter: blur(10px);
+          }
+          .cart {
+            background-color: #33334d;
+            .StartOffer {
+              opacity: 1;
+            }
+          }
+        }
+      }
+    }
+    
+    .home_content_signup {
+      flex: 1;
+      
+      @include respond-to(desktop-small) {
+        width: 100%;
+        max-width: 500px;
+        order: 1;
+      }
+      
+      @include respond-to(mobile) {
+        max-width: 100%;
+      }
+    }
+  }
+  
+  // Add spacing for components
+  .container {
+    > * {
+      margin-bottom: 40px;
+      
+      @include respond-to(tablet) {
+        margin-bottom: 30px;
+      }
+      
+      @include respond-to(mobile) {
+        margin-bottom: 20px;
+      }
+    }
+    
+    // Remove br tags with CSS
+    br {
+      display: none;
+    }
+  }
 }

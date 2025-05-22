@@ -1,27 +1,134 @@
-.Banner{
-    padding: 0 16px;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 1100px;
-    .BannerContent{
-        padding: 48px 0;
-        background-color: #1e1e2e;
-        border-radius: 15px;
+// Variables
+$mobile: 576px;
+$tablet: 768px;
+$desktop-small: 992px;
+$desktop: 1200px;
+
+// Mixins
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: $mobile) { @content; }
+  } @else if $breakpoint == tablet {
+    @media (max-width: $tablet) { @content; }
+  } @else if $breakpoint == desktop-small {
+    @media (max-width: $desktop-small) { @content; }
+  } @else if $breakpoint == desktop {
+    @media (max-width: $desktop) { @content; }
+  }
+}
+
+.Banner {
+  padding: 0 16px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1100px;
+  
+  @include respond-to(tablet) {
+    padding: 0 12px;
+  }
+  
+  @include respond-to(mobile) {
+    padding: 0 8px;
+  }
+  
+  .BannerContent {
+    padding: 48px 0;
+    background-color: #1e1e2e;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    
+    @include respond-to(desktop-small) {
+      padding: 40px 0;
+    }
+    
+    @include respond-to(tablet) {
+      padding: 30px 0;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    @include respond-to(mobile) {
+      padding: 25px 0;
+      gap: 25px;
+    }
+    
+    .item2 {
+      border-left: 1px solid #2f3043;
+      border-right: 1px solid #2f3043;
+      
+      @include respond-to(tablet) {
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid #2f3043;
+        border-bottom: 1px solid #2f3043;
+        padding: 20px 0;
+        width: 80%;
+      }
+      
+      @include respond-to(mobile) {
+        width: 90%;
+        padding: 15px 0;
+      }
+    }
+    
+    .Banner_item {
+      padding: 0 32px;
+      text-align: center;
+      
+      @include respond-to(desktop-small) {
+        padding: 0 24px;
+      }
+      
+      @include respond-to(tablet) {
+        padding: 0 20px;
+        width: 100%;
+      }
+      
+      @include respond-to(mobile) {
+        padding: 0 15px;
+      }
+      
+      h1 {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-            text-align: center;
-        .item2{
-            border-left: 1px solid #2f3043;
-            border-right: 1px solid #2f3043;
+        justify-content: center;
+        gap: 10px;
+        font-size: 28px;
+        margin-bottom: 10px;
+        
+        @include respond-to(desktop) {
+          font-size: 26px;
         }
-        .Banner_item{
-            padding:0 32px;
-            text-align: center;
-            p{
-                
-                color:#ccccdd ;
-            }
+        
+        @include respond-to(tablet) {
+          font-size: 24px;
         }
+        
+        @include respond-to(mobile) {
+          font-size: 22px;
+          gap: 8px;
+        }
+        
+        svg {
+          color: var(--btn-color);
+        }
+      }
+      
+      p {
+        color: #ccccdd;
+        font-size: 16px;
+        
+        @include respond-to(tablet) {
+          font-size: 15px;
+        }
+        
+        @include respond-to(mobile) {
+          font-size: 14px;
+        }
+      }
     }
+  }
 }

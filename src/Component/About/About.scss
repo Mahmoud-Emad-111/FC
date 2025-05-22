@@ -1,48 +1,104 @@
-.About{
-display: grid;
+// Variables
+$mobile: 576px;
+$tablet: 768px;
+$desktop-small: 992px;
+$desktop: 1200px;
+
+// Mixins
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: $mobile) { @content; }
+  } @else if $breakpoint == tablet {
+    @media (max-width: $tablet) { @content; }
+  } @else if $breakpoint == desktop-small {
+    @media (max-width: $desktop-small) { @content; }
+  } @else if $breakpoint == desktop {
+    @media (max-width: $desktop) { @content; }
+  }
+}
+
+.About {
+    display: grid;
     grid-gap: 60px;
-    grid-template-columns: 1fr;
-    -webkit-box-pack: justify;
-    -webkit-justify-content: space-between;
+    grid-template-columns: 358px 600px;
     justify-content: space-between;
     margin: 0 auto;
     max-width: 1100px;
     width: 100%;
     padding: 0 16px;
     position: relative;
-        /* grid-gap: unset; */
-    grid-template-columns: 358px 600px;
+    
+    @include respond-to(desktop) {
+        grid-template-columns: 1fr 2fr;
+        grid-gap: 40px;
+    }
+    
+    @include respond-to(desktop-small) {
+        grid-template-columns: 1fr;
+        grid-gap: 30px;
+    }
+    
+    @include respond-to(tablet) {
+        padding: 0 12px;
+    }
+    
+    @include respond-to(mobile) {
+        padding: 0 8px;
+        grid-gap: 20px;
+    }
    
-    .AboutText{
-        position: sticky;
-        margin-bottom: 0px;
-        top: 160px;
-        position: -webkit-sticky;
+    .mainText {
+        position: relative;
         
-        h1{
+        @include respond-to(desktop-small) {
+            margin-bottom: 20px;
+        }
+    }
+    
+    .AboutText {
+        position: -webkit-sticky; /* لدعم سفاري */
+        position: sticky;
+        top: 100px;
+        margin-bottom: 0px;
+        
+        @include respond-to(desktop-small) {
+            position: static;
+            text-align: center;
+        }
+        
+        h1 {
             line-height: 1.4;
-            color:#646464;
-            &:last-of-type{
-                color:var(--btn-color);
+            color: #646464;
+            
+            @include respond-to(desktop) {
+                font-size: 28px;
+            }
+            
+            @include respond-to(tablet) {
+                font-size: 26px;
+            }
+            
+            @include respond-to(mobile) {
+                font-size: 24px;
+            }
+            
+            &:last-of-type {
+                color: var(--btn-color);
             }
         }
 
-        button{
-
+        button {
             display: inline-flex;
             appearance: none;
-            -webkit-box-align: center;
             align-items: center;
-            -webkit-box-pack: center;
             justify-content: center;
             outline: transparent solid 2px;
             outline-offset: 2px;
             border-radius: 0.5rem;
-            border:1px solid var(--btn-color);
+            border: 1px solid var(--btn-color);
             color: #1a202c;
             padding: 0.8em 2em;
             height: 2.5rem;
-
             background: var(--btn-color);
             min-height: 48px;
             font-size: 16px;
@@ -51,36 +107,94 @@ display: grid;
             line-height: 36px;
             margin-top: 64px;
             margin-bottom: 33px;
+            
+            @include respond-to(desktop-small) {
+                max-width: 300px;
+                margin: 40px auto;
+            }
+            
+            @include respond-to(mobile) {
+                margin: 30px auto;
+                min-height: 44px;
+                font-size: 15px;
+            }
         }
     }
    
-    .AboutItmes{
+    .AboutItmes {
         display: flex;
         flex-direction: column;
         gap: 56px;
+        padding-bottom: 40px;
+        
+        @include respond-to(tablet) {
+            gap: 40px;
+        }
+        
+        @include respond-to(mobile) {
+            gap: 30px;
+        }
 
-        .AboutImage{
-            .icon{
+        .AboutImage {
+            .icon {
                 display: flex;
                 align-items: center;
-                // margin-bottom: 16px;
-              color:#646464;
-
+                color: #646464;
                 gap: 15px;
-                svg{
+                margin-bottom: 10px;
+                
+                @include respond-to(mobile) {
+                    gap: 10px;
+                }
+                
+                svg {
                     font-size: 30px;
+                    
+                    @include respond-to(mobile) {
+                        font-size: 24px;
+                    }
+                }
+                
+                h2 {
+                    @include respond-to(tablet) {
+                        font-size: 20px;
+                    }
+                    
+                    @include respond-to(mobile) {
+                        font-size: 18px;
+                    }
                 }
             }
-            p{
+            
+            p {
                 color: var(--text-color);
                 font-weight: 800;
+                margin-bottom: 15px;
+                
+                @include respond-to(tablet) {
+                    font-size: 15px;
+                }
+                
+                @include respond-to(mobile) {
+                    font-size: 14px;
+                    margin-bottom: 10px;
+                }
             }
-            .image{
+            
+            .image {
                 max-height: 350px;
                 width: 100%;
                 border-radius: 10px;
-                img{
+                overflow: hidden;
+                
+                @include respond-to(tablet) {
+                    max-height: 300px;
+                }
+                
+                img {
                     width: 100%;
+                    height: auto;
+                    display: block;
                 }
             }
         }
