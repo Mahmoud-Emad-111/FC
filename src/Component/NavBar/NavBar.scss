@@ -1,87 +1,205 @@
-.navbar{
+// Variables
+$mobile: 576px;
+$tablet: 768px;
+$desktop-small: 992px;
+$desktop: 1200px;
+
+// Mixins
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: $mobile) { @content; }
+  } @else if $breakpoint == tablet {
+    @media (max-width: $tablet) { @content; }
+  } @else if $breakpoint == desktop-small {
+    @media (max-width: $desktop-small) { @content; }
+  } @else if $breakpoint == desktop {
+    @media (max-width: $desktop) { @content; }
+  }
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(29, 30, 48, 0.98);
+  transition: all 0.3s ease;
+  
+  &.scrolled {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  &-container {
     display: flex;
     align-items: center;
-    text-transform: capitalize;
     justify-content: space-between;
-    min-height: 66px;
-    max-height: 66px;
+    padding: 0 1.5rem;
     height: 66px;
-    overflow-y: hidden;
-   
-    padding-left: 1rem;
-    background: #1d1e30fa;
-      a{
-            display: flex;
-            align-items: center;
-
-        }
-    .logo{
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    @include respond-to(tablet) {
+      padding: 0 1rem;
+    }
+    
+    @include respond-to(mobile) {
+      padding: 0 0.75rem;
+    }
+  }
+  
+  &-logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: auto;
+    z-index: 10;
+    
+    @include respond-to(tablet) {
+      width: 100%;
+    }
+    
+    h1 {
+      font-style: italic;
+      margin: 0;
+      font-size: 24px;
+      
+      span {
+        color: var(--btn-color);
+      }
+    }
+    
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      
+      @include respond-to(tablet) {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        a{
-            
-            color:#7d7d9e ;
-            font-size: 16px;
-            font-weight: bold;
-            gap: 5px;
-        }
-        h1{
-            font-style: italic;
-            margin: 0px;
-            margin-right: 40px;
-            span{
-                color: var(--btn-color);
-            }
-            position: relative;
-            &::after{
-                content: '';
-                position: absolute;
-                height: 151%;
-                width: 1px;
-                background-color:#7d7d9e;
-                top: -11px;
-                right: -20px;
-            }
-        }
+        justify-content: center;
+      }
     }
-    .btn_auth{
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-right: 1rem;
-        button{
-            transition-duration: 0.3s;
-            cursor: pointer;
-            color: white;
-            font-weight: 600;
-            padding: 0.8em 2em;
-            height: 40px;
-            font-size: 15px;
-            border-radius: 5px;
-                display: flex;
-                  align-items: center;
-            svg{
-                font-size: 14px;
-                margin-right: 5px;
-            }
-            &:first-of-type{
-                margin-right: 10px;
-                border: 1px solid #7d7d9e;
-                background-color: #7d7d9e36;
-                &:hover{
-                    background-color:#24242d;
-                }
-            }
-            &:last-of-type{
-                margin-right: 10px;
-                border: 1px solid var(--btn-color);
-                background-color: var(--btn-color);
-                color: black;
-            
-            }
-        }
+  }
+  
+  &-menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: 2rem;
+    
+    @include respond-to(tablet) {
+      position: absolute;
+      top: 66px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      background: rgba(29, 30, 48, 0.98);
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      
+      &.active {
+        max-height: 300px;
+        padding: 1rem;
+        border-bottom: 1px solid rgba(125, 125, 158, 0.2);
+      }
     }
-
+  }
+  
+  &-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    
+    @include respond-to(tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    
+    a {
+      display: flex;
+      align-items: center;
+      color: #7d7d9e;
+      font-size: 16px;
+      font-weight: 600;
+      gap: 0.5rem;
+      transition: color 0.2s ease;
+      padding: 0.5rem 0;
+      text-transform: capitalize;
+      
+      &:hover {
+        color: var(--btn-color);
+      }
+      
+      svg {
+        font-size: 18px;
+      }
+      
+      @include respond-to(tablet) {
+        width: 100%;
+        padding: 0.75rem 0;
+      }
+    }
+  }
+  
+  .btn_auth {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    @include respond-to(tablet) {
+      flex-direction: column;
+      width: 100%;
+      gap: 0.75rem;
+    }
+    
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      font-size: 15px;
+      border-radius: 5px;
+      text-transform: capitalize;
+      
+      svg {
+        font-size: 16px;
+      }
+      
+      @include respond-to(tablet) {
+        width: 100%;
+        padding: 0.75rem;
+      }
+    }
+    
+    .signin-btn {
+      color: white;
+      border: 1px solid #7d7d9e;
+      background-color: rgba(125, 125, 158, 0.2);
+      
+      &:hover {
+        background-color: rgba(125, 125, 158, 0.3);
+      }
+    }
+    
+    .signup-btn {
+      border: 1px solid var(--btn-color);
+      background-color: var(--btn-color);
+      color: black;
+      
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
 }

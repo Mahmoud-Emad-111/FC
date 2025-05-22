@@ -1,37 +1,142 @@
+// Variables
+$mobile: 576px;
+$tablet: 768px;
+$desktop-small: 992px;
+$desktop: 1200px;
+
+// Mixins
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: $mobile) { @content; }
+  } @else if $breakpoint == tablet {
+    @media (max-width: $tablet) { @content; }
+  } @else if $breakpoint == desktop-small {
+    @media (max-width: $desktop-small) { @content; }
+  } @else if $breakpoint == desktop {
+    @media (max-width: $desktop) { @content; }
+  }
+}
+
 .BestCart{
     text-transform: capitalize;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+    
+    @include respond-to(tablet) {
+        padding: 0 12px;
+    }
+    
+    @include respond-to(mobile) {
+        padding: 0 8px;
+    }
+    
     .head{
-        text-align:center;
-        margin: 1rem 0px;
+        text-align: center;
+        margin: 2rem 0;
+        
+        @include respond-to(tablet) {
+            margin: 1.5rem 0;
+        }
+        
+        @include respond-to(mobile) {
+            margin: 1rem 0;
+        }
+        
+        h1 {
+            font-size: 32px;
+            
+            @include respond-to(desktop) {
+                font-size: 30px;
+            }
+            
+            @include respond-to(tablet) {
+                font-size: 28px;
+            }
+            
+            @include respond-to(mobile) {
+                font-size: 24px;
+            }
+        }
+        
         span{
-            color:var(--btn-color)
+            color: var(--btn-color);
         }
     }
+
     .top{
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 40px;    
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        
+        @include respond-to(tablet) {
+            gap: 30px;
+        }
+        
+        @include respond-to(mobile) {
+            gap: 20px;
+            flex-direction: column;
+            align-items: center;
+        }
+        
         .BestItem{
             overflow: hidden;
             max-height: 460px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
             flex-direction: column;
             display: flex;
             padding: 30px 24px 0;
             border-radius: 16px;
-            width: 100%;
             background-color: #1d1e30;
             align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            
+            @include respond-to(desktop-small) {
+                min-width: 280px;
+            }
+            
+            @include respond-to(tablet) {
+                min-width: 260px;
+                padding: 25px 20px 0;
+            }
+            
+            @include respond-to(mobile) {
+                min-width: 100%;
+                max-width: 100%;
+                padding: 20px 16px 0;
+            }
+            
+            &:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            }
 
             .image{
-                width:100%;
+                width: 100%;
                 position: relative;
-        
+                margin-top: 15px;
+                
+                @include respond-to(mobile) {
+                    margin-top: 10px;
+                }
             
                 .main-image{
                     height: 145px;
                     width: 80%;
                     position: relative; 
                     margin-inline-end: auto;
+                    
+                    @include respond-to(tablet) {
+                        height: 130px;
+                    }
+                    
+                    @include respond-to(mobile) {
+                        height: 120px;
+                    }
+                    
                     img{
                         position: absolute;
                         height: 100%;
@@ -39,23 +144,33 @@
                         left: 0;
                         bottom: 0;
                         right: 0;
-                        bottom: 0;
                         object-fit: contain;
                         color: transparent;
                         transform: translateX(10%);
                     }
                 }
 
-                
                 .icon1{
                     position: absolute;
                     left: 30px;
                     top: 5px;
                     z-index: 1;
                     animation: moveRightToLeft 2.5s infinite alternate;
+                    
+                    @include respond-to(mobile) {
+                        left: 20px;
+                    }
 
                     img{
                         width: 50px;
+                        
+                        @include respond-to(tablet) {
+                            width: 45px;
+                        }
+                        
+                        @include respond-to(mobile) {
+                            width: 40px;
+                        }
                     }
                 }
 
@@ -65,9 +180,22 @@
                     bottom: 15px;
                     z-index: 1;
                     animation: moveRightToLeft 2.5s infinite alternate;
+                    
+                    @include respond-to(mobile) {
+                        left: 40px;
+                        bottom: 10px;
+                    }
 
                     img{
                         width: 50px;
+                        
+                        @include respond-to(tablet) {
+                            width: 45px;
+                        }
+                        
+                        @include respond-to(mobile) {
+                            width: 40px;
+                        }
                     }
                 }
 
@@ -77,9 +205,21 @@
                     bottom: 0;
                     z-index: 1;
                     animation: moveRightToLeft 2.5s infinite alternate;
+                    
+                    @include respond-to(mobile) {
+                        right: 40px;
+                    }
 
                     img{
                         width: 100px;
+                        
+                        @include respond-to(tablet) {
+                            width: 90px;
+                        }
+                        
+                        @include respond-to(mobile) {
+                            width: 80px;
+                        }
                     }
                 }
                  
@@ -89,26 +229,58 @@
                     bottom: 30%;
                     z-index: 1;
                     animation: moveRightToLeft 2.5s infinite alternate;
+                    
+                    @include respond-to(mobile) {
+                        right: 40px;
+                    }
+                    
                     img{
                         width: 50px;
+                        
+                        @include respond-to(tablet) {
+                            width: 45px;
+                        }
+                        
+                        @include respond-to(mobile) {
+                            width: 40px;
+                        }
                     }
                 }
+            }
+            
+            h2, h1{
+                color: #646464;
+                margin-bottom: 1.4rem;
                 
+                @include respond-to(tablet) {
+                    margin-bottom: 1.2rem;
+                    font-size: 22px;
+                }
+                
+                @include respond-to(mobile) {
+                    margin-bottom: 1rem;
+                    font-size: 20px;
+                }
             }
-            }
-            h2,h1{
-                color:#646464;
-                margin-bottom:1.4rem;
-            }
+            
             p{
                 text-align: center;
-                color :var(--text-color);
+                color: var(--text-color);
                 font-weight: 700;
                 line-height: 1.5;
-
+                
+                @include respond-to(tablet) {
+                    font-size: 15px;
+                }
+                
+                @include respond-to(mobile) {
+                    font-size: 14px;
+                }
             }
+        }
     }
-  @keyframes moveRightToLeft {
+    
+    @keyframes moveRightToLeft {
         0% {
             transform: translateY(0);
         }
@@ -116,7 +288,4 @@
             transform: translateY(-20px);
         }
     }
-
-   
-    
 }
