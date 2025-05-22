@@ -1,0 +1,27 @@
+.slider {
+  background-color: #1e1e2e;
+  padding: 30px 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.slider .head {
+  text-align: center;
+  margin: 1rem 0px;
+}
+.slider .items {
+  width: 100%;
+  padding: 0px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.slider .items .item {
+  height: 39px;
+  width: 39px;
+}
+.slider .items .item img {
+  width: 100%;
+}/*# sourceMappingURL=Slider.css.map */

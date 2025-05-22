@@ -1,0 +1,38 @@
+.AboutBanner .head {
+  text-align: center;
+  margin: 1rem 0px;
+}
+.AboutBanner .head h1 {
+  color: #646464;
+}
+.AboutBanner .head h1 span {
+  color: var(--btn-color);
+}
+.AboutBanner .items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+  margin: 1rem 0px;
+}
+.AboutBanner .items .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 30px;
+  gap: 20px;
+  height: 100%;
+  background-color: #1d1e30;
+  border-radius: 12px;
+}
+.AboutBanner .items .item svg {
+  font-size: 80px;
+  color: var(--btn-color);
+  vertical-align: middle;
+}
+.AboutBanner .items .item P {
+  text-align: center;
+  color: #a9a8cd;
+}
+.AboutBanner .items .item h1 {
+  color: white;
+}/*# sourceMappingURL=AboutBanner.css.map */

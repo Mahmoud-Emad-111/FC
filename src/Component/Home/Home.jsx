@@ -10,6 +10,10 @@ import './Home.css';
 import Banner from '../Banner/Banner';
 import About from '../About/About';
 import BestCart from '../BestCart/BestCart';
+import AboutBanner from '../AboutBanner/AboutBanner';
+import Slider from '../Slider/Slider';
+import Live from '../Live/Live';
+import Footer from '../Footer/Footer';
 export default function Home() {
       const items = [
             {
@@ -67,8 +71,21 @@ export default function Home() {
                 <br />
                 <br />
                 <br />
+                <AboutBanner/>
+                <br />
+                <br />
 
         </div>
+                <Slider/>
+                <br />
+                <br />
+                <div className="container">
+                <Live/>
+                <br />
+                <br />
+
+                </div>
+                <Footer/>
     </div>
   )
 }
