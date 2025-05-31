@@ -2,13 +2,26 @@
   padding: 10px 14px;
   border-radius: 15px;
   background-color: #252539;
+  width: -moz-fit-content;
+  width: fit-content;
   cursor: pointer;
+  transition: all 0.5s ease;
+}
+.cart:hover img {
+  filter: blur(10px);
+}
+.cart:hover .cart {
+  background-color: #33334d;
+}
+.cart:hover .cart .StartOffer {
+  opacity: 1;
 }
 .cart .image {
   position: relative;
   width: 134px;
 }
-.cart .image img {
+.cart .image img, .cart .image svg {
+  transition: all 0.3s ease;
   width: 100%;
   border-radius: 6px;
   transition-duration: 0.5s ease;

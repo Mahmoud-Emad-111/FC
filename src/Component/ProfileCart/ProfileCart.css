@@ -1,0 +1,27 @@
+.stat-item {
+  display: flex;
+  align-items: flex-start;
+  text-align: center;
+  padding: 15px 10px;
+  border-radius: 12px;
+  gap: 20px;
+}
+.stat-item .stat-icon {
+  font-size: 50px;
+  color: #01d676;
+  margin-bottom: 10px;
+}
+.stat-item .stat-icon svg {
+  background-color: rgba(1, 214, 118, 0.2470588235);
+  border-radius: 10px;
+  padding: 10px;
+}
+.stat-item .stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.stat-item .stat-label {
+  font-size: 14px;
+  color: #7d7d9e;
+}/*# sourceMappingURL=ProfileCart.css.map */

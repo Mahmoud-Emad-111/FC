@@ -1,0 +1,56 @@
+.Cashout .head {
+  margin-top: 2rem;
+}
+.Cashout .head p {
+  color: var(--text-color);
+  width: 50%;
+}
+.Cashout .head a {
+  border: 1px solid var(--btn-color);
+  color: var(--btn-color);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.Cashout .head a:hover {
+  background-color: rgba(1, 214, 118, 0.1254901961);
+}
+.Cashout .Payment-methods {
+  background: rgba(33, 34, 54, 0.69);
+  margin-top: 2rem;
+}
+.Cashout .Payment-methods P {
+  color: var(--text-color);
+}
+.Cashout .Payment-methods .items {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.Cashout .Payment-methods .items .item {
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: var(--main-dark-color);
+}
+.Cashout .Payment-methods .items .item img {
+  width: 200px;
+  height: 100px;
+}
+.Cashout .Payment-methods .items .item h3 {
+  color: var(--text-color);
+}
+.Cashout .Payment-methods .items .item:hover {
+  background-color: var(--btn-color);
+}
+.Cashout .Payment-methods .items .item:hover h3 {
+  color: white;
+}/*# sourceMappingURL=Cashout.css.map */

@@ -46,11 +46,15 @@ $desktop: 1200px;
         max-width: 100%;
         order: 2;
       }
-      
-      @include respond-to(tablet) {
-        flex-direction: column;
-        gap: 20px;
+       
+      @include respond-to(mobile) {
+        gap: 3px;
       }
+      
+      // @include respond-to(tablet) {
+      //   flex-direction: column;
+      //   gap: 20px;
+      // }
       
       .offerScale {
         transform: scale(1);
@@ -61,7 +65,13 @@ $desktop: 1200px;
         }
         
         @include respond-to(mobile) {
-          transform: scale(0.9);
+          transform: scale(0.8);
+          .image{
+            width:100px
+          }
+          .price{
+            font-size: 11px;
+          }
         }
         
         &:hover {
@@ -86,7 +96,13 @@ $desktop: 1200px;
         }
         
         @include respond-to(mobile) {
-          transform: scale(1);
+          transform: scale(0.8);
+           .image{
+            width:90px
+          }
+          .price{
+            font-size: 11px;
+          }
         }
         
         &:hover {

@@ -2,6 +2,11 @@ import logo from './logo.svg';
 import './App.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Home from './Component/Home/Home';
+import SignIn from './Component/SignIn/SignIn';
+import Profile from './Component/Profile/Profile';
+import Earn from './Component/Earn/Earn';
+import Offers from './Component/Offers/Offers';
+import Cashout from './Component/Cashout/Cashout';
 let routers=createBrowserRouter([
   {
     // path:"",
@@ -15,7 +20,33 @@ let routers=createBrowserRouter([
         path:"/",
         element:<Home/>
       },
+      {
+        path:"/signup",
+        element:<SignIn/>
+      },
+      {
+        path:"/signin",
+        element:<SignIn/>
+      },
+      
+      {
+        path:"/Profile",
+        element:<Profile/>
+      },
+
+      {
+        path:"/Earn",
+        element:<Earn/>
+      },
     
+      {
+        path:"/offers",
+        element:<Offers/>
+      },
+      {
+        path:"/Cashout",
+        element:<Cashout/>
+      },
     
     ]
     }

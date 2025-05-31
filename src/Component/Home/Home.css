@@ -30,10 +30,9 @@
     order: 2;
   }
 }
-@media (max-width: 768px) {
+@media (max-width: 576px) {
   .Home .home_content .items {
-    flex-direction: column;
-    gap: 20px;
+    gap: 3px;
   }
 }
 .Home .home_content .items .offerScale {
@@ -47,7 +46,13 @@
 }
 @media (max-width: 576px) {
   .Home .home_content .items .offerScale {
-    transform: scale(0.9);
+    transform: scale(0.8);
+  }
+  .Home .home_content .items .offerScale .image {
+    width: 100px;
+  }
+  .Home .home_content .items .offerScale .price {
+    font-size: 11px;
   }
 }
 .Home .home_content .items .offerScale:hover img {
@@ -70,7 +75,13 @@
 }
 @media (max-width: 576px) {
   .Home .home_content .items .home_content_item {
-    transform: scale(1);
+    transform: scale(0.8);
+  }
+  .Home .home_content .items .home_content_item .image {
+    width: 90px;
+  }
+  .Home .home_content .items .home_content_item .price {
+    font-size: 11px;
   }
 }
 .Home .home_content .items .home_content_item:hover img {

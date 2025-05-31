@@ -1,0 +1,147 @@
+.Offers{
+     text-transform: capitalize;
+    .custom-checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .custom-checkbox:checked {
+    background-color:var(--btn-color);
+    border-color: var(--text-color);
+  }
+
+  .custom-checkbox:checked::after {
+    content: "✔";
+    color: white;
+    position: absolute;
+    left: 3px;
+    top: -2px;
+    font-size: 14px;
+  }
+    .head{
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        justify-content: space-between;
+    
+        .text{
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        }
+        .system-filter{
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            .item{
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                 background: rgba(33, 34, 54, 0.98);
+                color: var(--text-color);
+                padding: 7px;
+                border-radius: 6px;
+                label{
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    cursor: pointer;
+                }
+                input{
+                  
+                }
+            }   
+            
+            .itemSearch{
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                background: rgba(33, 34, 54, 0.98);
+                color: var(--text-color);
+                padding: 7px;
+                border-radius: 6px;
+                input{
+                    border: none;
+                    outline: none;
+                    background: none;
+                    color: var(--text-color);
+                }
+                button{
+                    border: none;
+                    outline: none;
+                    background: none;
+                    color: var(--text-color);
+                    cursor: pointer;
+                }
+            }
+
+
+        }
+        h3{
+                color:var(--btn-color);
+
+        }
+    }
+    .Sort {
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    
+      label {
+        color: var(--text-color);
+        font-size: 1rem;
+        font-weight: 500;
+        margin-right: 6px;
+      }
+    
+      .sort-select {
+        background: #18192a;
+        color: var(--btn-color, #01d676);
+        border: 1.5px solid var(--btn-color, #01d676);
+        border-radius: 8px;
+        padding: 8px 36px 8px 14px;
+        font-size: 1rem;
+        font-weight: 600;
+        outline: none;
+        cursor: pointer;
+        transition: border 0.2s, color 0.2s, box-shadow 0.2s;
+        appearance: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        position: relative;
+        min-width: 170px;
+      }
+    
+      // سهم مخصص
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        right: 22px;
+        top: 50%;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-top: 7px solid var(--btn-color, #01d676);
+        transform: translateY(-50%);
+        z-index: 2;
+      }
+    }
+    .offers-content{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+        .offerItem{
+            width: calc(33.33% - 1rem);
+        }
+    }
+}

@@ -1,0 +1,59 @@
+.Cashout{
+    .head{
+        margin-top: 2rem;
+        p{
+            color: var(--text-color);
+            width: 50%;
+        }
+        a{
+            border: 1px solid var(--btn-color);
+            color:var(--btn-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            &:hover {
+                background-color: #01d67620;
+            }
+              
+        }
+    }
+    .Payment-methods{
+        P{
+            color:var(--text-color);
+        }
+        background: rgba(33, 34, 54, 0.69);
+        margin-top: 2rem;
+        .items{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            .item{
+                padding: 5px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                margin: 10px;
+                border-radius: 6px;
+                cursor: pointer;
+                background-color: var( --main-dark-color);
+                img{
+                    width: 200px;
+                    height: 100px;
+                }
+                h3{
+                    color: var(--text-color);
+                }
+                &:hover{
+                    background-color: var(--btn-color);
+                    h3{
+                        color: white;
+                    }
+                }
+            }
+        }
+    }
+}

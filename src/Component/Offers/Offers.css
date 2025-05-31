@@ -1,0 +1,138 @@
+@charset "UTF-8";
+.Offers {
+  text-transform: capitalize;
+}
+.Offers .custom-checkbox {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+}
+.Offers .custom-checkbox:checked {
+  background-color: var(--btn-color);
+  border-color: var(--text-color);
+}
+.Offers .custom-checkbox:checked::after {
+  content: "✔";
+  color: white;
+  position: absolute;
+  left: 3px;
+  top: -2px;
+  font-size: 14px;
+}
+.Offers .head {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.Offers .head .text {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.Offers .head .system-filter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.Offers .head .system-filter .item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(33, 34, 54, 0.98);
+  color: var(--text-color);
+  padding: 7px;
+  border-radius: 6px;
+}
+.Offers .head .system-filter .item label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.Offers .head .system-filter .itemSearch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(33, 34, 54, 0.98);
+  color: var(--text-color);
+  padding: 7px;
+  border-radius: 6px;
+}
+.Offers .head .system-filter .itemSearch input {
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text-color);
+}
+.Offers .head .system-filter .itemSearch button {
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+.Offers .head h3 {
+  color: var(--btn-color);
+}
+.Offers .Sort {
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+.Offers .Sort label {
+  color: var(--text-color);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-right: 6px;
+}
+.Offers .Sort .sort-select {
+  background: #18192a;
+  color: var(--btn-color, #01d676);
+  border: 1.5px solid var(--btn-color, #01d676);
+  border-radius: 8px;
+  padding: 8px 36px 8px 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border 0.2s, color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  min-width: 170px;
+}
+.Offers .Sort::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid var(--btn-color, #01d676);
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.Offers .offers-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.Offers .offers-content .offerItem {
+  width: calc(33.33% - 1rem);
+}/*# sourceMappingURL=Offers.css.map */

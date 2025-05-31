@@ -1,0 +1,91 @@
+.OfferPartners{
+     .headIcon{
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .text{
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            svg{
+                color:var(--btn-color);
+                font-size: 23px;
+            }
+
+        }
+
+        .arrows {
+        display: flex;
+        gap: 8px;
+        margin-right: 10px;
+
+        .arrow {
+            background: #232b36;
+            border: none;
+            color: var(--btn-color, #01d676);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+            &:hover {
+            background: var(--btn-color, #01d676);
+            color: #232b36;
+            }
+        }
+        }
+    }
+    .PartnersContent{
+        // display: flex;
+        align-items:stretch;
+        gap: 10px;
+        a{
+            height: 230px;
+            position: relative;
+            padding: 28px;
+            margin: 0px 5px;
+            // background-color: rgb(23, 24, 40);
+            // background: #11998eaa;  /* fallback for old browsers */
+            // background: -webkit-linear-gradient(to bottom, #38ef7e28, #11998e52);  /* Chrome 10-25, Safari 5.1-6 */
+            // background: linear-gradient(to bottom, #38ef7e07, #11998e3f); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+            background: #11998e;  /* fallback for old browsers */
+            background: -webkit-linear-gradient(to left, #38ef7d, #11998e);  /* Chrome 10-25, Safari 5.1-6 */
+            background: linear-gradient(to left, #38ef7e1b, #11998e11); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+            border-radius:6px;
+            img{
+                width: 130px;
+                // height: 100px;
+                position: absolute;
+                top: 30%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                object-fit: contain;
+            }
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: end;
+            // flex: 1 1 0%;
+            opacity: 1;
+            .rate{
+                display: flex;
+                align-items: center;
+                gap:5px;
+                color: orange;
+            }
+            p{
+
+            }
+        }
+    }
+}
