@@ -9,7 +9,19 @@
     position: relative;
     cursor: pointer;
   }
+.cursor-pointer{
+    // height: 278px;
+    // width: 300px;
+    // margin: 0px 10px;
+    width: fit-content !important;
+    .image{
+           background-color: #2f314e;
+        border-radius: 6px;
+        padding: 0px 2px;
+        height: 130px;
 
+    }
+  }
   .custom-checkbox:checked {
     background-color:var(--btn-color);
     border-color: var(--text-color);

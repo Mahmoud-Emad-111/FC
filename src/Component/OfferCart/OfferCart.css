@@ -1,9 +1,10 @@
 .cart {
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: 15px;
   background-color: #252539;
   width: -moz-fit-content;
   width: fit-content;
+  height: 100%;
   cursor: pointer;
   transition: all 0.5s ease;
 }
@@ -16,15 +17,25 @@
 .cart:hover .cart .StartOffer {
   opacity: 1;
 }
+.cart .cursor-pointer {
+  height: 278px;
+}
 .cart .image {
   position: relative;
   width: 134px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .cart .image img, .cart .image svg {
   transition: all 0.3s ease;
   width: 100%;
   border-radius: 6px;
   transition-duration: 0.5s ease;
+}
+.cart .image img {
+  display: flex;
+  align-items: center;
 }
 .cart .image .StartOffer {
   position: absolute;
@@ -56,6 +67,11 @@
 }
 .cart .cart_data {
   margin-top: 8px;
+}
+.cart .cart_data .tasks-list {
+  display: flex;
+  gap: 5px;
+  align-items: center;
 }
 .cart .cart_data span {
   color: white;

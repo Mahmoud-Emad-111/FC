@@ -2,24 +2,45 @@ import React, { useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook, FaSteam } from 'react-icons/fa';
 import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './SignIn.css';
+import https from '../https';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate
+  ();
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
-
+  const [error, setError] = useState('');
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Sign in attempt with:', { email, password });
-    // Add authentication logic here
-        localStorage.setItem('isLogin', true);
-        window.location.href = '/Profile';
+
+      https.post('/user/Login'
+        , {
+        email: email.trim(),
+        password: password
+      })
+      .then(response => {
+        // console.log('Login response:', response.data);
+        localStorage.setItem('user', response.data.data.token);
+        if (response.data.error) {
+          setError(response.data.error);
+        } else {
+          localStorage.setItem('isLogin', true);
+                 navigate('/Earn');
+
+        }
+      })
+      .catch(error => {
+        console.error('Error during login:', error);
+        setError('An error occurred. Please try again.');
+      });
   };
 
   return (
@@ -89,7 +110,7 @@ export default function SignIn() {
               <Link to="/forgot-password">Forgot your password?</Link>
             </div>
           </div>
-          
+          {          error && <div className="error-message">{error}</div>}
           <button type="submit" className="signin-button">
             Sign In
           </button>

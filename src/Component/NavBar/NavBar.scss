@@ -3,13 +3,15 @@ $mobile: 576px;
 $tablet: 768px;
 $desktop-small: 992px;
 $desktop: 1200px;
-
+$big-tablet: 853px;
 // Mixins
 @mixin respond-to($breakpoint) {
   @if $breakpoint == mobile {
     @media (max-width: $mobile) { @content; }
   } @else if $breakpoint == tablet {
     @media (max-width: $tablet) { @content; }
+  } @else if $breakpoint == big-tablet {
+    @media (max-width: $big-tablet) { @content; }
   } @else if $breakpoint == desktop-small {
     @media (max-width: $desktop-small) { @content; }
   } @else if $breakpoint == desktop {
@@ -30,41 +32,114 @@ $desktop: 1200px;
 
 
   
-.NavBar-mobile{
+.NavBar-mobile {
   position: fixed;
-  bottom: 0;
-  padding-bottom: 3px;
-  left: 0;
-  right: 0;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94vw;
+  max-width: 420px;
+  z-index: 1200;
+  background: #00b86b0f;
+  border-radius: 40px;
+  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.22), 0 2px 16px 0 rgba(0,0,0,0.10);
+  padding: 0.2rem 0 0.3rem 0;
   display: none;
-  background: rgba(29, 30, 48, 0.98);
-  // background:red;
-  padding: 0.1rem 0;
-  // height: 50px;
-  backdrop-filter: blur(10px);
-  .navbar-links{
+  justify-content: center;
+  align-items: center;
+  animation: navMobilePop 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+  backdrop-filter: blur(40px);
+  // margin-bottom: 0px !important;
+  .navbar-links {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-direction: row;
-    z-index: 1000;
-    a{
-       font-size: 12px;
-       margin:0px;
-       display: flex;
-       flex-direction: column;
-       gap:2px;
+    width: 92%;
+    position: relative;
+    min-height: 56px;
+
+    a {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #b6b8d6;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 0 2px 0;
+      border-radius: 12px;
+      background: transparent;
+      position: relative;
+      transition: color 0.18s, transform 0.18s;
+
+      svg {
+        font-size: 25px;
+        margin-bottom: 1px;
+        transition: color 0.2s, filter 0.2s;
+        filter: drop-shadow(0 2px 8px #00000011);
+      }
+
+      &:hover, &:focus {
+        color: #fff;
+        svg {
+          color: #01d676;
+          filter: drop-shadow(0 0 8px #3bff5c99);
+        }
+      }
+
+      &.active {
+        color: #01d676;
+        svg {
+          color: #01d676;
+          filter: drop-shadow(0 0 12px #3bff5c99);
+        }
+      }
+    }
+
+    // Spotlight indicator
+    .nav-indicator {
+      position: absolute;
+      top: -8px;
+      height: 7px;
+      border-radius: 6px 6px 12px 12px;
+      background: #ff3b3b;
+      width: 44px;
+      left: 0;
+      z-index: 2;
+      transition: left 0.32s cubic-bezier(.68,-0.55,.27,1.55), width 0.22s;
+      box-shadow: 0 0 16px 2px #ff3b3b88;
+      pointer-events: none;
+    }
+
+    // Spotlight beam effect
+    .nav-spotlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 60px;
+      pointer-events: none;
+      z-index: 1;
+      display: none;
+    }
+    .nav-spotlight.active {
+      display: block;
+      background: radial-gradient(ellipse at 50% 0%, #ff3b3b55 0%, #ff3b3b11 70%, transparent 100%);
+      filter: blur(1px);
+      animation: spotlightFade 0.5s;
     }
   }
-
 }
- @include respond-to(tablet) {
+
+@include respond-to(big-tablet) {
       .navbar-links{
         display: none;
         
       }
       .NavBar-mobile{
-        display: block;
+        display: flex;
       }
     }
 
@@ -160,18 +235,18 @@ $desktop: 1200px;
     align-items: center;
     gap: 1.5rem;
     
-    @include respond-to(tablet) {
-      flex-direction: column;
-      align-items: flex-start;
-      width: 100%;
-      margin-bottom: 1rem;
-    }
+    // @include respond-to(tablet) {
+    //   // flex-direction: column;
+    //   align-items: flex-start;
+    //   width: 100%;
+    //   margin-bottom: 1rem;
+    // }
     
     a {
       display: flex;
       align-items: center;
       color: #7d7d9e;
-      font-size: 20px;
+      font-size: 14px;
       font-weight: 600;
       gap: 0.5rem;
       transition: color 0.2s ease;
@@ -197,6 +272,7 @@ $desktop: 1200px;
     display: flex;
     align-items: center;
     gap: 1rem;
+    justify-content: end;
     
     @include respond-to(tablet) {
       // flex-direction: column;
@@ -315,8 +391,9 @@ $desktop: 1200px;
 
 }
 
-}
 // Modal styles
+
+
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -381,4 +458,47 @@ $desktop: 1200px;
 @keyframes slideIn {
   from { transform: translateY(20px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUpMobileNav {
+  from {
+    transform: translateY(100%);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes navMobilePop {
+  0% {
+    transform: translateX(-50%) scale(0.92) translateY(60px);
+    opacity: 0.2;
+  }
+  60% {
+    transform: translateX(-50%) scale(1.04) translateY(-8px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spotlightFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// Responsive: Hide desktop nav, show mobile nav on tablet and below
+
+// @media (min-width: 993px) {
+//   .NavBar-mobile {
+//     display: none !important;
+//   }
+//   .navbar-container {
+//     display: flex;
+//   }
+// }
 }

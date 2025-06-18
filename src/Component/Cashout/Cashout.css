@@ -3,7 +3,7 @@
 }
 .Cashout .head p {
   color: var(--text-color);
-  width: 50%;
+  width: 100%;
 }
 .Cashout .head a {
   border: 1px solid var(--btn-color);
@@ -29,8 +29,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 .Cashout .Payment-methods .items .item {
+  min-width: 200px;
   padding: 5px;
   display: flex;
   flex-direction: column;

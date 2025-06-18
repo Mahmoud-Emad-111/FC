@@ -136,17 +136,17 @@ $desktop: 1200px;
   
   // Add spacing for components
   .container {
-    > * {
-      margin-bottom: 40px;
+    // > * {
+    //   margin-bottom: 40px;
       
-      @include respond-to(tablet) {
-        margin-bottom: 30px;
-      }
+    //   @include respond-to(tablet) {
+    //     margin-bottom: 30px;
+    //   }
       
-      @include respond-to(mobile) {
-        margin-bottom: 20px;
-      }
-    }
+    //   @include respond-to(mobile) {
+    //     margin-bottom: 20px;
+    //   }
+    // }
     
     // Remove br tags with CSS
     br {
