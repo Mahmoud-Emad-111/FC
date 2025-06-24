@@ -33,7 +33,7 @@ export default function SignIn() {
           setError(response.data.error);
         } else {
           localStorage.setItem('isLogin', true);
-                 navigate('/Earn');
+                 navigate('/Profile');
 
         }
       })
@@ -43,6 +43,10 @@ export default function SignIn() {
       });
   };
 
+  const handleGoogleLogin = () => {
+    window.location.href = "http://localhost:8000/api/user/google/redirect";
+  };
+
   return (
     <div className="SignIn">
       <div className="signin-container">
@@ -50,7 +54,7 @@ export default function SignIn() {
  
         {/* Social Sign In Buttons */}
         <div className="social-buttons">
-          <button className="social-button google-button">
+          <button className="social-button google-button" onClick={handleGoogleLogin}>
             <FcGoogle />
             <span>Sign in with Google</span>
           </button>
@@ -132,3 +136,5 @@ export default function SignIn() {
     </div>
   );
 }
+
+

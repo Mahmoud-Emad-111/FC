@@ -47,7 +47,7 @@ export default function SignUp() {
       localStorage.setItem('isLogin', true);
 
       // sessionStorage.setItem('token', JSON.stringify(response.data.data.token));
-      navigate('/Earn');
+      navigate('/Profile');
     })
     .catch(error => {
       console.error('Error during signup:', error);
@@ -57,6 +57,10 @@ export default function SignUp() {
     });
   };
 
+    const handleGoogleLogin = () => {
+    window.location.href = "http://localhost:8000/api/user/google/redirect";
+  };
+
   return (
     <div className="SignUp">
       <div className="signin-container">
@@ -64,10 +68,10 @@ export default function SignUp() {
 
         {/* Social Sign In Buttons */}
         <div className="social-buttons">
-          <button className="social-button google-button" type="button">
-            <FcGoogle />
-            <span>Sign in with Google</span>
-          </button>
+             <button className="social-button google-button" onClick={handleGoogleLogin}>
+                   <FcGoogle />
+                   <span>Sign in with Google</span>
+                 </button>
           <button className="social-button facebook-button" type="button">
             <FaFacebook />
             <span>Sign in with Facebook</span>

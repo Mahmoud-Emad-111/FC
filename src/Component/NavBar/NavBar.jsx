@@ -11,6 +11,9 @@ import { IoGameController, IoNotificationsSharp } from 'react-icons/io5';
 import { RxFileText } from 'react-icons/rx';
 import { IoIosArrowDown, IoIosCloseCircleOutline, IoMdPersonAdd } from 'react-icons/io';
 import { BiMoneyWithdraw } from 'react-icons/bi';
+import FakeLead from '../FakeLead/FakeLead';
+import https from '../https';
+import { FaWhatsapp, FaFacebookF, FaTelegram, FaCopy, FaRedo } from 'react-icons/fa';
 
 export default function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -18,6 +21,14 @@ export default function NavBar() {
   const [showSignIn, setShowSignIn] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
   const [isLogin, setisLogin] = useState(false);
+  const [showInviteModal, setShowInviteModal] = useState(false);
+  const [referralLink, setReferralLink] = useState('https://freecash.com/ref/user123');
+  const [copySuccess, setCopySuccess] = useState(false);
+
+  // بيانات المستخدم من البروفايل
+  const [userImage, setUserImage] = useState('');
+  const [userWallet, setUserWallet] = useState('0');
+  const [userName, setUserName] = useState('');
 
   // For mobile nav indicator
   const location = useLocation();
@@ -32,6 +43,19 @@ export default function NavBar() {
 
   useEffect(() => {
     setisLogin(localStorage.getItem('isLogin'));
+    // جلب بيانات المستخدم من الباك
+    https.post('/user/Profile')
+      .then(res => {
+        const user = res.data.data;
+        setUserImage(user.image || "https://randomuser.me/api/portraits/men/32.jpg");
+        setUserWallet(user.wallet || '0');
+        setUserName(user.name || '');
+      })
+      .catch(() => {
+        setUserImage("https://randomuser.me/api/portraits/men/32.jpg");
+        setUserWallet('0');
+        setUserName('');
+      });
   }, []);
 
   // Mobile nav links
@@ -68,6 +92,32 @@ export default function NavBar() {
     if (menuOpen) setMenuOpen(false);
     if (showSignIn) setShowSignIn(false);
   };
+
+  const handleInviteFriends = (e) => {
+    e.preventDefault();
+    setShowInviteModal(true);
+  };
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(referralLink)
+      .then(() => {
+        setCopySuccess(true);
+        setTimeout(() => setCopySuccess(false), 2000);
+      })
+      .catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+  };
+
+  const generateNewLink = () => {
+    // In a real app, you would call an API to generate a new link
+    // For now, we'll just simulate it with a random string
+    const randomString = Math.random().toString(36).substring(2, 8);
+    setReferralLink(`https://freecash.com/ref/${randomString}`);
+  };
+
+  // تحقق من حالة btn-Fake-Lead في localStorage
+  const showFakeLead = localStorage.getItem('btn-Fake-Lead') == 'true';
 
   return (
     <>
@@ -124,7 +174,7 @@ export default function NavBar() {
                   <div className='linkMenue-content'>
                     <Link to="/Profile"><TbFileInvoice /> <span>Quests</span></Link>
                     <Link to="/Profile"><BiMoneyWithdraw /> <span>Bonuses</span></Link>
-                    <Link to="/Profile"><IoMdPersonAdd /> <span>Invite friends</span></Link>
+                    <Link to="#" onClick={handleInviteFriends}><IoMdPersonAdd /> <span>Invite friends</span></Link>
                   </div>
                 </div>
               )}
@@ -132,14 +182,14 @@ export default function NavBar() {
             <div className="btn_auth">
               {isLogin ? (
                 <div className="user-info-navbar">
-                  <span className="wallet-balance">$125.75</span>
+                  <span className="wallet-balance">${userWallet}</span>
                   <div className="user-name">
                     <img
-                      src="https://randomuser.me/api/portraits/men/32.jpg"
+                      src={userImage}
                       alt="profile"
                       className="profile-avatar"
                     />
-                    <span className="profile-username">Alex_Smith</span>
+                    <span className="profile-username">{userName}</span>
                   </div>
                   <span className="notification-bell">
                     <IoNotificationsSharp />
@@ -159,96 +209,84 @@ export default function NavBar() {
           </div>
         </div>
       </nav>
-
-      {/* نافذة تسجيل الدخول */}
-      {showSignIn && (
-        <div
-          className="modal-overlay"
-          onClick={toggleSignIn}
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.75)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 2000,
-            padding: '1rem',
-            overflowY: 'auto',
-            animation: 'fadeIn 0.3s ease'
-          }}
-        >
-          <div className="modal-content" style={{position: 'relative'}} onClick={e => e.stopPropagation()}>
+      
+      {/* Invite Friends Modal */}
+      {showInviteModal && (
+        <div className="modal-overlay" onClick={() => setShowInviteModal(false)}>
+          <div className="modal-content invite-modal" onClick={e => e.stopPropagation()}>
             <button
               className="modal-close"
-              onClick={toggleSignIn}
-              style={{
-                position: 'absolute',
-                top: '20px',
-                right: '30px',
-                background: 'transparent',
-                border: 'none',
-                color: 'white',
-                fontSize: '30px',
-                cursor: 'pointer',
-                zIndex: 2001,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: '50%',
-                transition: 'background-color 0.2s ease'
-              }}
-              onMouseOver={e => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)')}
-              onMouseOut={e => (e.currentTarget.style.backgroundColor = 'transparent')}
+              onClick={() => setShowInviteModal(false)}
             >
               <IoIosCloseCircleOutline />
             </button>
-            <SignIn />
+            
+            <div className="invite-modal-header">
+              <h2>Invite Friends</h2>
+              <p>Share your referral link with friends and earn 5% of their earnings!</p>
+            </div>
+            
+            <div className="invite-modal-body">
+              <div className="referral-link-container">
+                <input 
+                  type="text" 
+                  value={referralLink} 
+                  readOnly 
+                  className="referral-link-input"
+                />
+                <div className="referral-link-actions">
+                  <button 
+                    className={`copy-link-btn ${copySuccess ? 'success' : ''}`} 
+                    onClick={copyToClipboard}
+                  >
+                    <FaCopy /> {copySuccess ? 'Copied!' : 'Copy'}
+                  </button>
+                  <button className="generate-link-btn" onClick={generateNewLink}>
+                    <FaRedo /> New Link
+                  </button>
+                </div>
+              </div>
+              
+              <div className="share-options">
+                <h3>Share your referral link</h3>
+                <div className="social-share-buttons">
+                  <a 
+                    href={`https://wa.me/?text=Join me on FreeCash and earn free money! ${referralLink}`} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="share-btn whatsapp"
+                  >
+                    <FaWhatsapp />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a 
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(referralLink)}`} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="share-btn facebook"
+                  >
+                    <FaFacebookF />
+                    <span>Facebook</span>
+                  </a>
+                  <a 
+                    href={`https://t.me/share/url?url=${encodeURIComponent(referralLink)}&text=Join me on FreeCash and earn free money!`} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="share-btn telegram"
+                  >
+                    <FaTelegram />
+                    <span>Telegram</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}
-      {showSignUp && (
-        <div className="modal-overlay" onClick={toggleSignUp}   style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.75)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 2000,
-            padding: '1rem',
-            overflowY: 'auto',
-            animation: 'fadeIn 0.3s ease'
-          }}>
-          <div className="modal-content" onClick={e => e.stopPropagation()} style={{position: 'relative'}}  >
-            <button className="modal-close" onClick={toggleSignUp} style={{
-                position: 'absolute',
-                top: '20px',
-                right: '30px',
-                background: 'transparent',
-                border: 'none',
-                color: 'white',
-                fontSize: '30px',
-                cursor: 'pointer',
-                zIndex: 2001,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: '50%',
-                transition: 'background-color 0.2s ease'
-              }} >
-              <IoIosCloseCircleOutline />
-            </button>
-            <SignUp />
-          </div>
-        </div>
-      )}
+      
+      {showSignIn && <SignIn toggleSignIn={toggleSignIn} toggleSignUp={toggleSignUp} />}
+      {showSignUp && <SignUp toggleSignIn={toggleSignIn} toggleSignUp={toggleSignUp} />}
+      {showFakeLead && <FakeLead />}
     </>
   )
 }

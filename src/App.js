@@ -7,6 +7,7 @@ import Profile from './Component/Profile/Profile';
 import Earn from './Component/Earn/Earn';
 import Offers from './Component/Offers/Offers';
 import Cashout from './Component/Cashout/Cashout';
+import OAuthSuccess from './Component/OAuthSuccess';
 let routers=createBrowserRouter([
   {
     // path:"",
@@ -46,6 +47,10 @@ let routers=createBrowserRouter([
       {
         path:"/Cashout",
         element:<Cashout/>
+      },
+      {
+        path:"/oauth-success",
+        element:<OAuthSuccess />
       },
     
     ]

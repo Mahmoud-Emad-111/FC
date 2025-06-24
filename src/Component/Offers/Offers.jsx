@@ -2,19 +2,22 @@ import React, { useEffect, useState } from 'react'
 import NavBar from '../NavBar/NavBar'
 import { DiAndroid } from 'react-icons/di'
 import { FaApple, FaChevronLeft, FaChevronRight, FaFire, FaStar } from "react-icons/fa6";
-import { FaTimes } from "react-icons/fa";import { IoIosDesktop, IoMdSearch } from 'react-icons/io'
+import { FaTimes } from "react-icons/fa";
+import { IoIosDesktop, IoMdSearch } from 'react-icons/io'
 import './Offers.css';
 import OfferCart from '../OfferCart/OfferCart'
 import Footer from '../Footer/Footer'
 import https from '../https'
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
 
 export default function Offers() {
   const [sort, setSort] = useState('highest');
   const [offers, setOffers] = useState([]);
   const [selectedOffer, setSelectedOffer] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // نفس طريقة Earn.jsx
     const getDeviceInfo = () => {
       const userAgent = navigator.userAgent;
       const platform = navigator.platform || "Unknown";
@@ -43,6 +46,7 @@ export default function Offers() {
     };
 
     const sendDeviceData = async () => {
+      setLoading(true);
       const device = getDeviceInfo();
       const location = await getLocationInfo();
       const payload = { ...device, ...location };
@@ -53,6 +57,8 @@ export default function Offers() {
       } catch (err) {
         setOffers([]);
         console.error("API Error:", err);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -72,6 +78,9 @@ export default function Offers() {
     }
     return stars;
   };
+
+  // Skeleton array for loading state
+  const skeletonArray = Array(12).fill(0);
 
   return (
     <div className='Offers'>
@@ -114,18 +123,30 @@ export default function Offers() {
         </div>
 
         <div className="offers-content">
-          {offers.map((item, index) => (
-            <div key={index} onClick={() => setSelectedOffer(item)} className="cursor-pointer">
-              <OfferCart
-                className="offerItem"
-                image={item.image_url}
-                name={item.name}
-                price={item.payout ? `$${(item.payout / 100).toFixed(2)}` : ""}
-                task={item.categories}
-                rate={item.rate || 5}
-              />
-            </div>
-          ))}
+          {loading ? (
+            skeletonArray.map((_, idx) => (
+              <div key={idx} className="cursor-pointer">
+                  <Skeleton height={220} width={145} borderRadius={16} highlightColor='#141524'  baseColor="#252539" />
+                <div style={{ marginTop: 1 }}>
+                  <Skeleton width={80} height={18}  highlightColor='#141524'  baseColor="#252539" />
+                  <Skeleton width={60} height={14} style={{ marginTop: 1 }}  highlightColor='#141524'  baseColor="#252539" />
+                </div>
+              </div>
+            ))
+          ) : (
+            offers.map((item, index) => (
+              <div key={index} onClick={() => setSelectedOffer(item)} className="cursor-pointer">
+                <OfferCart
+                  className="offerItem"
+                  image={item.image_url}
+                  name={item.name}
+                  price={item.payout ? `$${(item.payout / 100).toFixed(2)}` : ""}
+                  task={item.categories}
+                  rate={item.rate || 5}
+                />
+              </div>
+            ))
+          )}
         </div>
       </div>
       {/* Modal */}
