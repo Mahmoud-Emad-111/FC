@@ -24,6 +24,7 @@ export default function NavBar() {
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [referralLink, setReferralLink] = useState('https://freecash.com/ref/user123');
   const [copySuccess, setCopySuccess] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 853);
 
   // بيانات المستخدم من البروفايل
   const [userImage, setUserImage] = useState('');
@@ -38,7 +39,20 @@ export default function NavBar() {
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    
+    // إضافة مراقبة لتغيير حجم الشاشة
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 853);
+      if (window.innerWidth > 853) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   useEffect(() => {
@@ -62,7 +76,7 @@ export default function NavBar() {
   const navLinks = [
     { to: "/Earn", label: "earn", icon: <FaMoneyBillTransfer /> },
     { to: "/Cashout", label: "cashout", icon: <TbCashRegister /> },
-    { to: "/offers", label: "My offers", icon: <IoGameController /> },
+    { to: "/my-offers", label: "My offers", icon: <IoGameController /> },
     { to: "/Profile", label: "Rewards", icon: <FaGift /> }
   ];
 
@@ -96,6 +110,9 @@ export default function NavBar() {
   const handleInviteFriends = (e) => {
     e.preventDefault();
     setShowInviteModal(true);
+    if (isMobile) {
+      setMenuOpen(false);
+    }
   };
 
   const copyToClipboard = () => {
@@ -126,12 +143,14 @@ export default function NavBar() {
           <div className="NavBar-mobile">
             <div className="container">
               <div className="navbar-links" style={{ position: "relative" }}>
+                <div className="nav-indicator" ref={indicatorRef}></div>
                 {navLinks.map((link, idx) => (
                   <Link
                     key={link.to}
                     to={link.to}
                     ref={el => navLinksRef.current[idx] = el}
                     className={location.pathname.startsWith(link.to) ? "active" : ""}
+                    onClick={closeMenu}
                   >
                     {link.icon} <span>{link.label}</span>
                   </Link>
@@ -152,28 +171,28 @@ export default function NavBar() {
           <div className={`navbar-menu ${menuOpen ? 'active' : ''}`}>
             <div className="navbar-links">
               {isLogin && (
-                <Link to="/Earn">
+                <Link to="/Earn" onClick={closeMenu}>
                   <FaMoneyBillTransfer /> <span>earn</span>
                 </Link>
               )}
               {isLogin && (
-                <Link to="/Cashout">
+                <Link to="/Cashout" onClick={closeMenu}>
                   <TbCashRegister /> <span>cashout</span>
                 </Link>
               )}
               {isLogin && (
-                <Link to="/offers">
+                <Link to="/my-offers" onClick={closeMenu}>
                   <IoGameController /> <span>My offers</span>
                 </Link>
               )}
               {isLogin && (
                 <div className="linkMenue">
-                  <Link to="/Profile">
+                  <Link to="/Profile" onClick={closeMenu}>
                     <FaGift /> <span>Rewards</span><IoIosArrowDown />
                   </Link>
                   <div className='linkMenue-content'>
-                    <Link to="/Profile"><TbFileInvoice /> <span>Quests</span></Link>
-                    <Link to="/Profile"><BiMoneyWithdraw /> <span>Bonuses</span></Link>
+                    <Link to="/Profile" onClick={closeMenu}><TbFileInvoice /> <span>Quests</span></Link>
+                    <Link to="/Profile" onClick={closeMenu}><BiMoneyWithdraw /> <span>Bonuses</span></Link>
                     <Link to="#" onClick={handleInviteFriends}><IoMdPersonAdd /> <span>Invite friends</span></Link>
                   </div>
                 </div>
@@ -181,7 +200,7 @@ export default function NavBar() {
             </div>
             <div className="btn_auth">
               {isLogin ? (
-                <div className="user-info-navbar">
+                <Link to="/Profile" className="user-info-navbar" onClick={closeMenu}>
                   <span className="wallet-balance">${userWallet}</span>
                   <div className="user-name">
                     <img
@@ -194,7 +213,7 @@ export default function NavBar() {
                   <span className="notification-bell">
                     <IoNotificationsSharp />
                   </span>
-                </div>
+                </Link>
               ) : (
                 <>
                   <button className="signin-btn" onClick={toggleSignIn}>

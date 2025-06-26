@@ -417,3 +417,501 @@ $border-color: #333333;
 }
 
 /* نافذة الإعدادات */
+
+  // إضافة ستايل لقسم إحصائيات الـ cashout
+  .withdrawals-content {
+    padding: 0;
+    
+    // ستايل حالة التحميل
+    .loading-spinner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 0;
+      
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        border-top-color: $primary-color;
+        animation: spin 1s ease-in-out infinite;
+        margin-bottom: 1rem;
+      }
+      
+      p {
+        color: $text-secondary;
+        font-size: 0.9rem;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    }
+    
+    // ستايل لوحة معلومات الـ cashout
+    .cashout-dashboard {
+      .cashout-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        
+        h3 {
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: white;
+          margin: 0;
+        }
+        
+        .new-cashout-btn {
+          background-color: $primary-color;
+          color: #000;
+          border: none;
+          border-radius: 8px;
+          padding: 0.6rem 1.2rem;
+          font-size: 0.9rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background-color 0.2s;
+          
+          &:hover {
+            background-color: darken($primary-color, 5%);
+          }
+        }
+      }
+      
+      // ستايل بطاقة الرصيد
+      .cashout-balance-card {
+        background: linear-gradient(135deg, #2c2e45 0%, #1a1b2e 100%);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        
+        .balance-info {
+          .balance-label {
+            font-size: 0.9rem;
+            color: $text-secondary;
+            margin-bottom: 0.5rem;
+          }
+          
+          .balance-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+          }
+          
+          .balance-description {
+            font-size: 0.8rem;
+            color: $text-secondary;
+          }
+        }
+        
+        .balance-icon {
+          background-color: rgba(1, 214, 118, 0.15);
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          
+          svg {
+            font-size: 1.8rem;
+            color: $primary-color;
+          }
+        }
+      }
+      
+      // ستايل شبكة الإحصائيات
+      .cashout-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        
+        @media (max-width: 768px) {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        
+        @media (max-width: 480px) {
+          grid-template-columns: 1fr;
+        }
+        
+        .stat-card {
+          background-color: #1d1e30;
+          border-radius: 12px;
+          padding: 1.2rem;
+          position: relative;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          
+          .stat-icon {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            
+            &.pending-icon {
+              background-color: #f59e0b;
+            }
+            
+            &.requested-icon {
+              background-color: #3b82f6;
+            }
+            
+            &.approved-icon {
+              background-color: #10b981;
+            }
+          }
+          
+          .stat-details {
+            margin-bottom: 0.8rem;
+            
+            .stat-value {
+              font-size: 1.5rem;
+              font-weight: 700;
+              color: white;
+              margin-bottom: 0.3rem;
+            }
+            
+            .stat-label {
+              font-size: 0.85rem;
+              color: $text-secondary;
+            }
+          }
+          
+          .stat-count {
+            font-size: 0.8rem;
+            color: $text-secondary;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+          }
+        }
+      }
+      
+      // ستايل سجل السحوبات
+      .cashout-history {
+        background-color: #1d1e30;
+        border-radius: 12px;
+        padding: 1.5rem;
+        
+        h4 {
+          font-size: 1rem;
+          font-weight: 600;
+          color: white;
+          margin-bottom: 1rem;
+        }
+        
+        .history-placeholder {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 2rem 0;
+          text-align: center;
+          
+          p {
+            color: $text-secondary;
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+    
+    // ستايل حالة عدم وجود بيانات
+    .no-cashout-data {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 0;
+      text-align: center;
+      
+      .no-data-icon {
+        margin-bottom: 1.5rem;
+        
+        img {
+          width: 80px;
+          height: 80px;
+        }
+      }
+      
+      h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 0.8rem;
+      }
+      
+      p {
+        color: $text-secondary;
+        margin-bottom: 1.5rem;
+        max-width: 400px;
+      }
+      
+      .start-cashout-btn {
+        background-color: $primary-color;
+        color: #000;
+        border: none;
+        border-radius: 30px;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: background-color 0.2s;
+        
+        &:hover {
+          background-color: darken($primary-color, 5%);
+        }
+        
+        svg {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+
+  // إضافة ستايل لقسم العروض قيد التنفيذ
+  .in-progress-content {
+    padding: 1rem 0;
+    
+    .offers-loading {
+      .offers-table-skeleton {
+        border-radius: 12px;
+        overflow: hidden;
+        
+        .table-header-skeleton {
+          margin-bottom: 1px;
+        }
+        
+        .table-row-skeleton {
+          margin-bottom: 1px;
+        }
+      }
+    }
+    
+    .offers-table-container {
+      background-color: #1f2032;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      
+      .offers-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        
+        th, td {
+          padding: 1rem;
+          text-align: left;
+        }
+        
+        th {
+          background-color: #252539;
+          color: #a0a0b0;
+          font-weight: 600;
+          font-size: 0.85rem;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          
+          &:first-child {
+            padding-left: 1.5rem;
+          }
+          
+          &:last-child {
+            padding-right: 1.5rem;
+          }
+        }
+        
+        tbody {
+          tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background-color 0.2s;
+            
+            &:hover {
+              background-color: rgba(255, 255, 255, 0.03);
+            }
+            
+            &:last-child {
+              border-bottom: none;
+            }
+            
+            td {
+              &:first-child {
+                padding-left: 1.5rem;
+              }
+              
+              &:last-child {
+                padding-right: 1.5rem;
+              }
+            }
+          }
+        }
+        
+        .offer-cell {
+          min-width: 200px;
+          
+          .offer-info {
+            display: flex;
+            align-items: center;
+            
+            .offer-image {
+              width: 40px;
+              height: 40px;
+              border-radius: 8px;
+              overflow: hidden;
+              margin-right: 1rem;
+              
+              img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+              }
+            }
+            
+            .offer-name {
+              h3 {
+                font-size: 0.95rem;
+                font-weight: 600;
+                margin: 0;
+                color: white;
+              }
+            }
+          }
+        }
+        
+        .progress-cell {
+          min-width: 150px;
+          
+          .progress-container {
+            .progress-bar {
+              height: 6px;
+              background-color: rgba(255, 255, 255, 0.1);
+              border-radius: 3px;
+              overflow: hidden;
+              margin-bottom: 0.5rem;
+              
+              .progress {
+                height: 100%;
+                background-color: var(--btn-color);
+                border-radius: 3px;
+              }
+            }
+            
+            .progress-text {
+              display: flex;
+              justify-content: space-between;
+              font-size: 0.75rem;
+              color: #a0a0b0;
+            }
+          }
+        }
+        
+        .steps-cell {
+          min-width: 180px;
+          
+          .completed-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            
+            .step-badge {
+              background-color: rgba(1, 214, 118, 0.15);
+              color: var(--btn-color);
+              font-size: 0.75rem;
+              padding: 0.3rem 0.6rem;
+              border-radius: 4px;
+              white-space: nowrap;
+              
+              &.more {
+                background-color: rgba(255, 255, 255, 0.1);
+                color: #a0a0b0;
+              }
+            }
+          }
+          
+          .no-steps {
+            font-size: 0.8rem;
+            color: #a0a0b0;
+            font-style: italic;
+          }
+        }
+        
+        .reward-cell {
+          min-width: 100px;
+          
+          .reward-amount {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--btn-color);
+          }
+        }
+        
+        .action-cell {
+          min-width: 120px;
+          
+          .continue-btn {
+            background-color: var(--btn-color);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            
+            &:hover {
+              opacity: 0.9;
+            }
+          }
+        }
+      }
+      
+      @media (max-width: 992px) {
+        overflow-x: auto;
+        
+        .offers-table {
+          min-width: 800px;
+        }
+      }
+    }
+    
+    .no-offers {
+      text-align: center;
+      padding: 2rem 0;
+      
+      h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: white;
+      }
+      
+      p {
+        color: #a0a0b0;
+        margin-bottom: 1rem;
+      }
+      
+      button {
+        background-color: var(--btn-color);
+        color: #000;
+        border: none;
+        border-radius: 6px;
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    }
+  }

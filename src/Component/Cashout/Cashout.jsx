@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import NavBar from '../NavBar/NavBar'
 import { Link } from 'react-router-dom'
 import './Cashout.css';
@@ -6,15 +6,41 @@ import image1 from '../../Assets/cashout/1.png';
 import image2 from '../../Assets/cashout/2.jpg';
 import image3 from '../../Assets/cashout/3.jpg';
 import Footer from '../Footer/Footer';
-import { FaTimes } from 'react-icons/fa';
+import { FaTimes, FaCheckCircle } from 'react-icons/fa';
+import https from '../https';
 
 export default function Cashout() {
   const [selectedPayment, setSelectedPayment] = useState(null);
+  const [cashoutStats, setCashoutStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [accountValue, setAccountValue] = useState('');
+  const [amountValue, setAmountValue] = useState('');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(null);
+
+  // جلب إحصائيات الـ cashout
+  useEffect(() => {
+    const fetchCashoutStats = async () => {
+      try {
+        setLoading(true);
+        const response = await https.get('/Cashout/stats');
+        if (response.data) {
+          setCashoutStats(response.data);
+        }
+      } catch (error) {
+        console.error('Error fetching cashout stats:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCashoutStats();
+  }, []);
 
   const paymentMethods = [
     { 
       id: 1, 
-      name: 'Stake', 
+      name: 'stake', 
       image: image1, 
       minAmount: '$0.25', 
       description: 'Withdraw directly to your Stake account',
@@ -23,15 +49,16 @@ export default function Cashout() {
     },
     { 
       id: 2, 
-      name: 'VISA', 
+      name: 'visa', 
       image: image2, 
       minAmount: '$5.00', 
       description: 'Get a virtual VISA gift card',
-      requiresAccount: false
+      requiresAccount: true, // تغيير من false إلى true
+      accountLabel: 'Email Address' // إضافة accountLabel
     },
     { 
       id: 3, 
-      name: 'PayPal', 
+      name: 'paypal', 
       image: image3, 
       minAmount: '$5.00', 
       description: 'Withdraw cash directly to your PayPal account',
@@ -42,6 +69,66 @@ export default function Cashout() {
 
   const openPaymentModal = (payment) => {
     setSelectedPayment(payment);
+    setAccountValue('');
+    setAmountValue('');
+    setError('');
+    setSuccess(null);
+  };
+
+  const handleAccountChange = (e) => {
+    setAccountValue(e.target.value);
+  };
+
+  const handleAmountChange = (e) => {
+    setAmountValue(e.target.value);
+  };
+
+  const handleCashout = async () => {
+    // التحقق من صحة البيانات
+    if (selectedPayment.requiresAccount && !accountValue.trim()) {
+      setError(`Please enter your ${selectedPayment.accountLabel}`);
+      return;
+    }
+
+    if (!amountValue || parseFloat(amountValue) < parseFloat(selectedPayment.minAmount.replace('$', ''))) {
+      setError(`Minimum amount is ${selectedPayment.minAmount}`);
+      return;
+    }
+
+    try {
+      // إرسال طلب الـ cashout
+      const response = await https.post('/Cashout/Store', {
+        wallet: selectedPayment.name,
+        amount: parseFloat(amountValue),
+        account: accountValue || null
+      });
+
+      if (response.data && response.data.status === "success") {
+        // تخزين بيانات النجاح
+        setSuccess({
+          message: response.data.message,
+          newBalance: response.data.data.new_balance,
+          cashout: response.data.data.cashout
+        });
+        setError('');
+        
+        // بعد 3 ثواني، أغلق النافذة المنبثقة
+        setTimeout(() => {
+          setSelectedPayment(null);
+          setSuccess(null);
+        }, 3000);
+      } else {
+        // معالجة رسائل الخطأ المختلفة
+        if (response.data.status === "error" && response.data.message) {
+          setError(response.data.message);
+        } else {
+          setError('An error occurred. Please try again.');
+        }
+      }
+    } catch (error) {
+      console.error('Error processing cashout:', error);
+      setError('An error occurred. Please try again.');
+    }
   };
 
   return (
@@ -53,6 +140,8 @@ export default function Cashout() {
             <p>Redeem your Freecash earnings directly to PayPal, Amazon, Bitcoin and more! Withdraw to your crypto wallet starting at just $0.50, and to Stake starting at $0.25!</p>
             <Link to="/Profile">My Withdrawals</Link>
             </div>
+            
+         
         </div>
 
         <div className="Payment-methods">
@@ -90,34 +179,55 @@ export default function Cashout() {
                         </button>
                     </div>
                     <div className="payment-modal-content">
-                        <div className="payment-image">
-                            <img src={selectedPayment.image} alt={selectedPayment.name} />
-                        </div>
-                        <div className="payment-details">
-                            <p className="min-amount">Minimum: {selectedPayment.minAmount}</p>
-                            <p className="description">{selectedPayment.description}</p>
-                        </div>
-                        <div className="payment-form">
-                            {selectedPayment.requiresAccount && (
-                                <div className="form-group">
-                                    <label>{selectedPayment.accountLabel}</label>
-                                    <input 
-                                        type="text" 
-                                        placeholder={`Enter your ${selectedPayment.accountLabel}`} 
-                                    />
-                                </div>
-                            )}
-                            <div className="form-group">
-                                <label>Amount ($)</label>
-                                <input 
-                                    type="number" 
-                                    min={selectedPayment.minAmount.replace('$', '')} 
-                                    step="0.01" 
-                                    placeholder="Enter amount" 
-                                />
+                        {success ? (
+                            <div className="success-message">
+                                <FaCheckCircle className="success-icon" />
+                                <h3>{success.message}</h3>
+                                <p>Your new balance: ${success.newBalance}</p>
+                                <p>Status: {success.cashout.status}</p>
                             </div>
-                            <button className="cashout-btn">Cashout Now</button>
-                        </div>
+                        ) : (
+                            <>
+                                <div className="payment-image">
+                                    <img src={selectedPayment.image} alt={selectedPayment.name} />
+                                </div>
+                                <div className="payment-details">
+                                    <p className="min-amount">Minimum: {selectedPayment.minAmount}</p>
+                                    <p className="description">{selectedPayment.description}</p>
+                                </div>
+                                {error && <p className="error-message">{error}</p>}
+                                <div className="payment-form">
+                                    {selectedPayment.requiresAccount && (
+                                        <div className="form-group">
+                                            <label>{selectedPayment.accountLabel}</label>
+                                            <input 
+                                                type="text" 
+                                                placeholder={`Enter your ${selectedPayment.accountLabel}`} 
+                                                value={accountValue}
+                                                onChange={handleAccountChange}
+                                            />
+                                        </div>
+                                    )}
+                                    <div className="form-group">
+                                        <label>Amount ($)</label>
+                                        <input 
+                                            type="number" 
+                                            min={selectedPayment.minAmount.replace('$', '')} 
+                                            step="0.01" 
+                                            placeholder="Enter amount" 
+                                            value={amountValue}
+                                            onChange={handleAmountChange}
+                                        />
+                                    </div>
+                                    <button 
+                                        className="cashout-btn"
+                                        onClick={handleCashout}
+                                    >
+                                        Cashout Now
+                                    </button>
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
             </div>

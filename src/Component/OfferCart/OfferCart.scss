@@ -1,109 +1,121 @@
-.cart{
-    padding: 8px 12px;
-    border-radius: 15px;
-    background-color: #252539;
-    width: fit-content;
-    height: 100%;
-    cursor: pointer;
-        transition: all 0.5s ease;
-
-     &:hover {
-          img {
-            filter: blur(10px);
-          }
-          .cart {
-            background-color: #33334d;
-            .StartOffer {
-              opacity: 1;
-            }
-          }
-        }
-
-    .cursor-pointer{
-        height: 278px;
+.cart {
+  padding: 8px 10px;
+  border-radius: 15px;
+  background-color: #252539;
+  width: fit-content;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  
+  // تعديل في الـ slider
+  .Earn & {
+    // .image {
+    //   width: 120px !important;
+    //   height: 120px !important;
+      
+    //   img, svg {
+    //     max-width: 100%;
+    //     max-height: 100%;
+    //     object-fit: contain;
+    //   }
+    // }
+    
+    .price, .name {
+      font-size: 13px;
     }
-    .image{
-   
-        position: relative;
-        width: 134px;
-            display: flex;
-            align-items: center ;
-            justify-content: center;        
-        img,svg{
-            transition: all 0.3s ease;
-            width: 100%;
-
-            border-radius: 6px;
-            transition-duration: 0.5s ease;
-        }
-        img{
-            // height: 100%;
-            display: flex;
-            align-items: center ;
-            
-
-        }
-        .StartOffer{
-            position: absolute;
-            top:50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            
-
-            color: white;
-            font-size: 10px;
-            font-weight: 700;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            flex-direction: column;
-            justify-content: center;
-            border-radius: 6px;
-            transition-duration: 0.5s;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            p{
-                font-weight: bold;
-                font-size: 20px;
-                margin: 0px;
-            }
-            svg{
-                font-size: 30px;
-                color: var(--btn-color);
-            }
-        }
-
+    
+    .task {
+      font-size: 11px;
     }
-    .cart_data{
-        .tasks-list{
-            display: flex;
-            gap: 5px;
-            align-items: center;
-        }
-        margin-top: 8px;
-        span{
-            color: white;
-            font-size: 12px;
-            display: block;
-        }
-        .task{
-            color: var(--text-color);
-        }
-        .price{
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            .rate{
-                display: flex;
-                align-items: center;
-                gap: 3px;
-                font-size: 10px;
-                font-weight: 700;
-                svg{
-                    color: yellow;
-                }
-            }
-        }
+  }
+  
+  &:hover {
+    img {
+      filter: blur(10px);
     }
+    .cart {
+      background-color: #33334d;
+    }
+    .cart .StartOffer {
+      opacity: 1;
+    }
+  }
+  
+  .image {
+    position: relative;
+    width: 134px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    img, svg {
+      transition: all 0.3s ease;
+      width: 100%;
+      border-radius: 6px;
+      transition-duration: 0.5s ease;
+    }
+    img {
+      display: flex;
+      align-items: center;
+    }
+    .StartOffer {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 6px;
+      transition-duration: 0.5s;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      p {
+        font-weight: bold;
+        font-size: 20px;
+        margin: 0px;
+      }
+      svg {
+        font-size: 30px;
+        color: var(--btn-color);
+      }
+    }
+  }
+  .cart_data {
+    .tasks-list {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    margin-top: 8px;
+    span {
+      color: white;
+      font-size: 12px;
+      display: block;
+    }
+    .task {
+      color: var(--text-color);
+    }
+    .price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .rate {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 10px;
+        font-weight: 700;
+        svg {
+          color: yellow;
+        }
+      }
+    }
+  }
 }

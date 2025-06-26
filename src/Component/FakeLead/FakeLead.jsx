@@ -9,7 +9,7 @@ const getRandomColor = () => {
   return colors[Math.floor(Math.random() * colors.length)];
 };
 // وقت عشوائي بين دقيقة و3 دقائق (بالملي ثانية)
-const getRandomInterval = () => Math.floor(Math.random() * (180000 - 60000 + 1)) + 60000;
+const getRandomInterval = () => Math.floor(Math.random() * (6000 - 6000 + 1)) + 6000;
 
 export default function FakeLead() {
   const [leads, setLeads] = useState([]);

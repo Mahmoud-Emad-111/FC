@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaCog, FaArrowRight, FaCoins, FaUsers, FaMoneyBillWave, FaChartLine } from 'react-icons/fa';
+import { FaCog, FaArrowRight, FaCoins, FaUsers, FaMoneyBillWave, FaChartLine, FaCheck, FaPlay } from 'react-icons/fa';
 import './Profile.css';
 import NavBar from '../NavBar/NavBar';
 import Footer from '../Footer/Footer';
@@ -7,12 +7,18 @@ import ProfileCart from '../ProfileCart/ProfileCart';
 import https from '../https';
 import FakeLead from '../FakeLead/FakeLead';
 import { useNavigate } from 'react-router-dom';
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
 
 export default function Profile() {
-  const [activeTab, setActiveTab] = useState('inProgress');
+  const [activeTab, setActiveTab] = useState('inProgress'); // تغيير التاب الافتراضي إلى inProgress
   const [profile, setProfile] = useState({});
   const [loading, setLoading] = useState(true);
   const [showSettings, setShowSettings] = useState(false);
+  const [cashoutStats, setCashoutStats] = useState(null);
+  const [cashoutLoading, setCashoutLoading] = useState(true);
+  const [myOffers, setMyOffers] = useState([]);
+  const [myOffersLoading, setMyOffersLoading] = useState(true);
   const navigate = useNavigate();
 
   // حالة الزر من localStorage
@@ -28,6 +34,40 @@ export default function Profile() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
+      
+    // جلب إحصائيات الـ cashout
+    const fetchCashoutStats = async () => {
+      try {
+        setCashoutLoading(true);
+        const response = await https.get('/Cashout/stats');
+        if (response.data && response.data.status === "success") {
+          setCashoutStats(response.data.data);
+        }
+      } catch (error) {
+        console.error('Error fetching cashout stats:', error);
+      } finally {
+        setCashoutLoading(false);
+      }
+    };
+
+    // جلب العروض قيد التنفيذ
+    const fetchMyOffers = async () => {
+      try {
+        setMyOffersLoading(true);
+        const response = await https.get('/Offers/my-offers');
+        if (response.data) {
+          setMyOffers(response.data);
+        }
+      } catch (error) {
+        console.error('Error fetching my offers:', error);
+        setMyOffers([]);
+      } finally {
+        setMyOffersLoading(false);
+      }
+    };
+
+    fetchCashoutStats();
+    fetchMyOffers();
   }, []);
 
   // عند تغيير الزر
@@ -57,6 +97,18 @@ export default function Profile() {
     ) // أو استخدم navigate('/') لو عندك useNavigate
   };
 
+  // حساب نسبة التقدم
+  const calculateProgress = (offer) => {
+    if (!offer || !offer.events || offer.events.length === 0) return 0;
+    const completedEvents = offer.events.filter(event => event.status === 1);
+    return Math.round((completedEvents.length / offer.events.length) * 100);
+  };
+
+  // تنسيق العملة
+  const formatCurrency = (cents) => {
+    return `$${(cents / 100000).toFixed(2)}`;
+  };
+
   const cartItmes = [
     {
       title: "Total Earnings",
@@ -79,6 +131,9 @@ export default function Profile() {
       icon: <FaChartLine />,
     },
   ];
+
+  // مصفوفة للـ skeleton أثناء التحميل
+  const skeletonArray = Array(3).fill(0);
 
   return (
     <div className="profile-page">
@@ -221,12 +276,7 @@ export default function Profile() {
             >
               Earnings in progress
             </button>
-            <button
-              className={activeTab === 'earnings' ? 'active' : ''}
-              onClick={() => handleTabChange('earnings')}
-            >
-              Earnings
-            </button>
+           
             <button
               className={activeTab === 'withdrawals' ? 'active' : ''}
               onClick={() => handleTabChange('withdrawals')}
@@ -238,38 +288,195 @@ export default function Profile() {
           {/* Tab content */}
           <div className="tab-content">
             {activeTab === 'inProgress' && (
-              <div className="no-offers">
-                <div className="no-offers-icon">
-                  <img src="https://img.icons8.com/fluency/96/null/empty-box.png" alt="Empty box" />
-                </div>
-                <p>You have not started any featured offers in the last year</p>
-                <button className="start-earning-btn">
-                  Start Earning <FaArrowRight />
-                </button>
+              <div className="in-progress-content">
+                {myOffersLoading ? (
+                  <div className="offers-loading">
+                    <div className="offers-table-skeleton">
+                      <div className="table-header-skeleton">
+                        <Skeleton height={40} width="100%" highlightColor='#141524' baseColor="#252539" />
+                      </div>
+                      {skeletonArray.map((_, idx) => (
+                        <div key={idx} className="table-row-skeleton">
+                          <Skeleton height={60} width="100%" highlightColor='#141524' baseColor="#252539" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : myOffers.length > 0 ? (
+                  <div className="offers-table-container">
+                    <table className="offers-table">
+                      <thead>
+                        <tr>
+                          <th>Offer</th>
+                          <th>Progress</th>
+                          <th>Completed Steps</th>
+                          <th>Reward</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {myOffers.map((offer) => {
+                          // حساب الخطوات المكتملة والمتبقية
+                          const completedEvents = offer.events.filter(event => event.status === 1);
+                          const completedCount = completedEvents.length;
+                          const totalCount = offer.events.length;
+                          const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+                          
+                          // حساب المبلغ المكتسب
+                          const earnedAmount = completedEvents.reduce((sum, event) => sum + event.payout, 0);
+                          
+                          return (
+                            <tr key={offer.id}>
+                              <td className="offer-cell">
+                                <div className="offer-info">
+                                  <div className="offer-image">
+                                    <img src={offer.image_url} alt={offer.name} />
+                                  </div>
+                                  <div className="offer-name">
+                                    <h3>{offer.name}</h3>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="progress-cell">
+                                <div className="progress-container">
+                                  <div className="progress-bar">
+                                    <div 
+                                      className="progress" 
+                                      style={{ width: `${progressPercent}%` }}
+                                    ></div>
+                                  </div>
+                                  <div className="progress-text">
+                                    <span>{completedCount}/{totalCount}</span>
+                                    <span>{progressPercent}%</span>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="steps-cell">
+                                {completedEvents.length > 0 ? (
+                                  <div className="completed-steps">
+                                    {completedEvents.map((event, index) => (
+                                      <div key={event.id} className="step-badge">
+                                        {event.name.substring(0, 15)}{event.name.length > 15 ? '...' : ''}
+                                      </div>
+                                    )).slice(0, 2)}
+                                    {completedEvents.length > 2 && (
+                                      <div className="step-badge more">+{completedEvents.length - 2}</div>
+                                    )}
+                                  </div>
+                                ) : (
+                                  <span className="no-steps">No steps completed</span>
+                                )}
+                              </td>
+                              <td className="reward-cell">
+                                <div className="reward-amount">
+                                  {formatCurrency(offer.payout_cents)}
+                                </div>
+                              </td>
+                              <td className="action-cell">
+                                <button className="continue-btn">
+                                  Continue
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div className="no-offers">
+                    <h3>No offers in progress</h3>
+                    <p>Start earning by completing offers</p>
+                    <button onClick={() => navigate('/Offers')}>
+                      Browse Offers
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
-            {activeTab === 'earnings' && (
-              <div className="no-offers">
-                <div className="no-offers-icon">
-                  <img src="https://img.icons8.com/fluency/96/null/money-bag.png" alt="Money bag" />
-                </div>
-                <p>No earnings recorded yet</p>
-                <button className="start-earning-btn">
-                  Start Earning <FaArrowRight />
-                </button>
-              </div>
-            )}
+         
 
             {activeTab === 'withdrawals' && (
-              <div className="no-offers">
-                <div className="no-offers-icon">
-                  <img src="https://img.icons8.com/fluency/96/null/withdrawal.png" alt="Withdrawal" />
-                </div>
-                <p>No withdrawals recorded</p>
-                <button className="start-earning-btn">
-                  Start Earning <FaArrowRight />
-                </button>
+              <div className="withdrawals-content">
+                {cashoutLoading ? (
+                  <div className="loading-spinner">
+                    <div className="spinner"></div>
+                    <p>Loading your cashout statistics...</p>
+                  </div>
+                ) : cashoutStats ? (
+                  <div className="cashout-dashboard">
+                    <div className="cashout-header">
+                      <h3>Cashout Dashboard</h3>
+                      <button className="new-cashout-btn" onClick={() => navigate('/Cashout')}>
+                        Request New Cashout
+                      </button>
+                    </div>
+                    
+                    <div className="cashout-balance-card">
+                      <div className="balance-info">
+                        <div className="balance-label">Current Balance</div>
+                        <div className="balance-value">${cashoutStats.current_balance || "0.00"}</div>
+                        <div className="balance-description">Available for withdrawal</div>
+                      </div>
+                      <div className="balance-icon">
+                        <FaMoneyBillWave />
+                      </div>
+                    </div>
+                    
+                    <div className="cashout-stats-grid">
+                      <div className="stat-card">
+                        <div className="stat-icon pending-icon"></div>
+                        <div className="stat-details">
+                          <div className="stat-value">${cashoutStats.pending_amount || "0.00"}</div>
+                          <div className="stat-label">Pending Withdrawals</div>
+                        </div>
+                        <div className="stat-count">{cashoutStats.pending_count || 0} requests</div>
+                      </div>
+                      
+                      <div className="stat-card">
+                        <div className="stat-icon requested-icon"></div>
+                        <div className="stat-details">
+                          <div className="stat-value">${cashoutStats.total_requested || "0.00"}</div>
+                          <div className="stat-label">Total Requested</div>
+                        </div>
+                      </div>
+                      
+                      <div className="stat-card">
+                        <div className="stat-icon approved-icon"></div>
+                        <div className="stat-details">
+                          <div className="stat-value">${cashoutStats.total_approved || "0.00"}</div>
+                          <div className="stat-label">Total Approved</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="cashout-history">
+                      <h4>Recent Withdrawals</h4>
+                      {cashoutStats.pending_count > 0 ? (
+                        <div className="history-placeholder">
+                          <p>You have {cashoutStats.pending_count} pending withdrawal requests.</p>
+                          <p>Total amount: ${cashoutStats.pending_amount}</p>
+                        </div>
+                      ) : (
+                        <div className="history-placeholder">
+                          <p>No recent withdrawal activity</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="no-cashout-data">
+                    <div className="no-data-icon">
+                      <img src="https://img.icons8.com/fluency/96/null/withdrawal.png" alt="Withdrawal" />
+                    </div>
+                    <h3>No Withdrawal History</h3>
+                    <p>You haven't made any withdrawal requests yet. Start earning and cash out your rewards!</p>
+                    <button className="start-cashout-btn" onClick={() => navigate('/Cashout')}>
+                      Request Your First Cashout <FaArrowRight />
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

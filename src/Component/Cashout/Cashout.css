@@ -176,4 +176,65 @@
     transform: translateY(0);
     opacity: 1;
   }
+}
+.Cashout .cashout-stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 2rem 0;
+  background: rgba(33, 34, 54, 0.69);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+.Cashout .cashout-stats .stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+.Cashout .cashout-stats .stat-item .stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--btn-color);
+  margin-bottom: 0.5rem;
+}
+.Cashout .cashout-stats .stat-item .stat-label {
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+@media (max-width: 768px) {
+  .Cashout .cashout-stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .Cashout .cashout-stats .stat-item {
+    margin-bottom: 1rem;
+  }
+}
+.Cashout .error-message {
+  color: #ff4d4d;
+  margin: 0.5rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.Cashout .success-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.Cashout .success-message .success-icon {
+  font-size: 3rem;
+  color: var(--btn-color);
+  margin-bottom: 1rem;
+}
+.Cashout .success-message h3 {
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+.Cashout .success-message p {
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
 }/*# sourceMappingURL=Cashout.css.map */

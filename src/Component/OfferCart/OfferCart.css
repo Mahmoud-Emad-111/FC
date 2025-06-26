@@ -1,5 +1,5 @@
 .cart {
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 15px;
   background-color: #252539;
   width: -moz-fit-content;
@@ -7,6 +7,12 @@
   height: 100%;
   cursor: pointer;
   transition: all 0.5s ease;
+}
+.Earn .cart .price, .Earn .cart .name {
+  font-size: 13px;
+}
+.Earn .cart .task {
+  font-size: 11px;
 }
 .cart:hover img {
   filter: blur(10px);
@@ -16,9 +22,6 @@
 }
 .cart:hover .cart .StartOffer {
   opacity: 1;
-}
-.cart .cursor-pointer {
-  height: 278px;
 }
 .cart .image {
   position: relative;

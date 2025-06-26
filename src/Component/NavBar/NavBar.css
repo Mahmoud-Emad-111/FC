@@ -16,7 +16,7 @@
   width: 94vw;
   max-width: 420px;
   z-index: 1200;
-  background: rgba(0, 184, 107, 0.0588235294);
+  background: rgba(0, 184, 107, 0.06);
   border-radius: 40px;
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.22), 0 2px 16px 0 rgba(0, 0, 0, 0.1);
   padding: 0.2rem 0 0.3rem 0;
@@ -36,7 +36,7 @@
   min-height: 56px;
 }
 .navbar .NavBar-mobile .navbar-links a {
-  flex: 1 1 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -45,60 +45,29 @@
   color: #b6b8d6;
   font-size: 12px;
   font-weight: 500;
-  padding: 6px 0 2px 0;
-  border-radius: 12px;
-  background: transparent;
-  position: relative;
-  transition: color 0.18s, transform 0.18s;
+  padding: 6px 0;
+  transition: color 0.2s;
 }
 .navbar .NavBar-mobile .navbar-links a svg {
-  font-size: 25px;
-  margin-bottom: 1px;
-  transition: color 0.2s, filter 0.2s;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.0666666667));
+  font-size: 22px;
+  margin-bottom: 2px;
 }
-.navbar .NavBar-mobile .navbar-links a:hover, .navbar .NavBar-mobile .navbar-links a:focus {
-  color: #fff;
-}
-.navbar .NavBar-mobile .navbar-links a:hover svg, .navbar .NavBar-mobile .navbar-links a:focus svg {
-  color: #01d676;
-  filter: drop-shadow(0 0 8px rgba(59, 255, 92, 0.6));
+.navbar .NavBar-mobile .navbar-links a span {
+  text-transform: capitalize;
 }
 .navbar .NavBar-mobile .navbar-links a.active {
-  color: #01d676;
+  color: var(--btn-color);
 }
 .navbar .NavBar-mobile .navbar-links a.active svg {
-  color: #01d676;
-  filter: drop-shadow(0 0 12px rgba(59, 255, 92, 0.6));
+  color: var(--btn-color);
 }
 .navbar .NavBar-mobile .navbar-links .nav-indicator {
   position: absolute;
-  top: -8px;
-  height: 7px;
-  border-radius: 6px 6px 12px 12px;
-  background: #ff3b3b;
-  width: 44px;
-  left: 0;
-  z-index: 2;
-  transition: left 0.32s cubic-bezier(0.68, -0.55, 0.27, 1.55), width 0.22s;
-  box-shadow: 0 0 16px 2px rgba(255, 59, 59, 0.5333333333);
-  pointer-events: none;
-}
-.navbar .NavBar-mobile .navbar-links .nav-spotlight {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 44px;
-  height: 60px;
-  pointer-events: none;
-  z-index: 1;
-  display: none;
-}
-.navbar .NavBar-mobile .navbar-links .nav-spotlight.active {
-  display: block;
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 59, 59, 0.3333333333) 0%, rgba(255, 59, 59, 0.0666666667) 70%, transparent 100%);
-  filter: blur(1px);
-  animation: spotlightFade 0.5s;
+  top: -5px;
+  height: 4px;
+  background: var(--btn-color);
+  transition: left 0.3s ease, width 0.3s ease;
+  border-radius: 2px;
 }
 @media (max-width: 853px) {
   .navbar .navbar-links {
@@ -477,6 +446,11 @@
     width: 100%;
   }
 }
+@media (max-width: 430px) {
+  .navbar .profile-username {
+    display: none;
+  }
+}
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -495,225 +469,13 @@
     opacity: 1;
   }
 }
-
-/* Modal styles */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  padding: 1rem;
-  overflow-y: auto;
-}
-
-.modal-content {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  background-color: var(--main-dark-color);
-  border-radius: 10px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.modal-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: transparent;
-  border: none;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  z-index: 2001;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: color 0.2s;
-}
-
-.modal-close:hover {
-  color: var(--btn-color);
-}
-
-.invite-modal {
-  padding: 25px;
-  color: var(--text-color);
-}
-
-.invite-modal-header {
-  text-align: center;
-  margin-bottom: 25px;
-  padding-top: 10px;
-}
-
-.invite-modal-header h2 {
-  color: white;
-  margin-bottom: 10px;
-  font-size: 24px;
-}
-
-.invite-modal-header p {
-  color: var(--text-color);
-  opacity: 0.8;
-}
-
-.invite-modal-body {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-.referral-link-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.referral-link-input {
-  width: 100%;
-  padding: 12px 15px;
-  border-radius: 8px;
-  border: 1px solid #444;
-  background-color: rgba(255, 255, 255, 0.05);
-  color: white;
-  font-size: 14px;
-}
-
-.referral-link-actions {
-  display: flex;
-  gap: 10px;
-}
-
-@media (max-width: 480px) {
-  .referral-link-actions {
-    flex-direction: column;
-  }
-}
-.copy-link-btn, .generate-link-btn {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px;
-  border-radius: 8px;
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.copy-link-btn:hover, .generate-link-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
-}
-
-.copy-link-btn {
-  background-color: var(--btn-color);
-  color: #000;
-}
-
-.copy-link-btn.success {
-  background-color: #10b981;
-}
-
-.generate-link-btn {
-  background-color: #2d2e46;
-  color: white;
-}
-
-.share-options {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.share-options h3 {
-  font-size: 16px;
-  color: white;
-  margin-bottom: 5px;
-}
-
-.social-share-buttons {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 480px) {
-  .social-share-buttons {
-    flex-direction: column;
-  }
-}
-.share-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 15px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  flex: 1;
-  min-width: 120px;
-  transition: all 0.2s ease;
-}
-
-.share-btn:hover {
-  transform: translateY(-2px);
-}
-
-.share-btn.whatsapp {
-  background-color: #25D366;
-  color: white;
-}
-
-.share-btn.facebook {
-  background-color: #1877F2;
-  color: white;
-}
-
-.share-btn.telegram {
-  background-color: #0088cc;
-  color: white;
-}
-
-@media (max-width: 480px) {
-  .share-btn {
-    width: 100%;
-  }
-}
-/* Animations */
-@keyframes fadeIn {
-  from {
+@keyframes navMobilePop {
+  0% {
+    transform: translateX(-50%) translateY(20px);
     opacity: 0;
   }
-  to {
+  100% {
+    transform: translateX(-50%) translateY(0);
     opacity: 1;
   }
-}
-@keyframes slideIn {
-  from {
-    transform: translateY(30px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-.modal-overlay {
-  animation: fadeIn 0.3s ease;
-}
-
-.modal-content {
-  animation: slideIn 0.3s ease;
 }/*# sourceMappingURL=NavBar.css.map */

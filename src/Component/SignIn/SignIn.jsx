@@ -33,7 +33,7 @@ export default function SignIn() {
           setError(response.data.error);
         } else {
           localStorage.setItem('isLogin', true);
-                 navigate('/Profile');
+                 navigate('/Earn');
 
         }
       })

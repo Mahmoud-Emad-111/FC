@@ -1,0 +1,196 @@
+import React, { useState, useEffect } from 'react';
+import NavBar from '../NavBar/NavBar';
+import Footer from '../Footer/Footer';
+import { FaApple, FaCheck, FaPlay } from 'react-icons/fa';
+import { IoMdInformation } from 'react-icons/io';
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
+import './MyOffers.css';
+import https from '../https';
+
+export default function MyOffers() {
+  const [offers, setOffers] = useState([]);
+  const [selectedOffer, setSelectedOffer] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // جلب عروض المستخدم
+  useEffect(() => {
+    const fetchOffers = async () => {
+      try {
+        setLoading(true);
+        // استخدام الـ endpoint الصحيح
+        const response = await https.get('/Offers/my-offers');
+        
+        if (response.data && response.data.length > 0) {
+          // تحويل البيانات لتتناسب مع الشكل المطلوب
+          const formattedOffers = response.data.map(offer => ({
+            id: offer.id,
+            name: offer.name,
+            image_url: offer.image_url,
+            description: offer.description,
+            payout: offer.payout_cents, // تغيير اسم الحقل
+            platform: offer.platform || "All",
+            completed_steps: [], // سنحتاج لمعرفة الخطوات المكتملة من الـ API
+            total_steps: offer.total_steps,
+            events: offer.events.map(event => ({
+              id: event.id,
+              name: event.name,
+              payout: event.payout,
+              completed: event.status==1?true:false // سنحتاج لمعرفة الخطوات المكتملة من الـ API
+            }))
+          }));
+          
+          setOffers(formattedOffers);
+          setSelectedOffer(formattedOffers[0]);
+        } else {
+          // استخدام البيانات الوهمية إذا لم تكن هناك عروض
+          setOffers([]);
+          setSelectedOffer(null);
+        }
+      } catch (error) {
+        console.error('حدث خطأ أثناء جلب العروض:', error);
+        // استخدام البيانات الوهمية في حالة فشل الـ API
+        setOffers([]);
+        setSelectedOffer(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOffers();
+  }, []);
+
+  // حساب نسبة التقدم
+  const calculateProgress = (offer) => {
+    if (!offer) return 0;
+    if (!offer.completed_steps || !offer.total_steps) return 0;
+    return Math.round((offer.completed_steps.length / offer.total_steps) * 100);
+  };
+
+  // تنسيق العملة
+  const formatCurrency = (cents) => {
+    return `$${(cents / 100000).toFixed(2)}`; // تعديل لتناسب قيمة العملة في الـ API
+  };
+
+  // مصفوفة للـ skeleton أثناء التحميل
+  const skeletonArray = Array(3).fill(0);
+
+  return (
+    <div className="my-offers">
+      <NavBar />
+      <div className="container">
+        <div className="my-offers-header">
+          <h1>My Offers</h1>
+          <p>Track your progress and complete offers to earn rewards</p>
+        </div>
+
+        <div className="my-offers-content">
+          {/* قسم قائمة العروض */}
+          <div className="offers-list-section">
+            <h2>Active Offers</h2>
+            <div className="offers-list">
+              {loading ? (
+                skeletonArray.map((_, idx) => (
+                  <div key={idx} className="offer-item skeleton">
+                    <Skeleton height={80} width={80} borderRadius={12} highlightColor='#141524' baseColor="#252539" />
+                    <div className="offer-item-details">
+                      <Skeleton width={120} height={20} highlightColor='#141524' baseColor="#252539" />
+                      <Skeleton width={80} height={16} highlightColor='#141524' baseColor="#252539" />
+                    </div>
+                  </div>
+                ))
+              ) : offers.length > 0 ? (
+                offers.map((offer) => (
+                  <div 
+                    key={offer.id} 
+                    className={`offer-item ${selectedOffer && selectedOffer.id === offer.id ? 'selected' : ''}`}
+                    onClick={() => setSelectedOffer(offer)}
+                  >
+                    <div className="offer-item-image">
+                      <img src={offer.image_url} alt={offer.name} />
+                      <div className="progress-bar">
+                        <div 
+                          className="progress" 
+                          style={{ width: `${calculateProgress(offer)}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                    <div className="offer-item-details">
+                      <h3>{offer.name}</h3>
+                      <p>{formatCurrency(offer.payout)}</p>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="no-offers">
+                  <p>No active offers found. Check back later!</p>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* تفاصيل العرض المحدد */}
+          {selectedOffer && (
+            <div className="selected-offer-section">
+              <div className="selected-offer-header" style={{ backgroundImage: `url(${selectedOffer.image_url})` }}>
+                <div className="overlay"></div>
+                <div className="platform-badge">
+                  {selectedOffer.platform === "iOS" ? <FaApple /> : null} {selectedOffer.platform}
+                </div>
+                <div className="selected-offer-image">
+                  <img src={selectedOffer.image_url} alt={selectedOffer.name} />
+                </div>
+                <div className="selected-offer-info">
+                  <h2>{selectedOffer.name}</h2>
+                  <p>{selectedOffer.description}</p>
+                  <div className="reward-info">
+                    <span className="total-reward">{formatCurrency(selectedOffer.payout)}</span>
+                    <span className="reward-details">
+                      <IoMdInformation /> Reward Details
+                    </span>
+                  </div>
+                  <a href="#" className="play-button">
+                    <FaPlay /> Play & Earn
+                  </a>
+                </div>
+              </div>
+
+              {/* قائمة المكافآت */}
+              {selectedOffer.events && selectedOffer.events.length > 0 ? (
+                <div className="rewards-list">
+                  <h3>Reward Steps</h3>
+                  <div className="rewards-progress">
+                    <div className="progress-bar">
+                      <div 
+                        className="progress" 
+                        style={{ width: `${calculateProgress(selectedOffer)}%` }}
+                      ></div>
+                    </div>
+                    <span>{calculateProgress(selectedOffer)}% Complete</span>
+                  </div>
+                  <div className="rewards-items">
+                    {selectedOffer.events.map((event) => (
+                      <div key={event.id} className={`reward-item ${event.completed ? 'completed' : ''}`}>
+                        <div className="reward-amount">{formatCurrency(event.payout)}</div>
+                        <div className="reward-description">{event.name}</div>
+                        <div className="reward-status">
+                          {event.completed ? <FaCheck className="check-icon" /> : null}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="rewards-list">
+                  <h3>Reward Information</h3>
+                  <p>This offer has a single reward of {formatCurrency(selectedOffer.payout)}</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      <Footer />
+    </div>
+  );
+}
