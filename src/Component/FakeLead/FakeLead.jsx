@@ -8,8 +8,8 @@ const getRandomColor = () => {
   const colors = ["#10b981", "#3b82f6", "#f59e42", "#ef4444", "#a855f7"];
   return colors[Math.floor(Math.random() * colors.length)];
 };
-// وقت عشوائي بين دقيقة و3 دقائق (بالملي ثانية)
-const getRandomInterval = () => Math.floor(Math.random() * (6000 - 6000 + 1)) + 6000;
+// وقت عشوائي بين 5 و10 ثواني (بالملي ثانية)
+const getRandomInterval = () => Math.floor(Math.random() * (10000 - 5000 + 1)) + 5000;
 
 export default function FakeLead() {
   const [leads, setLeads] = useState([]);
@@ -17,7 +17,7 @@ export default function FakeLead() {
   const [users, setUsers] = useState([]);
   const containerRef = useRef();
   const intervalRef = useRef();
-  const LEAD_COUNT = 10;
+  const LEAD_COUNT = 12; // زيادة عدد العناصر لتناسب الحجم الأصغر
 
   // جلب بيانات حقيقية من randomuser.me
   useEffect(() => {
@@ -53,7 +53,7 @@ export default function FakeLead() {
       setAnimate(true);
       setTimeout(() => {
         setLeads(prev => {
-          // اختار يوزر جديد غير مستخدم حالياً
+          // اختار يوزر جديد غير مستخدم حال<|im_start|>
           let nextUser;
           let tries = 0;
           do {
@@ -94,27 +94,26 @@ export default function FakeLead() {
             {/* الصورة على الشمال */}
             <div className="fakelead-img" style={{ background: lead.color + "22" }}>
               {lead.img ? (
-       
-                <div className="fakelead-avatar" style={{ color: lead.color }}>
-                  {lead.name && lead.name.length > 0 ? lead.name[0] : "?"}
-                </div>
-            ) :
-               (
                 <img
                   src={lead.img}
                   alt={lead.name}
                   className="fakelead-img-real"
+                  loading="lazy"
                 />
+              ) : (
+                <div className="fakelead-avatar" style={{ color: lead.color }}>
+                  {lead.name && lead.name.length > 0 ? lead.name[0] : "?"}
+                </div>
               )}
             </div>
             {/* الاسم والمصدر */}
             <div className="fakelead-info">
-              <div className="fakelead-name" style={{ fontSize: "0.58rem" }}>{lead.name}</div>
+              <div className="fakelead-name">{lead.name}</div>
               <div className="fakelead-source">{lead.source}</div>
             </div>
             {/* السعر على اليمين */}
             <div className="fakelead-amount">
-              ${lead.amount}.00
+              ${lead.amount}
             </div>
           </div>
         ))}

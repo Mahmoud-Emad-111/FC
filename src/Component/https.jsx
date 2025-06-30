@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const https = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  baseURL: 'http://127.0.0.1:8000/api',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -15,33 +15,33 @@ https.interceptors.request.use(config => {
   return config;
 });
 
-https.interceptors.response.use(
-  res => res,
-  async error => {
-    const originalRequest = error.config;
-    if (
-      error.response &&
-      error.response.status === 401 &&
-      !originalRequest._retry
-    ) {
-      originalRequest._retry = true;
-      try {
-        const oldToken = localStorage.getItem('user');
-        const res = await axios.post(
-          'http://localhost:8000/api/user/Refresh',
-          {},
-          { headers: { Authorization: `Bearer ${oldToken}` } }
-        );
-        localStorage.setItem('user', res.data.token);
-        originalRequest.headers['Authorization'] = `Bearer ${res.data.token}`;
-        return https(originalRequest);
-      } catch (refreshError) {
-        localStorage.removeItem('user');
-        return Promise.reject(refreshError);
-      }
-    }
-    return Promise.reject(error);
-  }
-);
+// https.interceptors.response.use(
+//   res => res,
+//   async error => {
+//     const originalRequest = error.config;
+//     if (
+//       error.response &&
+//       error.response.status === 401 &&
+//       !originalRequest._retry
+//     ) {
+//       originalRequest._retry = true;
+//       try {
+//         const oldToken = localStorage.getItem('user');
+//         const res = await axios.post(
+//           'http://localhost:8000/api/user/Refresh',
+//           {},
+//           { headers: { Authorization: `Bearer ${oldToken}` } }
+//         );
+//         localStorage.setItem('user', res.data.token);
+//         originalRequest.headers['Authorization'] = `Bearer ${res.data.token}`;
+//         return https(originalRequest);
+//       } catch (refreshError) {
+//         localStorage.removeItem('user');
+//         return Promise.reject(refreshError);
+//       }
+//     }
+//     return Promise.reject(error);
+//   }
+// );
 
 export default https;

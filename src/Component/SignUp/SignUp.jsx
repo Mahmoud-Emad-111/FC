@@ -44,7 +44,8 @@ export default function SignUp() {
       // console.log( response.data);
       
       // يمكنك إضافة تحقق إضافي هنا
-      localStorage.setItem('isLogin', true);
+        localStorage.setItem('user', response.data.data.token);
+          localStorage.setItem('isLogin', true);
 
       // sessionStorage.setItem('token', JSON.stringify(response.data.data.token));
       navigate('/Profile');
