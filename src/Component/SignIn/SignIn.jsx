@@ -1,55 +1,67 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook, FaSteam } from 'react-icons/fa';
-import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiMail, FiLock, FiEye, FiEyeOff, FiX } from 'react-icons/fi';
 import { Link, useNavigate } from 'react-router-dom';
 import './SignIn.css';
 import https from '../https';
 
-export default function SignIn() {
+export default function SignIn({ toggleSignIn }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const navigate = useNavigate
-  ();
+  const navigate = useNavigate();
+
+  // Add overflow hidden to body when component mounts
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    
+    // Cleanup: remove overflow hidden when component unmounts
+    // return () => {
+    //   document.body.style.overflow = 'unset';
+    // };
+  }, []);
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
+
   const [error, setError] = useState('');
+  
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Sign in attempt with:', { email, password });
 
-      https.post('/user/Login'
-        , {
-        email: email.trim(),
-        password: password
-      })
-      .then(response => {
-        // console.log('Login response:', response.data);
-        localStorage.setItem('user', response.data.data.token);
-        if (response.data.error) {
-          setError(response.data.error);
-        } else {
-          localStorage.setItem('isLogin', true);
-                 navigate('/Earn');
-
-        }
-      })
-      .catch(error => {
-        console.error('Error during login:', error);
-        setError('An error occurred. Please try again.');
-      });
+    https.post('/user/Login', {
+      email: email.trim(),
+      password: password
+    })
+    .then(response => {
+      localStorage.setItem('user', response.data.data.token);
+      if (response.data.error) {
+        setError(response.data.error);
+      } else {
+        localStorage.setItem('isLogin', true);
+        navigate('/Earn');
+      }
+    })
+    .catch(error => {
+      console.error('Error during login:', error);
+      setError('An error occurred. Please try again.');
+    });
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = "http://localhost:8000/api/user/google/redirect";
+    window.location.href = "http://154.38.164.0/api/user/google/redirect";
   };
 
   return (
     <div className="SignIn">
       <div className="signin-container">
+        <button className="close-button" onClick={toggleSignIn}>
+          <FiX />
+        </button>
+        
         <h1 className="title">Sign in</h1>
  
         {/* Social Sign In Buttons */}

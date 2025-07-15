@@ -15,29 +15,31 @@ import Slider from '../Slider/Slider';
 import Live from '../Live/Live';
 import Footer from '../Footer/Footer';
 export default function Home() {
-      const items = [
-            {
-                image: offer1,
-                title: "Mobile Game Testing",
-                task: "Play new games",
-                price: "$25.50",
-                rate: "4.8"
-            },
-            {
-                image: offer2,
-                title: "Survey Completion",
-                task: "Answer questions",
-                price: "$15.75",
-                rate: "4.5"
-            },
-            {
-                image: offer3,
-                title: "App Review",
-                task: "Test applications",
-                price: "$32.20",
-                rate: "4.9"
-            }
-        ];
+  const isLogin = localStorage.getItem('isLogin');
+  
+  const items = [
+    {
+      image: offer1,
+      title: "Mobile Game Testing",
+      task: "Play new games", 
+      price: "$25.50",
+      rate: "4.8"
+    },
+    {
+      image: offer2,
+      title: "Survey Completion",
+      task: "Answer questions",
+      price: "$15.75",
+      rate: "4.5"
+    },
+    {
+      image: offer3,
+      title: "App Review",
+      task: "Test applications",
+      price: "$32.20",
+      rate: "4.9"
+    }
+  ];
   return (
     <div className='Home'>
         <NavBar/>
@@ -53,9 +55,13 @@ export default function Home() {
                         ))
                     }
                    </div>
-                    <div className='home_content_signup'>
+                    
+                    {!isLogin && (
+                      <div className='home_content_signup'>
                         <SignUpHero/>
-                    </div>
+                      </div>
+                    )}
+
                 </div>
                 <br />
                 <br />

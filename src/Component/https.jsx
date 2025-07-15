@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const https = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api',
+  baseURL: 'http://154.38.164.0/api',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',

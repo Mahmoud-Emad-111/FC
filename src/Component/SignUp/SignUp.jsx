@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook } from 'react-icons/fa';
-import { FiMail, FiLock, FiEye, FiEyeOff, FiUser } from 'react-icons/fi';
+import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiX } from 'react-icons/fi';
 import { Link, useNavigate } from 'react-router-dom';
 import './SignUp.css';
 import https from '../https';
 
-export default function SignUp() {
+export default function SignUp({ toggleSignUp }) {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -17,6 +17,16 @@ export default function SignUp() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+
+  // Add overflow hidden to body when component mounts
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    
+    // Cleanup: remove overflow hidden when component unmounts
+    // return () => {
+    //   document.body.style.overflow = 'unset';
+    // };
+  }, []);
 
   const handleChange = e => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -39,32 +49,28 @@ export default function SignUp() {
     .then(response => {
       if (response.data.error) {
         setError(response.data.error);
-        
       }
-      // console.log( response.data);
-      
-      // يمكنك إضافة تحقق إضافي هنا
-        localStorage.setItem('user', response.data.data.token);
-          localStorage.setItem('isLogin', true);
-
-      // sessionStorage.setItem('token', JSON.stringify(response.data.data.token));
+      localStorage.setItem('user', response.data.data.token);
+      localStorage.setItem('isLogin', true);
       navigate('/Profile');
     })
     .catch(error => {
       console.error('Error during signup:', error);
-
       setError('An error occurred. Please try again.');
-      
     });
   };
 
-    const handleGoogleLogin = () => {
-    window.location.href = "http://localhost:8000/api/user/google/redirect";
+  const handleGoogleLogin = () => {
+    window.location.href = "http://154.38.164.0/api/user/google/redirect";
   };
 
   return (
     <div className="SignUp">
       <div className="signin-container">
+        <button className="close-button" onClick={toggleSignUp}>
+          <FiX />
+        </button>
+        
         <h1 className="title">Sign Up</h1>
 
         {/* Social Sign In Buttons */}
