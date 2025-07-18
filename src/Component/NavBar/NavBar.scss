@@ -30,33 +30,58 @@ $big-tablet: 853px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   }
 
-
+.profile-avatar-fallback {
+  width: 40px;
+  height: 40px;
+  background: var(--btn-color, #10b981);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 50%;
+  font-size: 1rem;
+}
   
 .NavBar-mobile {
   position: fixed;
-  bottom: 28px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  width: 94vw;
-  max-width: 420px;
+  width: 96vw;
+  max-width: 380px;
   z-index: 1200;
-  background: rgba(0, 184, 107, 0.06);
-  border-radius: 40px;
-  box-shadow: 0 8px 32px 0 rgba(0,0,0,0.22), 0 2px 16px 0 rgba(0,0,0,0.10);
-  padding: 0.2rem 0 0.3rem 0;
+  background: rgba(0, 184, 107, 0.08);
+  border-radius: 30px;
+  box-shadow: 0 6px 25px 0 rgba(0,0,0,0.15), 0 2px 12px 0 rgba(0,0,0,0.08);
+  padding: 0.15rem 0 0.25rem 0;
   display: none;
   justify-content: center;
   align-items: center;
   animation: navMobilePop 0.5s cubic-bezier(.68,-0.55,.27,1.55);
-  backdrop-filter: blur(40px);
-  // margin-bottom: 0px !important;
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  @include respond-to(mobile) {
+    width: 98vw;
+    max-width: 350px;
+    bottom: 15px;
+    border-radius: 25px;
+    padding: 0.1rem 0 0.2rem 0;
+  }
+  
   .navbar-links {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 92%;
+    width: 100%;
     position: relative;
-    min-height: 56px;
+    min-height: 50px;
+    
+    @include respond-to(mobile) {
+      width: 100%;
+      min-height: 45px;
+    }
 
     a {
       flex: 1;
@@ -64,38 +89,73 @@ $big-tablet: 853px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       color: #b6b8d6;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
-      padding: 6px 0;
-      transition: color 0.2s;
+      padding: 5px 2px;
+      transition: all 0.25s ease;
+      border-radius: 15px;
+      
+      @include respond-to(mobile) {
+        font-size: 10px;
+        gap: 2px;
+        padding: 4px 1px;
+      }
       
       svg {
-        font-size: 22px;
-        margin-bottom: 2px;
+        font-size: 20px;
+        margin-bottom: 1px;
+        transition: all 0.25s ease;
+        
+        @include respond-to(mobile) {
+          font-size: 18px;
+        }
       }
       
       span {
         text-transform: capitalize;
+        transition: all 0.25s ease;
       }
       
       &.active {
         color: var(--btn-color);
+
+        transform: translateY(-2px);
         
         svg {
           color: var(--btn-color);
+          transform: scale(1.1);
+        }
+        
+        span {
+          font-weight: 600;
+        }
+      }
+      
+      &:hover:not(.active) {
+        color: #d1d3e8;
+        transform: translateY(-1px);
+        
+        svg {
+          transform: scale(1.05);
         }
       }
     }
     
     .nav-indicator {
       position: absolute;
-      top: -5px;
-      height: 4px;
-      background: var(--btn-color);
-      transition: left 0.3s ease, width 0.3s ease;
+      top: -3px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--btn-color), #00d67a);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       border-radius: 2px;
+      box-shadow: 0 2px 8px rgba(0, 214, 118, 0.4);
+      
+      @include respond-to(mobile) {
+        height: 2.5px;
+        top: -2px;
+      }
     }
   }
 }
@@ -358,7 +418,7 @@ $big-tablet: 853px;
 
 }
 
-// Modal styles - وضعناها خارج .navbar
+// Modal styles - خارج .navbar
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -373,6 +433,7 @@ $big-tablet: 853px;
   padding: 1rem;
   overflow-y: auto;
   animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(5px);
 }
 
 .modal-content {
@@ -383,27 +444,6 @@ $big-tablet: 853px;
   border-radius: 10px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   animation: slideIn 0.3s ease;
-}
-
-.modal-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: transparent;
-  border: none;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  z-index: 2001;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: color 0.2s;
-  
-  &:hover {
-    color: var(--btn-color);
-  }
 }
 
 .invite-modal {
@@ -480,7 +520,7 @@ $big-tablet: 853px;
 
 .copy-link-btn {
   background-color: var(--btn-color);
-  color: #000;
+  color: white;
   
   &.success {
     background-color: #10b981;
@@ -488,19 +528,15 @@ $big-tablet: 853px;
 }
 
 .generate-link-btn {
-  background-color: #2d2e46;
+  background-color: #6b7280;
   color: white;
 }
 
 .share-options {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  
   h3 {
-    font-size: 16px;
     color: white;
-    margin-bottom: 5px;
+    margin-bottom: 15px;
+    font-size: 18px;
   }
 }
 
@@ -546,28 +582,43 @@ $big-tablet: 853px;
     background-color: #0088cc;
     color: white;
   }
-  
-  @media (max-width: 480px) {
-    width: 100%;
-  }
-  
 }
 
-@media (max-width: 430px) {
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 2001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color 0.2s;
   
-  .profile-username{
-    display: none;
+  &:hover {
+    color: var(--btn-color);
   }
 }
-// Animations
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @keyframes slideIn {
-  from { transform: translateY(30px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from { 
+    transform: translateY(30px) scale(0.9); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0) scale(1); 
+    opacity: 1; 
+  }
 }
 @keyframes navMobilePop {
   0% {
@@ -577,6 +628,45 @@ $big-tablet: 853px;
   100% {
     transform: translateX(-50%) translateY(0);
     opacity: 1;
+  }
+}
+
+// تحسين الانيميشن للهواتف الصغيرة
+@keyframes navMobilePop {
+  0% {
+    transform: translateX(-50%) translateY(30px) scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px) scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+// إضافة responsive للهواتف الصغيرة
+@media (max-width: 360px) {
+  .NavBar-mobile {
+    width: 99vw;
+    max-width: 320px;
+    bottom: 12px;
+    
+    .navbar-links {
+      width: 85%;
+      min-height: 42px;
+      
+      a {
+        font-size: 9px;
+        padding: 3px 1px;
+        
+        svg {
+          font-size: 16px;
+        }
+      }
+    }
   }
 }
 }

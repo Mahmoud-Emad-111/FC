@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { TbCashRegister, TbFileInvoice } from 'react-icons/tb'
 import { Link, useLocation } from 'react-router-dom'
 import './NavBar.css';
+import './InviteModal.css';
 import { SlKey } from 'react-icons/sl'
 import { FaBars, FaMoneyBillTransfer, FaRegUser } from 'react-icons/fa6';
 import { FaGift, FaTimes } from 'react-icons/fa';
@@ -61,12 +62,12 @@ export default function NavBar() {
     https.post('/user/Profile')
       .then(res => {
         const user = res.data.data;
-        setUserImage(user.image || "https://randomuser.me/api/portraits/men/32.jpg");
+        setUserImage(user.image );
         setUserWallet(user.wallet || '0');
         setUserName(user.name || '');
       })
       .catch(() => {
-        setUserImage("https://randomuser.me/api/portraits/men/32.jpg");
+        // setUserImage("https://randomuser.me/api/portraits/men/32.jpg");
         setUserWallet('0');
         setUserName('');
       });
@@ -203,11 +204,17 @@ export default function NavBar() {
                 <Link to="/Profile" className="user-info-navbar" onClick={closeMenu}>
                   <span className="wallet-balance">${userWallet}</span>
                   <div className="user-name">
-                    <img
-                      src={userImage}
-                      alt="profile"
-                      className="profile-avatar"
-                    />
+                    {userImage ? (
+                      <img
+                        src={userImage}
+                        alt="profile"
+                        className="profile-avatar"
+                      />
+                    ) : (
+                      <div className="profile-avatar-fallback">
+                        {userName ? userName.charAt(0).toUpperCase() : "U"}
+                      </div>
+                    )}
                     <span className="profile-username">{userName}</span>
                   </div>
                   <span className="notification-bell">

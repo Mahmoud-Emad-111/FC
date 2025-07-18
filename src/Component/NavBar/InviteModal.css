@@ -1,0 +1,170 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+  overflow-y: auto;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background-color: #141524;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease;
+}
+
+.invite-modal {
+  padding: 25px;
+  color: #7d7d9e;
+}
+
+.invite-modal-header {
+  text-align: center;
+  margin-bottom: 25px;
+  padding-top: 10px;
+}
+
+.invite-modal-header h2 {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.invite-modal-header p {
+  color: #7d7d9e;
+  opacity: 0.8;
+}
+
+.invite-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.referral-link-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.referral-link-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.referral-link-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.copy-link-btn, .generate-link-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-link-btn {
+  background-color: #01d676;
+  color: white;
+}
+
+.generate-link-btn {
+  background-color: #6b7280;
+  color: white;
+}
+
+.share-options h3 {
+  color: white;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.social-share-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  flex: 1;
+  min-width: 120px;
+  transition: all 0.2s ease;
+}
+
+.share-btn.whatsapp {
+  background-color: #25D366;
+  color: white;
+}
+
+.share-btn.facebook {
+  background-color: #1877F2;
+  color: white;
+}
+
+.share-btn.telegram {
+  background-color: #0088cc;
+  color: white;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 2001;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { 
+    transform: translateY(30px) scale(0.9); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0) scale(1); 
+    opacity: 1; 
+  }
+}

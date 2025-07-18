@@ -132,10 +132,10 @@ export default function SignIn({ toggleSignIn }) {
           </button>
         </form>
         
-        {/* Sign Up Link */}
+        {/* Sign Up Link
         <div className="signup-link">
           No account? <Link to="/signup">Sign up</Link>
-        </div>
+        </div> */}
         
         {/* Terms and Privacy */}
         <div className="terms-privacy">

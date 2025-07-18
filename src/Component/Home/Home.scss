@@ -20,7 +20,9 @@ $desktop: 1200px;
 .Home {
   width: 100%;
   overflow-x: hidden;
-  
+  .error-message{
+    color: red;
+  }
   .home_content {
     display: flex;
     align-items: center;

@@ -236,15 +236,15 @@ export default function Profile() {
               <div className="avatar">
                 {loading ? (
                   <div style={{ width: 100, height: 100, background: "#222", borderRadius: "50%" }} />
-                ) : (
+                ) : profile?.image ? (
                   <img
-                    src={
-                      profile?.image
-                        ? profile.image
-                        : "https://randomuser.me/api/portraits/men/32.jpg"
-                    }
+                    src={profile.image}
                     alt="User avatar"
                   />
+                ) : (
+                  <div className="avatar-fallback">
+                    {profile?.name ? profile.name.charAt(0).toUpperCase() : "U"}
+                  </div>
                 )}
               </div>
               <div className="user-details">

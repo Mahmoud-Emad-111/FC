@@ -86,7 +86,7 @@ export default function Offers() {
     <div className='Offers'>
       <NavBar />
       <div className="container">
-        <div className="head">
+        {/* <div className="head">
           <div className="system-filter">
             <div className="text">
               <h3>Earn</h3>
@@ -120,7 +120,7 @@ export default function Offers() {
               <option value="popular">Most Popular</option>
             </select>
           </div>
-        </div>
+        </div> */}
 
         <div className="offers-content">
           {loading ? (

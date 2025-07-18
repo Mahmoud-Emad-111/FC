@@ -111,8 +111,9 @@ export default function Earn() {
 
             try {
                 const res = await https.post('/Offers/Get', payload);
-                setOffers(res.data.data);
+                setOffers(res.data?.data || []);
             } catch (err) {
+                console.error('Error fetching offers:', err);
                 setOffers([]);
             } finally {
                 setLoading(false);
@@ -182,7 +183,7 @@ export default function Earn() {
                         </div>
                     ) : (
                         <Slider ref={sliderRef} {...settings}>
-                            {Offers.map((item, index) => (
+                            {(Offers || []).map((item, index) => (
                                 <div key={index} onClick={() => setSelectedOffer(item)} className="cursor-pointer">
                                     <OfferCart
                                         className="offerItem"
@@ -214,7 +215,7 @@ export default function Earn() {
                             <FaApple className="offer-modal-appicon" />
                         </div>
                         <div className="offer-modal-price">
-                            <h3>{selectedOffer.price}</h3>
+                            <h3>{selectedOffer.payout}</h3>
                             <div className="offer-modal-rating">
                                 {renderStars(selectedOffer.rate)}
                                 <span className="offer-modal-rating-num">{selectedOffer.rate}</span>
