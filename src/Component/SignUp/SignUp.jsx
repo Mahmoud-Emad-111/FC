@@ -20,7 +20,7 @@ export default function SignUp({ toggleSignUp }) {
 
   // Add overflow hidden to body when component mounts
   useEffect(() => {
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflowX = 'hidden';
     
     // Cleanup: remove overflow hidden when component unmounts
     // return () => {
