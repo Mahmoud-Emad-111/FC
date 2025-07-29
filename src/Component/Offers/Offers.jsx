@@ -22,7 +22,21 @@ export default function Offers() {
       const userAgent = navigator.userAgent;
       const platform = navigator.platform || "Unknown";
       const device_type = /Mobi|Android/i.test(userAgent) ? "mobile" : "desktop";
-      const device_os = navigator.userAgentData?.platform || platform;
+      
+      // تحسين detection للـ device_os
+      let device_os = platform.toLowerCase();
+      
+      // تحويل القيم المختلفة لقيم موحدة
+      if (device_os.includes('win')) {
+        device_os = 'windows';
+      } else if (platform.includes('Mac') || platform.includes('iPhone') || platform.includes('iPad')) {
+        device_os = 'macosx';
+      } else if (platform.includes('Linux')) {
+        device_os = 'linux';
+      } else if (/Android/i.test(userAgent)) {
+        device_os = 'android';
+      }
+      
       return {
         device_type,
         device_name: platform,
@@ -140,7 +154,7 @@ export default function Offers() {
                   className="offerItem"
                   image={item.image_url}
                   name={item.name}
-                  price={item.payout ? `$${(item.payout / 100).toFixed(2)}` : ""}
+                  price={item.payout ? `$${item.payout}` : ""}
                   task={item.categories}
                   rate={item.rate || 5}
                 />

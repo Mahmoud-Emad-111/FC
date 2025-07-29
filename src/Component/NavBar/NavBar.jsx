@@ -14,23 +14,19 @@ import { IoIosArrowDown, IoIosCloseCircleOutline, IoMdPersonAdd } from 'react-ic
 import { BiMoneyWithdraw } from 'react-icons/bi';
 import FakeLead from '../FakeLead/FakeLead';
 import https from '../https';
+import { useAuth } from '../../contexts/AuthContext';
 import { FaWhatsapp, FaFacebookF, FaTelegram, FaCopy, FaRedo } from 'react-icons/fa';
 
 export default function NavBar() {
+  const { isAuthenticated, user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showSignIn, setShowSignIn] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
-  const [isLogin, setisLogin] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [referralLink, setReferralLink] = useState('https://freecash.com/ref/user123');
   const [copySuccess, setCopySuccess] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 853);
-
-  // بيانات المستخدم من البروفايل
-  const [userImage, setUserImage] = useState('');
-  const [userWallet, setUserWallet] = useState('0');
-  const [userName, setUserName] = useState('');
 
   // For mobile nav indicator
   const location = useLocation();
@@ -56,22 +52,10 @@ export default function NavBar() {
     };
   }, []);
 
-  useEffect(() => {
-    setisLogin(localStorage.getItem('isLogin'));
-    // جلب بيانات المستخدم من الباك
-    https.post('/user/Profile')
-      .then(res => {
-        const user = res.data.data;
-        setUserImage(user.image );
-        setUserWallet(user.wallet || '0');
-        setUserName(user.name || '');
-      })
-      .catch(() => {
-        // setUserImage("https://randomuser.me/api/portraits/men/32.jpg");
-        setUserWallet('0');
-        setUserName('');
-      });
-  }, []);
+  // استخدام بيانات المستخدم من AuthContext
+  const userImage = user?.image || '';
+  const userWallet = user?.wallet || '0';
+  const userName = user?.name || '';
 
   // Mobile nav links
   const navLinks = [
@@ -140,7 +124,7 @@ export default function NavBar() {
   return (
     <>
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        {isLogin && (
+        {isAuthenticated && (
           <div className="NavBar-mobile">
             <div className="container">
               <div className="navbar-links" style={{ position: "relative" }}>
@@ -171,22 +155,22 @@ export default function NavBar() {
 
           <div className={`navbar-menu ${menuOpen ? 'active' : ''}`}>
             <div className="navbar-links">
-              {isLogin && (
+              {isAuthenticated && (
                 <Link to="/Earn" onClick={closeMenu}>
                   <FaMoneyBillTransfer /> <span>earn</span>
                 </Link>
               )}
-              {isLogin && (
+              {isAuthenticated && (
                 <Link to="/Cashout" onClick={closeMenu}>
                   <TbCashRegister /> <span>cashout</span>
                 </Link>
               )}
-              {isLogin && (
+              {isAuthenticated && (
                 <Link to="/my-offers" onClick={closeMenu}>
                   <IoGameController /> <span>My offers</span>
                 </Link>
               )}
-              {isLogin && (
+              {isAuthenticated && (
                 <div className="linkMenue">
                   <Link to="/Profile" onClick={closeMenu}>
                     <FaGift /> <span>Rewards</span><IoIosArrowDown />
@@ -200,7 +184,7 @@ export default function NavBar() {
               )}
             </div>
             <div className="btn_auth">
-              {isLogin ? (
+              {isAuthenticated ? (
                 <Link to="/Profile" className="user-info-navbar" onClick={closeMenu}>
                   <span className="wallet-balance">${userWallet}</span>
                   <div className="user-name">

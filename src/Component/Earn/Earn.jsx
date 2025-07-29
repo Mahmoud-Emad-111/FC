@@ -80,7 +80,23 @@ export default function Earn() {
             const userAgent = navigator.userAgent;
             const platform = navigator.platform || "Unknown";
             const device_type = /Mobi|Android/i.test(userAgent) ? "mobile" : "desktop";
-            const device_os = navigator.userAgentData?.platform || platform;
+            
+            // تحسين detection للـ device_os
+            let device_os = platform.toLowerCase();
+            
+            // تحويل القيم المختلفة لقيم موحدة
+            if (device_os.includes('win')) {
+                device_os = 'windows';
+            } else if (platform.includes('Mac') || platform.includes('iPhone') || platform.includes('iPad')) {
+                device_os = 'macosx';
+            } else if (platform.includes('Linux') || device_os.includes('linux')) {
+                device_os = 'linux'; // نسيبه linux
+            } else if (/Android/i.test(userAgent)) {
+                device_os = 'android';
+            } else if (/iPhone|iPad|iPod/i.test(userAgent)) {
+                device_os = 'ios';
+            }
+            
             return {
                 device_type,
                 device_name: platform,
@@ -189,7 +205,7 @@ export default function Earn() {
                                         className="offerItem"
                                         image={item.image_url}
                                         name={item.name}
-                                        price={item.payout}
+                                        price={item.payout ? `$${item.payout}` : ""}
                                         task={item.categories}
                                         rate={item.rate}
                                     />

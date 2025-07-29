@@ -26,49 +26,70 @@ export default function Profile() {
     localStorage.getItem('btn-Fake-Lead') === 'true'
   );
 
-  // Fetch user profile on mount
   useEffect(() => {
-    https.post('/user/Profile')
-      .then(res => {
-        setProfile(res.data.data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    // جرب تجيب الـ profile مباشرة من localStorage
+    const isLoggedIn = localStorage.getItem('isLogin');
+    
+    if (isLoggedIn === 'true') {
+      console.log('🔍 User is logged in, fetching profile...');
       
-    // جلب إحصائيات الـ cashout
-    const fetchCashoutStats = async () => {
-      try {
-        setCashoutLoading(true);
-        const response = await https.get('/Cashout/stats');
-        if (response.data && response.data.status === "success") {
-          setCashoutStats(response.data.data);
+      https.post('/user/Profile')
+        .then(res => {
+          console.log('✅ Profile success:', res.data);
+          setProfile(res.data.data);
+          setLoading(false);
+        })
+        .catch(error => {
+          console.error('❌ Profile failed:', error);
+          
+          // لو فشل، يبقى المستخدم مش مسجل دخول فعلاً
+          if (error.response?.status === 401) {
+            console.log('🔓 Token expired, redirecting to login...');
+            localStorage.removeItem('isLogin');
+            navigate('/signin');
+          } else {
+            setLoading(false);
+          }
+        });
+        
+      // جلب إحصائيات الـ cashout
+      const fetchCashoutStats = async () => {
+        try {
+          setCashoutLoading(true);
+          const response = await https.get('/Cashout/stats');
+          if (response.data && response.data.status === "success") {
+            setCashoutStats(response.data.data);
+          }
+        } catch (error) {
+          console.error('Error fetching cashout stats:', error);
+        } finally {
+          setCashoutLoading(false);
         }
-      } catch (error) {
-        console.error('Error fetching cashout stats:', error);
-      } finally {
-        setCashoutLoading(false);
-      }
-    };
+      };
 
-    // جلب العروض قيد التنفيذ
-    const fetchMyOffers = async () => {
-      try {
-        setMyOffersLoading(true);
-        const response = await https.get('/Offers/my-offers');
-        if (response.data) {
-          setMyOffers(response.data);
+      // جلب العروض قيد التنفيذ
+      const fetchMyOffers = async () => {
+        try {
+          setMyOffersLoading(true);
+          const response = await https.get('/Offers/my-offers');
+          if (response.data) {
+            setMyOffers(response.data);
+          }
+        } catch (error) {
+          console.error('Error fetching my offers:', error);
+          setMyOffers([]);
+        } finally {
+          setMyOffersLoading(false);
         }
-      } catch (error) {
-        console.error('Error fetching my offers:', error);
-        setMyOffers([]);
-      } finally {
-        setMyOffersLoading(false);
-      }
-    };
+      };
 
-    fetchCashoutStats();
-    fetchMyOffers();
-  }, []);
+      fetchCashoutStats();
+      fetchMyOffers();
+    } else {
+      console.log('🚫 User not logged in, redirecting...');
+      navigate('/signin');
+    }
+  }, [navigate]);
 
   // عند تغيير الزر
   const handleFakeLeadToggle = () => {

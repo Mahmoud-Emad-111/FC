@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FcGoogle } from 'react-icons/fc';
-import { FaFacebook, FaSteam } from 'react-icons/fa';
+import { FaFacebook } from 'react-icons/fa';
 import { FiMail, FiLock, FiEye, FiEyeOff, FiX } from 'react-icons/fi';
 import { Link, useNavigate } from 'react-router-dom';
 import './SignIn.css';
@@ -30,24 +30,38 @@ export default function SignIn({ toggleSignIn }) {
   
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Sign in attempt with:', { email, password });
+    setError(''); // Clear previous errors
+
+    console.log('🔐 Attempting login...');
 
     https.post('/user/Login', {
       email: email.trim(),
       password: password
     })
     .then(response => {
-      localStorage.setItem('user', response.data.data.token);
-      if (response.data.error) {
-        setError(response.data.error);
-      } else {
-        localStorage.setItem('isLogin', true);
+      console.log('✅ Login response:', response.data);
+
+      if (response.data.status === 'error') {
+        setError(response.data.message);
+      } else if (response.data.status === 'success') {
+        console.log('🎉 Login successful!');
+        localStorage.setItem('isLogin', 'true');
         navigate('/Earn');
+      } else {
+        setError('استجابة غير متوقعة من السيرفر');
       }
     })
     .catch(error => {
-      console.error('Error during login:', error);
-      setError('An error occurred. Please try again.');
+      console.error('❌ Login failed:', error);
+      if (error.response?.data?.message) {
+        setError(error.response.data.message);
+      } else if (error.response?.status === 422) {
+        setError('بيانات الدخول غير صحيحة');
+      } else if (error.response?.status >= 500) {
+        setError('خطأ في السيرفر، حاول مرة أخرى');
+      } else {
+        setError('حصل خطأ في الاتصال');
+      }
     });
   };
 

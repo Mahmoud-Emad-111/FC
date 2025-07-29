@@ -35,10 +35,14 @@ export default function SignUp({ toggleSignUp }) {
 
   const handleSubmit = e => {
     e.preventDefault();
+    setError(''); // Clear previous errors
+
     if (form.password !== form.confirmPassword) {
-      setError('Passwords do not match!');
+      setError('كلمات المرور غير متطابقة!');
       return;
     }
+
+    console.log('📝 Attempting registration...');
 
     https.post('/user/Register', {
       name: form.name,
@@ -47,16 +51,32 @@ export default function SignUp({ toggleSignUp }) {
       password_confirmation: form.confirmPassword
     })
     .then(response => {
-      if (response.data.error) {
-        setError(response.data.error);
+      console.log('✅ Registration response:', response.data);
+
+      if (response.data.status === 'error') {
+        setError(response.data.message);
+      } else if (response.data.status === 'success') {
+        console.log('🎉 Registration successful!');
+        localStorage.setItem('isLogin', 'true');
+        navigate('/Profile');
+      } else {
+        setError('استجابة غير متوقعة من السيرفر');
       }
-      localStorage.setItem('user', response.data.data.token);
-      localStorage.setItem('isLogin', true);
-      navigate('/Profile');
     })
     .catch(error => {
-      console.error('Error during signup:', error);
-      setError('An error occurred. Please try again.');
+      console.error('❌ Registration failed:', error);
+      if (error.response?.data?.message) {
+        setError(error.response.data.message);
+      } else if (error.response?.data?.errors) {
+        // Handle validation errors
+        const errors = error.response.data.errors;
+        const firstError = Object.values(errors)[0];
+        setError(Array.isArray(firstError) ? firstError[0] : firstError);
+      } else if (error.response?.status === 422) {
+        setError('البيانات المدخلة غير صحيحة');
+      } else {
+        setError('حصل خطأ، حاول مرة أخرى');
+      }
     });
   };
 

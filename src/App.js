@@ -1,6 +1,7 @@
 import logo from './logo.svg';
 import './App.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
 import Home from './Component/Home/Home';
 import SignIn from './Component/SignIn/SignIn';
 import Profile from './Component/Profile/Profile';
@@ -62,10 +63,11 @@ let routers=createBrowserRouter([
   ])
 function App() {
   return (
-    <div className="App">
-       <RouterProvider router={routers}/>
-
-    </div>
+    <AuthProvider>
+      <div className="App">
+         <RouterProvider router={routers}/>
+      </div>
+    </AuthProvider>
   );
 }
 export default App;
