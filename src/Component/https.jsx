@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const https = axios.create({
-  baseURL: 'https://dumbucks.com/api',
+  baseURL: 'https://api.dumbucks.com/api',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
