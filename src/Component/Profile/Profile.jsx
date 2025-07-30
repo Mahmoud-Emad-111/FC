@@ -6,7 +6,7 @@ import Footer from '../Footer/Footer';
 import ProfileCart from '../ProfileCart/ProfileCart';
 import https from '../https';
 import FakeLead from '../FakeLead/FakeLead';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 
@@ -174,11 +174,21 @@ export default function Profile() {
               <button className="close-modal-btn" onClick={() => setShowSettings(false)}>×</button>
               <div className="profile-settings-content">
                 <div className="profile-settings-header">
+                          <div className="avatar">
+                {loading ? (
+                  <div style={{ width: 100, height: 100, background: "#222", borderRadius: "50%" }} />
+                ) : profile?.image ? (
                   <img
-                    src={profile?.image ? profile.image : "https://randomuser.me/api/portraits/men/32.jpg"}
+                    src={profile.image}
                     alt="User avatar"
-                    className="profile-settings-avatar"
                   />
+                ) : (
+                  <div className="avatar-fallback">
+                          {profile?.name ? profile.name.charAt(0).toUpperCase() : "U"}
+
+                  </div>
+                )}
+              </div>
                   <div>
                     <h2 style={{margin: 0}}>{profile?.name}</h2>
                     <span style={{fontSize: 14, color: "#bbb"}}>{profile?.email}</span>
@@ -394,9 +404,9 @@ export default function Profile() {
                                 </div>
                               </td>
                               <td className="action-cell">
-                                <button className="continue-btn">
+                                <Link to='/my-offers' className="continue-btn">
                                   Continue
-                                </button>
+                                </Link>
                               </td>
                             </tr>
                           );

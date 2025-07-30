@@ -6,6 +6,31 @@
   font-family: "Cairo", sans-serif;
   /* Switch Toggle Style */
 }
+.profile-page .avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #01d676;
+}
+.profile-page .avatar img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.profile-page .avatar-fallback {
+  width: 100%;
+  height: 100%;
+  background: var(--btn-color, #10b981);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  border-radius: 50%;
+}
 .profile-page .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -219,7 +244,7 @@
   transition: background-color 0.3s;
 }
 .profile-page .tabs-section .tab-content .no-offers .start-earning-btn:hover {
-  background-color: #01a35a;
+  background-color: rgb(0.7627906977, 163.2372093023, 90.0093023256);
 }
 .profile-page .profile-settings-modal-overlay {
   position: fixed;
@@ -443,7 +468,7 @@
   transition: background-color 0.2s;
 }
 .withdrawals-content .cashout-dashboard .cashout-header .new-cashout-btn:hover {
-  background-color: #01bd68;
+  background-color: rgb(0.8813953488, 188.6186046512, 104.0046511628);
 }
 .withdrawals-content .cashout-dashboard .cashout-balance-card {
   background: linear-gradient(135deg, #2c2e45 0%, #1a1b2e 100%);
@@ -606,7 +631,7 @@
   transition: background-color 0.2s;
 }
 .withdrawals-content .no-cashout-data .start-cashout-btn:hover {
-  background-color: #01bd68;
+  background-color: rgb(0.8813953488, 188.6186046512, 104.0046511628);
 }
 .withdrawals-content .no-cashout-data .start-cashout-btn svg {
   font-size: 0.8rem;

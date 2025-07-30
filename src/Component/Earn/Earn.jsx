@@ -205,7 +205,7 @@ export default function Earn() {
                                         className="offerItem"
                                         image={item.image_url}
                                         name={item.name}
-                                        price={item.payout ? `$${item.payout}` : ""}
+                                        price={item.payout ? `$${(item.payout / 100).toFixed(2)}` : ""}
                                         task={item.categories}
                                         rate={item.rate}
                                     />

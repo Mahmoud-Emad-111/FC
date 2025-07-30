@@ -21,7 +21,7 @@ export default function SignUp({ toggleSignUp }) {
   // Add overflow hidden to body when component mounts
   useEffect(() => {
     document.body.style.overflowX = 'hidden';
-    
+
     // Cleanup: remove overflow hidden when component unmounts
     // return () => {
     //   document.body.style.overflow = 'unset';
@@ -81,7 +81,11 @@ export default function SignUp({ toggleSignUp }) {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = "http://154.38.164.0/api/user/google/redirect";
+    window.location.href = "https://api.dumbucks.com/api/auth/google/redirect";
+  };
+
+  const handleFacebookLogin = () => {
+    window.location.href = "https://api.dumbucks.com/api/auth/facebook/redirect";
   };
 
   return (
@@ -99,7 +103,7 @@ export default function SignUp({ toggleSignUp }) {
                    <FcGoogle />
                    <span>Sign in with Google</span>
                  </button>
-          <button className="social-button facebook-button" type="button">
+          <button className="social-button facebook-button" type="button" onClick={handleFacebookLogin}>
             <FaFacebook />
             <span>Sign in with Facebook</span>
           </button>

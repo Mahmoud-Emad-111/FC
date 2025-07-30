@@ -10,6 +10,9 @@ export default function OAuthSuccess() {
     const params = new URLSearchParams(location.search);
     const token = params.get("token");
     const user = params.get("user");
+    const provider = params.get("provider");
+
+    console.log('🔐 OAuth Success:', { token: !!token, user, provider });
 
     if (token) {
       localStorage.setItem("user", token);
@@ -17,7 +20,15 @@ export default function OAuthSuccess() {
       if (user) {
         localStorage.setItem("userData", user);
       }
+
+      // إظهار رسالة نجاح حسب المزود
+      const providerName = provider === 'facebook' ? 'Facebook' : 'Google';
+      console.log(`✅ تم تسجيل الدخول بنجاح عبر ${providerName}`);
+
       navigate("/Profile");
+    } else {
+      console.error('❌ لم يتم العثور على التوكن');
+      navigate("/signin?error=oauth_failed");
     }
   }, [location, navigate]);
 

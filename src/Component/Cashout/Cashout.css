@@ -157,7 +157,7 @@
   transition: background 0.2s;
 }
 .Cashout .payment-form .cashout-btn:hover {
-  background: #01bd68;
+  background: rgb(0.8813953488, 188.6186046512, 104.0046511628);
 }
 @keyframes fadeIn {
   from {

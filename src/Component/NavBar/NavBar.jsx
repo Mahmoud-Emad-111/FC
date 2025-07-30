@@ -24,7 +24,7 @@ export default function NavBar() {
   const [showSignIn, setShowSignIn] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
-  const [referralLink, setReferralLink] = useState('https://freecash.com/ref/user123');
+  const [referralLink, setReferralLink] = useState('https://dumbucks.com/ref/user123');
   const [copySuccess, setCopySuccess] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 853);
 
@@ -60,7 +60,7 @@ export default function NavBar() {
   // Mobile nav links
   const navLinks = [
     { to: "/Earn", label: "earn", icon: <FaMoneyBillTransfer /> },
-    { to: "/Cashout", label: "cashout", icon: <TbCashRegister /> },
+    { to: "/Cashout", label: "cashout", icon: <BiMoneyWithdraw /> },
     { to: "/my-offers", label: "My offers", icon: <IoGameController /> },
     { to: "/Profile", label: "Rewards", icon: <FaGift /> }
   ];

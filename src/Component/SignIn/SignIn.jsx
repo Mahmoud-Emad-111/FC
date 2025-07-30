@@ -66,7 +66,11 @@ export default function SignIn({ toggleSignIn }) {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = "http://154.38.164.0/api/user/google/redirect";
+    window.location.href = "https://api.dumbucks.com/api/auth/google/redirect";
+  };
+
+  const handleFacebookLogin = () => {
+    window.location.href = "https://api.dumbucks.com/api/auth/facebook/redirect";
   };
 
   return (
@@ -85,7 +89,7 @@ export default function SignIn({ toggleSignIn }) {
             <span>Sign in with Google</span>
           </button>
           
-          <button className="social-button facebook-button">
+          <button className="social-button facebook-button" onClick={handleFacebookLogin}>
             <FaFacebook />
             <span>Sign in with Facebook</span>
           </button>
