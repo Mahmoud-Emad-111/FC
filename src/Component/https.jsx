@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const https = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://127.0.0.1:8001/api',
+  baseURL: process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000/api',
   withCredentials: true,
   timeout: 10000,
   headers: {
@@ -39,9 +39,34 @@ https.interceptors.response.use(
   (response) => {
     console.log('✅ Response received:', {
       status: response.status,
-      url: response.config.url,
-      hasData: !!response.data
+      url: response.config.url?.split('/').pop(),
+      hasData: !!response.data,
+      setCookie: response.headers['set-cookie'] || 'none'
     });
+
+    // Log cookies after login/register
+    if (response.config.url?.includes('Login') || response.config.url?.includes('Register')) {
+      // تحقق من Set-Cookie header
+      const setCookieHeader = response.headers['set-cookie'];
+      if (setCookieHeader) {
+        console.log('🍪 Set-Cookie header found:', setCookieHeader);
+
+        // محاولة استخراج التوكن من header
+        const authTokenMatch = setCookieHeader.toString().match(/auth_token=([^;]+)/);
+        if (authTokenMatch) {
+          const token = authTokenMatch[1];
+          console.log('🍪 Manually setting cookie:', token.substring(0, 20) + '...');
+
+          // حفظ الـ cookie يدوياً كـ fallback
+          document.cookie = `auth_token=${token}; path=/; SameSite=Lax`;
+        }
+      }
+
+      setTimeout(() => {
+        console.log('🍪 Cookies after login/register:', document.cookie);
+      }, 100);
+    }
+
     return response;
   },
   async (error) => {

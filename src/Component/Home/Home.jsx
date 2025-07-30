@@ -32,16 +32,16 @@ export default function Home() {
       let errorMessage = '';
       switch (error) {
         case 'google_auth_failed':
-          errorMessage = 'فشل تسجيل الدخول عبر Google، حاول مرة أخرى';
+          errorMessage = 'Google login failed, please try again';
           break;
         case 'facebook_auth_failed':
-          errorMessage = 'فشل تسجيل الدخول عبر Facebook، حاول مرة أخرى';
+          errorMessage = 'Facebook login failed, please try again';
           break;
         case 'oauth_failed':
-          errorMessage = 'فشل تسجيل الدخول، حاول مرة أخرى';
+          errorMessage = 'Login failed, please try again';
           break;
         default:
-          errorMessage = 'حدث خطأ، حاول مرة أخرى';
+          errorMessage = 'An error occurred, please try again';
       }
 
       setOauthError(errorMessage);

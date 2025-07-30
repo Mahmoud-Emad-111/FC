@@ -18,7 +18,7 @@ export default function SignIn({ toggleSignIn }) {
   useEffect(() => {
     document.body.style.overflowX = 'hidden';
 
-    // OAuth errors are now handled in Home component
+    // OAuth errors are handled in Home component
 
     // Cleanup: remove overflow hidden when component unmounts
     // return () => {
@@ -32,43 +32,34 @@ export default function SignIn({ toggleSignIn }) {
 
 
   
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError(''); // Clear previous errors
+    setLoading(true);
 
-    console.log('🔐 Attempting login...');
+    try {
+      console.log('🔐 Attempting login...');
 
-    https.post('/user/Login', {
-      email: email.trim(),
-      password: password
-    })
-    .then(response => {
+      const response = await https.post('/user/Login', {
+        email: email.trim(),
+        password: password
+      });
+
       console.log('✅ Login response:', response.data);
 
-      if (response.data.status === 'error') {
-        setError(response.data.message);
-      } else if (response.data.status === 'success') {
+      if (response.data.status === 'success') {
         console.log('🎉 Login successful!');
 
-        // التحقق من نجاح العملية
-        if (response.data.status === 'success') {
-          // مسح أي أخطاء سابقة
-          setError('');
-          console.log('🚀 Login successful, navigating...');
+        // Redirect to Profile with refresh
+        window.location.href = '/Profile';
 
-          // التوكن محفوظ في الـ cookies من الـ backend
-          window.location.href = '/Earn';
-        } else {
-          setError('فشل في تسجيل الدخول');
-        }
       } else {
-        setError('استجابة غير متوقعة من السيرفر');
+        setError(response.data.message || 'Login failed');
       }
-    })
-    .catch(error => {
+    } catch (error) {
       console.error('❌ Login failed:', error);
 
-      // معالجة مفصلة للأخطاء
+      // Handle detailed errors
       if (error.response?.data?.message) {
         setError(error.response.data.message);
       } else if (error.response?.data?.errors) {
@@ -77,17 +68,19 @@ export default function SignIn({ toggleSignIn }) {
         const firstError = Object.values(errors)[0];
         setError(Array.isArray(firstError) ? firstError[0] : firstError);
       } else if (error.response?.status === 422) {
-        setError('بيانات الدخول غير صحيحة');
+        setError('Invalid login credentials');
       } else if (error.response?.status === 401) {
-        setError('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+        setError('Email or password is incorrect');
       } else if (error.response?.status >= 500) {
-        setError('خطأ في السيرفر، حاول مرة أخرى');
+        setError('Server error, please try again');
       } else if (error.code === 'NETWORK_ERROR') {
-        setError('مشكلة في الاتصال بالإنترنت');
+        setError('Network connection problem');
       } else {
-        setError('حصل خطأ غير متوقع، حاول مرة أخرى');
+        setError('An unexpected error occurred, please try again');
       }
-    });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleGoogleLogin = () => {
@@ -170,8 +163,8 @@ export default function SignIn({ toggleSignIn }) {
             </div>
           </div>
           {          error && <div className="error-message">{error}</div>}
-          <button type="submit" className="signin-button">
-            Sign In
+          <button type="submit" className="signin-button" disabled={loading}>
+            {loading ? 'Signing In...' : 'Sign In'}
           </button>
         </form>
         

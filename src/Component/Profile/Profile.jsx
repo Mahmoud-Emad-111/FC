@@ -28,31 +28,44 @@ export default function Profile() {
   );
 
   const fetchProfile = useCallback(async () => {
-    if (loading) return; // منع multiple calls
-
-    setLoading(true);
     try {
       console.log('📡 Fetching profile data...');
       const res = await https.post('/user/Profile');
 
       if (res.data.status === 'success') {
         setProfile(res.data.data);
-        console.log('✅ Profile loaded successfully');
+        console.log('✅ Profile loaded successfully:', res.data.data);
+      } else {
+        console.error('❌ Profile fetch failed:', res.data.message);
       }
     } catch (error) {
-      console.error('❌ Profile fetch failed');
+      console.error('❌ Profile fetch failed:', error);
       if (error.response?.status === 401) {
         console.log('🔓 Session expired');
-        // لا إعادة توجيه - يبقى في الصفحة
+        // Stay on page, don't redirect
       }
     } finally {
       setLoading(false);
     }
-  }, [loading]);
+  }, []);
 
   useEffect(() => {
+    console.log('🔄 Profile component mounted, fetching data...');
     fetchProfile();
   }, [fetchProfile]);
+
+  // Debug: Log profile data when it changes
+  useEffect(() => {
+    if (profile && Object.keys(profile).length > 0) {
+      console.log('👤 Profile data updated:', {
+        name: profile.name,
+        email: profile.email,
+        wallet: profile.wallet,
+        avatar: profile.avatar,
+        referrals_count: profile.referrals_count
+      });
+    }
+  }, [profile]);
 
   // جلب إحصائيات الـ cashout
   const fetchCashoutStats = useCallback(async () => {
@@ -133,22 +146,22 @@ export default function Profile() {
   const cartItmes = [
     {
       title: "Total Earnings",
-      number: '$'+profile?.wallet || "0",
+      number: loading ? "..." : `$${profile?.wallet || 0}`,
       icon: <FaMoneyBillWave />,
     },
     {
       title: "Completed Offers",
-      number: "0",
+      number: loading ? "..." : myOffers?.filter(offer => offer.status === 'completed')?.length || 0,
       icon: <FaCoins />,
     },
     {
       title: "Users Referred",
-      number: "0",
+      number: loading ? "..." : profile?.referrals_count || 0,
       icon: <FaUsers />,
     },
     {
       title: "Earnings Last 30 Days",
-      number: "$0",
+      number: cashoutLoading ? "..." : `$${cashoutStats?.total_amount || 0}`,
       icon: <FaChartLine />,
     },
   ];
@@ -176,22 +189,33 @@ export default function Profile() {
                 <div className="profile-settings-header">
                           <div className="avatar">
                 {loading ? (
-                  <div style={{ width: 100, height: 100, background: "#222", borderRadius: "50%" }} />
-                ) : profile?.image ? (
+                  <div style={{ width: 80, height: 80, background: "#222", borderRadius: "50%" }} />
+                ) : profile?.avatar ? (
                   <img
-                    src={profile.image}
+                    src={profile.avatar}
                     alt="User avatar"
+                    style={{ width: 80, height: 80, borderRadius: "50%", objectFit: "cover" }}
                   />
                 ) : (
-                  <div className="avatar-fallback">
-                          {profile?.name ? profile.name.charAt(0).toUpperCase() : "U"}
-
+                  <div className="avatar-fallback" style={{
+                    width: 80,
+                    height: 80,
+                    borderRadius: "50%",
+                    background: "#4CAF50",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "28px",
+                    fontWeight: "bold",
+                    color: "white"
+                  }}>
+                    {profile?.name ? profile.name.charAt(0).toUpperCase() : "U"}
                   </div>
                 )}
               </div>
                   <div>
-                    <h2 style={{margin: 0}}>{profile?.name}</h2>
-                    <span style={{fontSize: 14, color: "#bbb"}}>{profile?.email}</span>
+                    <h2 style={{margin: 0}}>{loading ? "Loading..." : profile?.name || "User"}</h2>
+                    <span style={{fontSize: 14, color: "#bbb"}}>{loading ? "Loading..." : profile?.email || "No email"}</span>
                   </div>
                 </div>
                 <div className="profile-settings-body">
@@ -267,20 +291,32 @@ export default function Profile() {
               <div className="avatar">
                 {loading ? (
                   <div style={{ width: 100, height: 100, background: "#222", borderRadius: "50%" }} />
-                ) : profile?.image ? (
+                ) : profile?.avatar ? (
                   <img
-                    src={profile.image}
+                    src={profile.avatar}
                     alt="User avatar"
+                    style={{ width: 100, height: 100, borderRadius: "50%", objectFit: "cover" }}
                   />
                 ) : (
-                  <div className="avatar-fallback">
+                  <div className="avatar-fallback" style={{
+                    width: 100,
+                    height: 100,
+                    borderRadius: "50%",
+                    background: "#4CAF50",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "36px",
+                    fontWeight: "bold",
+                    color: "white"
+                  }}>
                     {profile?.name ? profile.name.charAt(0).toUpperCase() : "U"}
                   </div>
                 )}
               </div>
               <div className="user-details">
-                <h2>{loading ? "..." : profile?.name}</h2>
-                <p className="join-date">{loading ? "..." : profile?.email}</p>
+                <h2>{loading ? "Loading..." : profile?.name || "User"}</h2>
+                <p className="join-date">{loading ? "Loading..." : profile?.email || "No email"}</p>
               </div>
             </div>
           </div>

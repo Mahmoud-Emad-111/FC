@@ -16,6 +16,7 @@ export default function SignUp({ toggleSignUp }) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
 
   // Add overflow hidden to body when component mounts
@@ -33,47 +34,39 @@ export default function SignUp({ toggleSignUp }) {
     setError('');
   };
 
-  const handleSubmit = e => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError(''); // Clear previous errors
+    setLoading(true);
 
     if (form.password !== form.confirmPassword) {
-      setError('كلمات المرور غير متطابقة!');
+      setError('Passwords do not match!');
+      setLoading(false);
       return;
     }
 
-    console.log('📝 Attempting registration...');
+    try {
+      console.log('📝 Attempting registration...');
 
-    https.post('/user/Register', {
-      name: form.name,
-      email: form.email,
-      password: form.password,
-      password_confirmation: form.confirmPassword
-    })
-    .then(response => {
+      const response = await https.post('/user/Register', {
+        name: form.name,
+        email: form.email,
+        password: form.password,
+        password_confirmation: form.confirmPassword
+      });
+
       console.log('✅ Registration response:', response.data);
 
-      if (response.data.status === 'error') {
-        setError(response.data.message);
-      } else if (response.data.status === 'success') {
+      if (response.data.status === 'success') {
         console.log('🎉 Registration successful!');
 
-        // التحقق من نجاح العملية
-        if (response.data.status === 'success') {
-          // إظهار رسالة نجاح قبل التوجيه
-          setError(''); // مسح أي أخطاء سابقة
-          console.log('🚀 Registration successful, navigating...');
+        // Redirect to Profile with refresh
+        window.location.href = '/Profile';
 
-          // التوكن محفوظ في الـ cookies من الـ backend
-          window.location.href = '/Profile';
-        } else {
-          setError('فشل في إنشاء الحساب');
-        }
       } else {
-        setError('استجابة غير متوقعة من السيرفر');
+        setError(response.data.message || 'Registration failed');
       }
-    })
-    .catch(error => {
+    } catch (error) {
       console.error('❌ Registration failed:', error);
       if (error.response?.data?.message) {
         setError(error.response.data.message);
@@ -83,11 +76,13 @@ export default function SignUp({ toggleSignUp }) {
         const firstError = Object.values(errors)[0];
         setError(Array.isArray(firstError) ? firstError[0] : firstError);
       } else if (error.response?.status === 422) {
-        setError('البيانات المدخلة غير صحيحة');
+        setError('Invalid input data');
       } else {
-        setError('حصل خطأ، حاول مرة أخرى');
+        setError('An error occurred, please try again');
       }
-    });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleGoogleLogin = () => {
@@ -211,8 +206,8 @@ export default function SignUp({ toggleSignUp }) {
             </div>
           </div>
           {error && <div className="form-error">{error}</div>}
-          <button type="submit" className="signin-button">
-            Sign Up
+          <button type="submit" className="signin-button" disabled={loading}>
+            {loading ? 'Signing Up...' : 'Sign Up'}
           </button>
         </form>
 
