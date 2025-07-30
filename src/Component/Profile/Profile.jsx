@@ -24,8 +24,18 @@ export default function Profile() {
 
   // حالة الزر من localStorage
   const [showFakeLead, setShowFakeLead] = useState(
-    localStorage.getItem('btn-Fake-Lead') === 'true'
+    localStorage.getItem('btn-Fake-Lead') !== 'false' // Default to true unless explicitly set to false
   );
+
+  // Set default value in localStorage if not exists
+  useEffect(() => {
+    if (localStorage.getItem('btn-Fake-Lead') === null) {
+      localStorage.setItem('btn-Fake-Lead', 'true');
+      console.log('🎯 FakeLead set to default: enabled');
+    } else {
+      console.log('🎯 FakeLead current state:', localStorage.getItem('btn-Fake-Lead'));
+    }
+  }, []);
 
   const fetchProfile = useCallback(async () => {
     try {
@@ -109,6 +119,7 @@ export default function Profile() {
     const newValue = !showFakeLead;
     setShowFakeLead(newValue);
     localStorage.setItem('btn-Fake-Lead', newValue ? 'true' : 'false');
+    console.log('🎯 FakeLead toggled to:', newValue ? 'enabled' : 'disabled');
   };
 
   const handleTabChange = (tab) => {

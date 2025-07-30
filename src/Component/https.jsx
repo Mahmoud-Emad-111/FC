@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const https = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000/api',
+  baseURL: process.env.REACT_APP_API_URL || 'https://api.dumbucks.com/api',
   withCredentials: true,
   timeout: 10000,
   headers: {

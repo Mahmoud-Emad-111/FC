@@ -16,7 +16,7 @@ import FakeLead from '../FakeLead/FakeLead';
 import https from '../https';
 import { useAuth } from '../../contexts/AuthContext';
 import { FaWhatsapp, FaFacebookF, FaTelegram, FaCopy, FaRedo } from 'react-icons/fa';
-
+import image from '../../Assets/image.png';
 export default function NavBar() {
   const { isAuthenticated, user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -147,7 +147,7 @@ export default function NavBar() {
 
         <div className="navbar-container">
           <div className="navbar-logo">
-            <Link to='/'><h1><span>Dum</span>Bucks</h1></Link>
+            <Link to='/'><img src={image} alt="" /></Link>
             <button className="menu-toggle" onClick={toggleMenu}>
               {menuOpen ? <FaTimes /> : <FaBars />}
             </button>
