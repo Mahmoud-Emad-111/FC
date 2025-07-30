@@ -48,15 +48,29 @@ https.interceptors.response.use(
     console.error('❌ Response error:', {
       status: error.response?.status,
       message: error.response?.data?.message,
-      url: error.config?.url
+      url: error.config?.url?.split('/').pop()
     });
 
+    // Handle 401 Unauthorized - منع multiple redirects
     if (error.response?.status === 401) {
-      console.log('🔓 401 Unauthorized - redirecting to signin');
-      // الـ cookies ستتمسح من الـ backend
-      // Redirect to signin page
-      if (window.location.pathname !== '/signin' && window.location.pathname !== '/signup') {
-        window.location.href = '/';
+      console.log('🔓 401 Unauthorized - session expired');
+
+      // لا redirect إذا كنا في صفحات عامة
+      const publicPages = ['/signin', '/signup', '/', '/home'];
+      const currentPath = window.location.pathname;
+
+      if (!publicPages.includes(currentPath) && !window.isRedirecting) {
+        window.isRedirecting = true;
+        console.log('🏠 Redirecting to home');
+
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 100);
+
+        // إعادة تعيين بعد ثانيتين
+        setTimeout(() => {
+          window.isRedirecting = false;
+        }, 2000);
       }
     }
     return Promise.reject(error);

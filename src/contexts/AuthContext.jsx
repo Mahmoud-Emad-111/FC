@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import https from '../Component/https';
 
 const AuthContext = createContext();
@@ -15,70 +15,76 @@ export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [authChecked, setAuthChecked] = useState(false);
 
-  const checkAuth = async () => {
+  const checkAuth = useCallback(async () => {
+    // تجنب multiple calls
+    if (authChecked) return;
+
     console.log('🔍 Checking auth status via cookies...');
+    setLoading(true);
 
     try {
-      console.log('📡 Fetching user profile...');
       const res = await https.post('/user/Profile');
-      console.log('✅ Profile fetched successfully:', res.data);
+      console.log('✅ Profile fetched successfully');
 
       if (res.data.status === 'success') {
         setUser(res.data.data);
         setIsAuthenticated(true);
       } else {
-        throw new Error('Invalid response status');
+        setIsAuthenticated(false);
+        setUser(null);
       }
     } catch (error) {
-      console.error('❌ Auth check failed:', error);
+      console.error('❌ Auth check failed');
       setIsAuthenticated(false);
       setUser(null);
+    } finally {
+      setLoading(false);
+      setAuthChecked(true);
     }
-    setLoading(false);
-  };
+  }, [authChecked]);
 
-  const login = async () => {
+  const login = useCallback(async () => {
     try {
       console.log('🔐 Processing login via cookies...');
 
-      // جلب بيانات المستخدم (التوكن في الـ cookies)
       const res = await https.post('/user/Profile');
-      console.log('✅ Profile fetched after login:', res.data);
+      console.log('✅ Profile fetched after login');
 
       if (res.data.status === 'success') {
         setUser(res.data.data);
         setIsAuthenticated(true);
-        console.log('🎉 Login completed successfully');
+        setAuthChecked(true);
         return res.data.data;
       } else {
         throw new Error('Failed to fetch user profile');
       }
     } catch (error) {
-      console.error('❌ Login process failed:', error);
+      console.error('❌ Login process failed');
       setIsAuthenticated(false);
       setUser(null);
       throw error;
     }
-  };
+  }, []);
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     try {
       console.log('🚪 Logging out...');
       await https.post('/user/logout');
     } catch (error) {
-      console.error('❌ Logout error:', error);
+      console.error('❌ Logout error');
     } finally {
-      // الـ cookies ستتمسح من الـ backend
       setIsAuthenticated(false);
       setUser(null);
+      setAuthChecked(false); // إعادة تعيين للسماح بـ auth check جديد
       console.log('✅ Logout completed');
     }
-  };
+  }, []);
 
   useEffect(() => {
     checkAuth();
-  }, []);
+  }, [checkAuth]);
 
   return (
     <AuthContext.Provider value={{

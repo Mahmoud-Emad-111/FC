@@ -15,31 +15,50 @@ import Slider from '../Slider/Slider';
 import Live from '../Live/Live';
 import Footer from '../Footer/Footer';
 import { useAuth } from '../../contexts/AuthContext';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
   const [oauthError, setOauthError] = useState('');
+  const [errorChecked, setErrorChecked] = useState(false);
 
-  useEffect(() => {
-    // Check for OAuth errors in URL
+  const checkOAuthError = useCallback(() => {
+    if (errorChecked) return;
+
     const urlParams = new URLSearchParams(window.location.search);
     const error = urlParams.get('error');
+
     if (error) {
-      if (error === 'google_auth_failed') {
-        setOauthError('فشل تسجيل الدخول عبر Google، حاول مرة أخرى');
-      } else if (error === 'facebook_auth_failed') {
-        setOauthError('فشل تسجيل الدخول عبر Facebook، حاول مرة أخرى');
-      } else if (error === 'oauth_failed') {
-        setOauthError('فشل تسجيل الدخول، حاول مرة أخرى');
+      let errorMessage = '';
+      switch (error) {
+        case 'google_auth_failed':
+          errorMessage = 'فشل تسجيل الدخول عبر Google، حاول مرة أخرى';
+          break;
+        case 'facebook_auth_failed':
+          errorMessage = 'فشل تسجيل الدخول عبر Facebook، حاول مرة أخرى';
+          break;
+        case 'oauth_failed':
+          errorMessage = 'فشل تسجيل الدخول، حاول مرة أخرى';
+          break;
+        default:
+          errorMessage = 'حدث خطأ، حاول مرة أخرى';
       }
+
+      setOauthError(errorMessage);
+
       // Clear URL parameters
       window.history.replaceState({}, document.title, window.location.pathname);
 
       // Clear error after 5 seconds
       setTimeout(() => setOauthError(''), 5000);
     }
-  }, []);
+
+    setErrorChecked(true);
+  }, [errorChecked]);
+
+  useEffect(() => {
+    checkOAuthError();
+  }, [checkOAuthError]);
   
   const items = [
     {

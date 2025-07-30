@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useAuth } from '../../contexts/AuthContext';
 import { FaCog, FaArrowRight, FaCoins, FaUsers, FaMoneyBillWave, FaChartLine, FaCheck, FaPlay } from 'react-icons/fa';
 import './Profile.css';
 import NavBar from '../NavBar/NavBar';
@@ -26,63 +27,69 @@ export default function Profile() {
     localStorage.getItem('btn-Fake-Lead') === 'true'
   );
 
+  const fetchProfile = useCallback(async () => {
+    if (loading) return; // منع multiple calls
+
+    setLoading(true);
+    try {
+      console.log('📡 Fetching profile data...');
+      const res = await https.post('/user/Profile');
+
+      if (res.data.status === 'success') {
+        setProfile(res.data.data);
+        console.log('✅ Profile loaded successfully');
+      }
+    } catch (error) {
+      console.error('❌ Profile fetch failed');
+      if (error.response?.status === 401) {
+        console.log('🔓 Session expired');
+        // لا إعادة توجيه - يبقى في الصفحة
+      }
+    } finally {
+      setLoading(false);
+    }
+  }, [loading]);
+
   useEffect(() => {
-    // جرب تجيب الـ profile مباشرة من localStorage
-    
-      
-      https.post('/user/Profile')
-        .then(res => {
-          console.log('✅ Profile success:', res.data);
-          setProfile(res.data.data);
-          setLoading(false);
-        })
-        .catch(error => {
-          console.error('❌ Profile failed:', error);
-          
-          // لو فشل، يبقى المستخدم مش مسجل دخول فعلاً
-          if (error.response?.status === 401) {
-            console.log('🔓 Token expired, staying on current page...');
-            // الـ cookies ستتمسح من الـ backend
-            // لا إعادة توجيه - يبقى في نفس الصفحة
-          }
-          setLoading(false);
-        });
-        
-      // جلب إحصائيات الـ cashout
-      const fetchCashoutStats = async () => {
-        try {
-          setCashoutLoading(true);
-          const response = await https.get('/Cashout/stats');
-          if (response.data && response.data.status === "success") {
-            setCashoutStats(response.data.data);
-          }
-        } catch (error) {
-          console.error('Error fetching cashout stats:', error);
-        } finally {
-          setCashoutLoading(false);
-        }
-      };
+    fetchProfile();
+  }, [fetchProfile]);
 
-      // جلب العروض قيد التنفيذ
-      const fetchMyOffers = async () => {
-        try {
-          setMyOffersLoading(true);
-          const response = await https.get('/Offers/my-offers');
-          if (response.data) {
-            setMyOffers(response.data);
-          }
-        } catch (error) {
-          console.error('Error fetching my offers:', error);
-          setMyOffers([]);
-        } finally {
-          setMyOffersLoading(false);
-        }
-      };
+  // جلب إحصائيات الـ cashout
+  const fetchCashoutStats = useCallback(async () => {
+    try {
+      setCashoutLoading(true);
+      const response = await https.get('/Cashout/stats');
+      if (response.data && response.data.status === "success") {
+        setCashoutStats(response.data.data);
+      }
+    } catch (error) {
+      console.error('Error fetching cashout stats:', error);
+    } finally {
+      setCashoutLoading(false);
+    }
+  }, []);
 
-      fetchCashoutStats();
-      fetchMyOffers();
-   
-  }, [navigate]);
+  // جلب العروض قيد التنفيذ
+  const fetchMyOffers = useCallback(async () => {
+    try {
+      setMyOffersLoading(true);
+      const response = await https.get('/Offers/my-offers');
+      if (response.data) {
+        setMyOffers(response.data);
+      }
+    } catch (error) {
+      console.error('Error fetching my offers:', error);
+      setMyOffers([]);
+    } finally {
+      setMyOffersLoading(false);
+    }
+  }, []);
+
+  // تحميل البيانات الإضافية
+  useEffect(() => {
+    fetchCashoutStats();
+    fetchMyOffers();
+  }, [fetchCashoutStats, fetchMyOffers]);
 
   // عند تغيير الزر
   const handleFakeLeadToggle = () => {
