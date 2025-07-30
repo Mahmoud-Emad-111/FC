@@ -45,11 +45,36 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   };
 
-  const login = (userData) => {
-    console.log('🔐 Setting user as authenticated:', userData);
-    setUser(userData);
-    setIsAuthenticated(true);
-    localStorage.setItem('isLogin', 'true');
+  const login = async (token) => {
+    try {
+      console.log('🔐 Processing login with token...');
+
+      // حفظ التوكن
+      if (token) {
+        localStorage.setItem('user', token);
+        localStorage.setItem('isLogin', 'true');
+      }
+
+      // جلب بيانات المستخدم
+      const res = await https.post('/user/Profile');
+      console.log('✅ Profile fetched after login:', res.data);
+
+      if (res.data.status === 'success') {
+        setUser(res.data.data);
+        setIsAuthenticated(true);
+        console.log('🎉 Login completed successfully');
+        return res.data.data;
+      } else {
+        throw new Error('Failed to fetch user profile');
+      }
+    } catch (error) {
+      console.error('❌ Login process failed:', error);
+      localStorage.removeItem('isLogin');
+      localStorage.removeItem('user');
+      setIsAuthenticated(false);
+      setUser(null);
+      throw error;
+    }
   };
 
   const logout = async () => {

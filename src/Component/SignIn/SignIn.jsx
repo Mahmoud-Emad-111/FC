@@ -10,6 +10,8 @@ export default function SignIn({ toggleSignIn }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   // Add overflow hidden to body when component mounts
@@ -26,7 +28,7 @@ export default function SignIn({ toggleSignIn }) {
     setShowPassword(!showPassword);
   };
 
-  const [error, setError] = useState('');
+
   
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -45,22 +47,48 @@ export default function SignIn({ toggleSignIn }) {
         setError(response.data.message);
       } else if (response.data.status === 'success') {
         console.log('🎉 Login successful!');
-        localStorage.setItem('isLogin', 'true');
-        navigate('/Earn');
+
+        // حفظ التوكن والبيانات
+        if (response.data.data?.token) {
+          localStorage.setItem('user', response.data.data.token);
+          localStorage.setItem('isLogin', 'true');
+
+          // مسح أي أخطاء سابقة
+          setError('');
+          console.log('🚀 Redirecting to Earn...');
+
+          // تأخير قصير لضمان حفظ البيانات
+          setTimeout(() => {
+            navigate('/Earn', { replace: true });
+          }, 100);
+        } else {
+          setError('لم يتم استلام التوكن من السيرفر');
+        }
       } else {
         setError('استجابة غير متوقعة من السيرفر');
       }
     })
     .catch(error => {
       console.error('❌ Login failed:', error);
+
+      // معالجة مفصلة للأخطاء
       if (error.response?.data?.message) {
         setError(error.response.data.message);
+      } else if (error.response?.data?.errors) {
+        // Handle validation errors
+        const errors = error.response.data.errors;
+        const firstError = Object.values(errors)[0];
+        setError(Array.isArray(firstError) ? firstError[0] : firstError);
       } else if (error.response?.status === 422) {
         setError('بيانات الدخول غير صحيحة');
+      } else if (error.response?.status === 401) {
+        setError('البريد الإلكتروني أو كلمة المرور غير صحيحة');
       } else if (error.response?.status >= 500) {
         setError('خطأ في السيرفر، حاول مرة أخرى');
+      } else if (error.code === 'NETWORK_ERROR') {
+        setError('مشكلة في الاتصال بالإنترنت');
       } else {
-        setError('حصل خطأ في الاتصال');
+        setError('حصل خطأ غير متوقع، حاول مرة أخرى');
       }
     });
   };

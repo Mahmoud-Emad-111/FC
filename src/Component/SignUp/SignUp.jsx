@@ -57,8 +57,23 @@ export default function SignUp({ toggleSignUp }) {
         setError(response.data.message);
       } else if (response.data.status === 'success') {
         console.log('🎉 Registration successful!');
-        localStorage.setItem('isLogin', 'true');
-        navigate('/Profile');
+
+        // حفظ التوكن والبيانات
+        if (response.data.data?.token) {
+          localStorage.setItem('user', response.data.data.token);
+          localStorage.setItem('isLogin', 'true');
+
+          // إظهار رسالة نجاح قبل التوجيه
+          setError(''); // مسح أي أخطاء سابقة
+          console.log('🚀 Redirecting to Profile...');
+
+          // تأخير قصير لضمان حفظ البيانات
+          setTimeout(() => {
+            navigate('/Profile', { replace: true });
+          }, 100);
+        } else {
+          setError('لم يتم استلام التوكن من السيرفر');
+        }
       } else {
         setError('استجابة غير متوقعة من السيرفر');
       }

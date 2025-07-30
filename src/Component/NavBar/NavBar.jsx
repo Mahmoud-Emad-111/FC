@@ -147,7 +147,7 @@ export default function NavBar() {
 
         <div className="navbar-container">
           <div className="navbar-logo">
-            <Link to='/'><h1><span>Free</span>Cash</h1></Link>
+            <Link to='/'><h1><span>Dum</span>Bucks</h1></Link>
             <button className="menu-toggle" onClick={toggleMenu}>
               {menuOpen ? <FaTimes /> : <FaBars />}
             </button>
