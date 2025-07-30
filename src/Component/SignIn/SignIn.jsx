@@ -63,19 +63,16 @@ export default function SignIn({ toggleSignIn }) {
       } else if (response.data.status === 'success') {
         console.log('🎉 Login successful!');
 
-        // حفظ التوكن والبيانات
-        if (response.data.data?.token) {
-          localStorage.setItem('user', response.data.data.token);
-          localStorage.setItem('isLogin', 'true');
-
+        // التحقق من نجاح العملية
+        if (response.data.status === 'success') {
           // مسح أي أخطاء سابقة
           setError('');
           console.log('🚀 Login successful, navigating...');
 
-          // استخدام window.location بدلاً من navigate لتجنب reload
+          // التوكن محفوظ في الـ cookies من الـ backend
           window.location.href = '/Earn';
         } else {
-          setError('لم يتم استلام التوكن من السيرفر');
+          setError('فشل في تسجيل الدخول');
         }
       } else {
         setError('استجابة غير متوقعة من السيرفر');

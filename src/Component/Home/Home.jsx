@@ -14,8 +14,10 @@ import AboutBanner from '../AboutBanner/AboutBanner';
 import Slider from '../Slider/Slider';
 import Live from '../Live/Live';
 import Footer from '../Footer/Footer';
+import { useAuth } from '../../contexts/AuthContext';
+
 export default function Home() {
-  const isLogin = localStorage.getItem('isLogin');
+  const { isAuthenticated } = useAuth();
   
   const items = [
     {
@@ -56,7 +58,7 @@ export default function Home() {
                     }
                    </div>
                     
-                    {!isLogin && (
+                    {!isAuthenticated && (
                       <div className='home_content_signup'>
                         <SignUpHero/>
                       </div>

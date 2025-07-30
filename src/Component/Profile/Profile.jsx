@@ -28,10 +28,7 @@ export default function Profile() {
 
   useEffect(() => {
     // جرب تجيب الـ profile مباشرة من localStorage
-    const isLoggedIn = localStorage.getItem('isLogin');
     
-    if (isLoggedIn === 'true') {
-      console.log('🔍 User is logged in, fetching profile...');
       
       https.post('/user/Profile')
         .then(res => {
@@ -45,7 +42,7 @@ export default function Profile() {
           // لو فشل، يبقى المستخدم مش مسجل دخول فعلاً
           if (error.response?.status === 401) {
             console.log('🔓 Token expired, redirecting to login...');
-            localStorage.removeItem('isLogin');
+            // الـ cookies ستتمسح من الـ backend
             navigate('/signin');
           } else {
             setLoading(false);
@@ -85,10 +82,7 @@ export default function Profile() {
 
       fetchCashoutStats();
       fetchMyOffers();
-    } else {
-      console.log('🚫 User not logged in, redirecting...');
-      navigate('/signin');
-    }
+   
   }, [navigate]);
 
   // عند تغيير الزر

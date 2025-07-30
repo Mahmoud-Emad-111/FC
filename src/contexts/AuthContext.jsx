@@ -17,45 +17,32 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   const checkAuth = async () => {
-    const isLoggedIn = localStorage.getItem('isLogin');
-    console.log('🔍 Checking auth status:', { isLoggedIn });
+    console.log('🔍 Checking auth status via cookies...');
 
-    if (isLoggedIn === 'true') {
-      try {
-        console.log('📡 Fetching user profile...');
-        const res = await https.post('/user/Profile');
-        console.log('✅ Profile fetched successfully:', res.data);
+    try {
+      console.log('📡 Fetching user profile...');
+      const res = await https.post('/user/Profile');
+      console.log('✅ Profile fetched successfully:', res.data);
 
-        if (res.data.status === 'success') {
-          setUser(res.data.data);
-          setIsAuthenticated(true);
-        } else {
-          throw new Error('Invalid response status');
-        }
-      } catch (error) {
-        console.error('❌ Auth check failed:', error);
-        localStorage.removeItem('isLogin');
-        setIsAuthenticated(false);
-        setUser(null);
+      if (res.data.status === 'success') {
+        setUser(res.data.data);
+        setIsAuthenticated(true);
+      } else {
+        throw new Error('Invalid response status');
       }
-    } else {
+    } catch (error) {
+      console.error('❌ Auth check failed:', error);
       setIsAuthenticated(false);
       setUser(null);
     }
     setLoading(false);
   };
 
-  const login = async (token) => {
+  const login = async () => {
     try {
-      console.log('🔐 Processing login with token...');
+      console.log('🔐 Processing login via cookies...');
 
-      // حفظ التوكن
-      if (token) {
-        localStorage.setItem('user', token);
-        localStorage.setItem('isLogin', 'true');
-      }
-
-      // جلب بيانات المستخدم
+      // جلب بيانات المستخدم (التوكن في الـ cookies)
       const res = await https.post('/user/Profile');
       console.log('✅ Profile fetched after login:', res.data);
 
@@ -69,8 +56,6 @@ export const AuthProvider = ({ children }) => {
       }
     } catch (error) {
       console.error('❌ Login process failed:', error);
-      localStorage.removeItem('isLogin');
-      localStorage.removeItem('user');
       setIsAuthenticated(false);
       setUser(null);
       throw error;
@@ -84,7 +69,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('❌ Logout error:', error);
     } finally {
-      localStorage.clear();
+      // الـ cookies ستتمسح من الـ backend
       setIsAuthenticated(false);
       setUser(null);
       console.log('✅ Logout completed');

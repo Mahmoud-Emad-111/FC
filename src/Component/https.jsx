@@ -52,8 +52,8 @@ https.interceptors.response.use(
     });
 
     if (error.response?.status === 401) {
-      console.log('🔓 401 Unauthorized - clearing auth');
-      localStorage.removeItem('isLogin');
+      console.log('🔓 401 Unauthorized - redirecting to signin');
+      // الـ cookies ستتمسح من الـ backend
       // Redirect to signin page
       if (window.location.pathname !== '/signin' && window.location.pathname !== '/signup') {
         window.location.href = '/signin';

@@ -58,19 +58,16 @@ export default function SignUp({ toggleSignUp }) {
       } else if (response.data.status === 'success') {
         console.log('🎉 Registration successful!');
 
-        // حفظ التوكن والبيانات
-        if (response.data.data?.token) {
-          localStorage.setItem('user', response.data.data.token);
-          localStorage.setItem('isLogin', 'true');
-
+        // التحقق من نجاح العملية
+        if (response.data.status === 'success') {
           // إظهار رسالة نجاح قبل التوجيه
           setError(''); // مسح أي أخطاء سابقة
           console.log('🚀 Registration successful, navigating...');
 
-          // استخدام window.location بدلاً من navigate لتجنب reload
+          // التوكن محفوظ في الـ cookies من الـ backend
           window.location.href = '/Profile';
         } else {
-          setError('لم يتم استلام التوكن من السيرفر');
+          setError('فشل في إنشاء الحساب');
         }
       } else {
         setError('استجابة غير متوقعة من السيرفر');
