@@ -41,12 +41,11 @@ export default function Profile() {
           
           // لو فشل، يبقى المستخدم مش مسجل دخول فعلاً
           if (error.response?.status === 401) {
-            console.log('🔓 Token expired, redirecting to login...');
+            console.log('🔓 Token expired, staying on current page...');
             // الـ cookies ستتمسح من الـ backend
-            navigate('/signin');
-          } else {
-            setLoading(false);
+            // لا إعادة توجيه - يبقى في نفس الصفحة
           }
+          setLoading(false);
         });
         
       // جلب إحصائيات الـ cashout

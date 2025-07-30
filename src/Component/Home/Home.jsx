@@ -15,9 +15,31 @@ import Slider from '../Slider/Slider';
 import Live from '../Live/Live';
 import Footer from '../Footer/Footer';
 import { useAuth } from '../../contexts/AuthContext';
+import { useEffect, useState } from 'react';
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
+  const [oauthError, setOauthError] = useState('');
+
+  useEffect(() => {
+    // Check for OAuth errors in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get('error');
+    if (error) {
+      if (error === 'google_auth_failed') {
+        setOauthError('فشل تسجيل الدخول عبر Google، حاول مرة أخرى');
+      } else if (error === 'facebook_auth_failed') {
+        setOauthError('فشل تسجيل الدخول عبر Facebook، حاول مرة أخرى');
+      } else if (error === 'oauth_failed') {
+        setOauthError('فشل تسجيل الدخول، حاول مرة أخرى');
+      }
+      // Clear URL parameters
+      window.history.replaceState({}, document.title, window.location.pathname);
+
+      // Clear error after 5 seconds
+      setTimeout(() => setOauthError(''), 5000);
+    }
+  }, []);
   
   const items = [
     {
@@ -45,6 +67,23 @@ export default function Home() {
   return (
     <div className='Home'>
         <NavBar/>
+        {oauthError && (
+          <div style={{
+            position: 'fixed',
+            top: '20px',
+            right: '20px',
+            background: '#f8d7da',
+            color: '#721c24',
+            padding: '15px 20px',
+            borderRadius: '8px',
+            border: '1px solid #f5c6cb',
+            zIndex: 9999,
+            maxWidth: '400px',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
+          }}>
+            ❌ {oauthError}
+          </div>
+        )}
         <div className="container">
             <Hero/>
               <div className='home_content'>

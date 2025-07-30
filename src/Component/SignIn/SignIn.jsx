@@ -18,20 +18,7 @@ export default function SignIn({ toggleSignIn }) {
   useEffect(() => {
     document.body.style.overflowX = 'hidden';
 
-    // Check for OAuth errors in URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const error = urlParams.get('error');
-    if (error) {
-      if (error === 'google_auth_failed') {
-        setError('فشل تسجيل الدخول عبر Google، حاول مرة أخرى');
-      } else if (error === 'facebook_auth_failed') {
-        setError('فشل تسجيل الدخول عبر Facebook، حاول مرة أخرى');
-      } else if (error === 'oauth_failed') {
-        setError('فشل تسجيل الدخول، حاول مرة أخرى');
-      }
-      // Clear URL parameters
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
+    // OAuth errors are now handled in Home component
 
     // Cleanup: remove overflow hidden when component unmounts
     // return () => {

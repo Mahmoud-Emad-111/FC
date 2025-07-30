@@ -56,7 +56,7 @@ https.interceptors.response.use(
       // الـ cookies ستتمسح من الـ backend
       // Redirect to signin page
       if (window.location.pathname !== '/signin' && window.location.pathname !== '/signup') {
-        window.location.href = '/signin';
+        window.location.href = '/';
       }
     }
     return Promise.reject(error);
