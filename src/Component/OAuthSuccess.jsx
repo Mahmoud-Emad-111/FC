@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useAuth } from '../contexts/AuthContext';
 
 export default function OAuthSuccess() {
-  const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
   const [status, setStatus] = useState('processing');
@@ -46,7 +45,7 @@ export default function OAuthSuccess() {
 
           // انتظار قصير لإظهار رسالة النجاح
           setTimeout(() => {
-            navigate("/Profile", { replace: true });
+            window.location.href = "/Profile";
           }, 1500);
 
         } else {
@@ -55,7 +54,7 @@ export default function OAuthSuccess() {
           setMessage('❌ فشل في تسجيل الدخول - لم يتم العثور على التوكن');
 
           setTimeout(() => {
-            navigate("/signin?error=oauth_failed", { replace: true });
+            window.location.href = "/signin?error=oauth_failed";
           }, 2000);
         }
       } catch (error) {
@@ -64,13 +63,13 @@ export default function OAuthSuccess() {
         setMessage('❌ حدث خطأ في تسجيل الدخول');
 
         setTimeout(() => {
-          navigate("/signin?error=oauth_error", { replace: true });
+          window.location.href = "/signin?error=oauth_error";
         }, 2000);
       }
     };
 
     processOAuth();
-  }, [location, navigate, login]);
+  }, [location, login]);
 
   // دالة لقراءة التوكن من الـ cookies
   const getCookieToken = () => {

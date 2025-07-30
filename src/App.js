@@ -9,7 +9,7 @@ import Earn from './Component/Earn/Earn';
 import Offers from './Component/Offers/Offers';
 import Cashout from './Component/Cashout/Cashout';
 import OAuthSuccess from './Component/OAuthSuccess';
-import OAuthError from './Component/OAuthError';
+
 import MyOffers from './Component/MyOffers/MyOffers';
 
 let routers=createBrowserRouter([
@@ -55,10 +55,6 @@ let routers=createBrowserRouter([
       {
         path:"/oauth-success",
         element:<OAuthSuccess />
-      },
-      {
-        path:"/oauth-error",
-        element:<OAuthError />
       },
       {
         path:"/my-offers",

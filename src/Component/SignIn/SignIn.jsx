@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook } from 'react-icons/fa';
 import { FiMail, FiLock, FiEye, FiEyeOff, FiX } from 'react-icons/fi';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import './SignIn.css';
 import https from '../https';
 
@@ -12,12 +12,27 @@ export default function SignIn({ toggleSignIn }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
+
 
   // Add overflow hidden to body when component mounts
   useEffect(() => {
     document.body.style.overflowX = 'hidden';
-    
+
+    // Check for OAuth errors in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get('error');
+    if (error) {
+      if (error === 'google_auth_failed') {
+        setError('فشل تسجيل الدخول عبر Google، حاول مرة أخرى');
+      } else if (error === 'facebook_auth_failed') {
+        setError('فشل تسجيل الدخول عبر Facebook، حاول مرة أخرى');
+      } else if (error === 'oauth_failed') {
+        setError('فشل تسجيل الدخول، حاول مرة أخرى');
+      }
+      // Clear URL parameters
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
     // Cleanup: remove overflow hidden when component unmounts
     // return () => {
     //   document.body.style.overflow = 'unset';
@@ -55,12 +70,10 @@ export default function SignIn({ toggleSignIn }) {
 
           // مسح أي أخطاء سابقة
           setError('');
-          console.log('🚀 Redirecting to Earn...');
+          console.log('🚀 Login successful, navigating...');
 
-          // تأخير قصير لضمان حفظ البيانات
-          setTimeout(() => {
-            navigate('/Earn', { replace: true });
-          }, 100);
+          // استخدام window.location بدلاً من navigate لتجنب reload
+          window.location.href = '/Earn';
         } else {
           setError('لم يتم استلام التوكن من السيرفر');
         }

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook } from 'react-icons/fa';
 import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiX } from 'react-icons/fi';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import './SignUp.css';
 import https from '../https';
 
@@ -16,7 +16,7 @@ export default function SignUp({ toggleSignUp }) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
-  const navigate = useNavigate();
+
 
   // Add overflow hidden to body when component mounts
   useEffect(() => {
@@ -65,12 +65,10 @@ export default function SignUp({ toggleSignUp }) {
 
           // إظهار رسالة نجاح قبل التوجيه
           setError(''); // مسح أي أخطاء سابقة
-          console.log('🚀 Redirecting to Profile...');
+          console.log('🚀 Registration successful, navigating...');
 
-          // تأخير قصير لضمان حفظ البيانات
-          setTimeout(() => {
-            navigate('/Profile', { replace: true });
-          }, 100);
+          // استخدام window.location بدلاً من navigate لتجنب reload
+          window.location.href = '/Profile';
         } else {
           setError('لم يتم استلام التوكن من السيرفر');
         }
