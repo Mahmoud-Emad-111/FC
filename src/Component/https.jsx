@@ -78,14 +78,31 @@ https.interceptors.response.use(
 );
 
 const getTokenFromCookies = () => {
+  console.log('🍪 All cookies:', document.cookie);
+
+  if (!document.cookie) {
+    console.log('🍪 No cookies found at all');
+    return null;
+  }
+
   const cookies = document.cookie.split(';');
+  console.log('🍪 Parsed cookies:', cookies);
+
   for (let cookie of cookies) {
     const [name, value] = cookie.trim().split('=');
-    if (name === 'auth_token') {
+    console.log('🍪 Checking cookie:', { name, value: value ? 'exists' : 'empty' });
+
+    if (name === 'auth_token' && value) {
       console.log('🍪 Found auth_token in cookies');
-      return decodeURIComponent(value);
+      try {
+        return decodeURIComponent(value);
+      } catch (e) {
+        console.error('🍪 Error decoding cookie:', e);
+        return value; // fallback to raw value
+      }
     }
   }
+
   console.log('🍪 No auth_token found in cookies');
   return null;
 };
