@@ -113,7 +113,7 @@ export default function FakeLead() {
             </div>
             {/* السعر على اليمين */}
             <div className="fakelead-amount">
-              ${lead.amount/3}
+              ${Math.round(lead.amount / 3)}
             </div>
           </div>
         ))}
