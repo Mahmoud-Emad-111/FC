@@ -25,7 +25,7 @@ export default function About() {
     {
       icon: <LuCircleDollarSign />,
       title: "3. Get paid",
-      description: "For each task you complete, you'll be rewarded with coins: 1000 coins = $1,00. Cashout the coins and get your hands on your free cash!",
+      description: "For each task you complete, you'll be rewarded with coins: 1000 coins = $1,00. Cashout the coins and get your hands on your DumBucks.",
       image: image3
     }
   ];
@@ -34,7 +34,7 @@ export default function About() {
     <div className='About'>
       <div className="mainText">
         <div className="AboutText">
-          <h1>Want to earn free cash within minutes?</h1>
+          <h1>Want to earn DumBucks within minutes?</h1>
           <h1>Here's how</h1>
           <button>Start earning now</button>
         </div>

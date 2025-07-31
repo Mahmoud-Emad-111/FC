@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './FakeLead.css';
 
-const sources = ["FREECASH", "SURVEY", "OFFERWALL", "TASK", "BONUS"];
+const sources = ["DumBucks", "SURVEY", "OFFERWALL", "TASK", "BONUS"];
 const getRandomAmount = () => Math.floor(Math.random() * 90 + 5);
 const getRandomSource = () => sources[Math.floor(Math.random() * sources.length)];
 const getRandomColor = () => {
@@ -113,7 +113,7 @@ export default function FakeLead() {
             </div>
             {/* السعر على اليمين */}
             <div className="fakelead-amount">
-              ${lead.amount}
+              ${lead.amount/3}
             </div>
           </div>
         ))}

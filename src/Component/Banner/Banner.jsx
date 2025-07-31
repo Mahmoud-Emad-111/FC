@@ -17,7 +17,7 @@ export default function Banner() {
         
         <div className='Banner_item'>
             <h1>$50,000,000+</h1>
-            <p>Total amount earned on Freecash</p>
+            <p>Total amount earned on DumBucks</p>
         </div>
       
       </div>
