@@ -11,6 +11,8 @@ import { Link } from "react-router-dom";
 import Surveys from "../Surveys/Surveys";
 import OfferPartners from "../OfferPartners/OfferPartners";
 import Footer from '../Footer/Footer';
+import SEOHead from '../../components/SEO/SEOHead';
+import { seoConfig, structuredDataTemplates } from '../../components/SEO/seoConfig';
 
 import https from "../https";
 import { FaApple, FaChevronLeft, FaChevronRight, FaFire, FaStar } from "react-icons/fa6";
@@ -156,8 +158,22 @@ export default function Earn() {
     // Skeleton array for loading state
     const skeletonArray = Array(8).fill(0);
 
+    const breadcrumbs = [
+        { name: "Home", url: "/" },
+        { name: "Earn", url: "/earn" }
+    ];
+
+    const structuredData = [
+        structuredDataTemplates.website,
+        structuredDataTemplates.breadcrumbList(breadcrumbs)
+    ];
+
     return (
         <div className='Earn'>
+            <SEOHead
+                {...seoConfig.earn}
+                structuredData={structuredData}
+            />
             <NavBar />
             <div className="container">
                 <div className="offers">

@@ -2,15 +2,16 @@ import logo from './logo.svg';
 import './App.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
+import { HelmetProvider } from 'react-helmet-async';
 import Home from './Component/Home/Home';
 import SignIn from './Component/SignIn/SignIn';
 import Profile from './Component/Profile/Profile';
 import Earn from './Component/Earn/Earn';
 import Offers from './Component/Offers/Offers';
 import Cashout from './Component/Cashout/Cashout';
-
-
 import MyOffers from './Component/MyOffers/MyOffers';
+import FAQ from './Component/FAQ/FAQ';
+import Contest from './Component/Contest/Contest';
 
 let routers=createBrowserRouter([
   {
@@ -57,16 +58,26 @@ let routers=createBrowserRouter([
         path:"/my-offers",
         element:<MyOffers />
       },
+      {
+        path:"/faq",
+        element:<FAQ />
+      },
+      {
+        path:"/contest",
+        element:<Contest />
+      },
     ]
     }
   ])
 function App() {
   return (
-    <AuthProvider>
-      <div className="App">
-         <RouterProvider router={routers}/>
-      </div>
-    </AuthProvider>
+    <HelmetProvider>
+      <AuthProvider>
+        <div className="App">
+           <RouterProvider router={routers}/>
+        </div>
+      </AuthProvider>
+    </HelmetProvider>
   );
 }
 export default App;

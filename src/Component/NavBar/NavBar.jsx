@@ -147,7 +147,10 @@ export default function NavBar() {
 
         <div className="navbar-container">
           <div className="navbar-logo">
-            <Link to='/'><img src={image} alt="" /></Link>
+            <Link to='/' className="navbar-brand">
+              <img src={image} alt="DumBucks Logo" className="navbar-logo-img" /> 
+              <h1 className="navbar-logo-text"><span>um</span>Bucks</h1>
+            </Link>
             <button className="menu-toggle" onClick={toggleMenu}>
               {menuOpen ? <FaTimes /> : <FaBars />}
             </button>

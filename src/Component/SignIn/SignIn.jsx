@@ -5,6 +5,8 @@ import { FiMail, FiLock, FiEye, FiEyeOff, FiX } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import './SignIn.css';
 import https from '../https';
+import SEOHead from '../../components/SEO/SEOHead';
+import { seoConfig } from '../../components/SEO/seoConfig';
 
 export default function SignIn({ toggleSignIn }) {
   const [email, setEmail] = useState('');
@@ -93,6 +95,7 @@ export default function SignIn({ toggleSignIn }) {
 
   return (
     <div className="SignIn">
+      <SEOHead {...seoConfig.login} />
       <div className="signin-container">
         <button className="close-button" onClick={toggleSignIn}>
           <FiX />

@@ -12,10 +12,10 @@ export default function Footer() {
           {/* Left Column */}
           <div className="footer-column">
             <div className="footer-logo">
-              <h2><span>Free</span>Cash</h2>
+              <h2><span>Dum</span>Bucks</h2>
             </div>
             <p className="footer-description">
-              The #1 platform to earn free cash online. Complete offers, take surveys, and get paid instantly to your favorite payment methods.
+              The #1 platform to earn dumbucks online. Complete offers, take surveys, and get paid instantly to your favorite payment methods.
             </p>
             <div className="app-download">
               <a href="#" className="google-play-btn">
@@ -43,13 +43,13 @@ export default function Footer() {
 
           {/* Middle Column - Freecash */}
           <div className="footer-column">
-            <h3 className="footer-title">Freecash</h3>
+            <h3 className="footer-title">DumBucks</h3>
             <ul className="footer-links">
               <li><Link to="/earn">Earn</Link></li>
               <li><Link to="/cashout">Cashout</Link></li>
-              <li><Link to="/promo-codes">Promo Codes</Link></li>
-              <li><Link to="/referrals">Referrals</Link></li>
-              <li><Link to="/leaderboard">Leaderboard</Link></li>
+              <li><Link to="/contest">Contest</Link></li>
+              <li><Link to="/signin">Sign In</Link></li>
+              <li><Link to="/signup">Sign Up</Link></li>
             </ul>
           </div>
 
@@ -57,11 +57,11 @@ export default function Footer() {
           <div className="footer-column">
             <h3 className="footer-title">Resources</h3>
             <ul className="footer-links">
-              <li><Link to="/support">Live Support</Link></li>
-              <li><Link to="/academy">Academy</Link></li>
               <li><Link to="/faq">FAQ</Link></li>
+              <li><Link to="/profile">Profile</Link></li>
+              <li><Link to="/my-offers">My Offers</Link></li>
+              <li><Link to="/offers">All Offers</Link></li>
               <li><Link to="/contact">Contact</Link></li>
-              <li><Link to="/blog">Blog</Link></li>
             </ul>
           </div>
 
@@ -81,7 +81,7 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="footer-bottom">
           <div className="copyright">
-            © Freecash 2025. All rights reserved.
+            © DumBucks 2025. All rights reserved.
           </div>
           
           <div className="legal-links">

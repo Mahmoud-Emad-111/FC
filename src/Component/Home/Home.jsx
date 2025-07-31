@@ -15,6 +15,8 @@ import Slider from '../Slider/Slider';
 import Live from '../Live/Live';
 import Footer from '../Footer/Footer';
 import { useAuth } from '../../contexts/AuthContext';
+import SEOHead from '../../components/SEO/SEOHead';
+import { seoConfig, structuredDataTemplates } from '../../components/SEO/seoConfig';
 import { useEffect, useState, useCallback } from 'react';
 
 export default function Home() {
@@ -83,8 +85,39 @@ export default function Home() {
       rate: "4.9"
     }
   ];
+
+  // Structured data for homepage
+  const navigationItems = [
+    { name: "Earn", url: "/earn" },
+    { name: "Sign In", url: "/signin" },
+    { name: "Sign Up", url: "/signup" },
+    { name: "FAQ", url: "/faq" },
+    { name: "Contest", url: "/contest" },
+    { name: "Cashout", url: "/cashout" }
+  ];
+
+  const structuredData = [
+    structuredDataTemplates.website,
+    structuredDataTemplates.organization,
+    {
+      "@context": "https://schema.org",
+      "@type": "SiteNavigationElement",
+      "name": "Main Navigation",
+      "url": "https://dumbucks.com",
+      "hasPart": navigationItems.map(item => ({
+        "@type": "SiteNavigationElement",
+        "name": item.name,
+        "url": `https://dumbucks.com${item.url}`
+      }))
+    }
+  ];
+
   return (
     <div className='Home'>
+        <SEOHead
+          {...seoConfig.home}
+          structuredData={structuredData}
+        />
         <NavBar/>
         {oauthError && (
           <div style={{
