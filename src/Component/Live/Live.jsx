@@ -55,7 +55,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/women/65.jpg",
       country: "DE",
       countryFlag: "🇩🇪",
-      amount: "$37.45",
+      amount: "$17.45",
       paymentMethod: "PayPal",
       paymentIcon: <FaPaypal />,
     },
@@ -73,7 +73,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/women/37.jpg",
       country: "IT",
       countryFlag: "🇮🇹",
-      amount: "$42.30",
+      amount: "$12.30",
       paymentMethod: "Cash App",
       paymentIcon: <SiCashapp />,
     },
@@ -82,7 +82,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/men/17.jpg",
       country: "NL",
       countryFlag: "🇳🇱",
-      amount: "$28.75",
+      amount: "$8.75",
       paymentMethod: "Skrill",
       paymentIcon: <FaSkype />,
     },
@@ -91,7 +91,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/women/22.jpg",
       country: "SE",
       countryFlag: "🇸🇪",
-      amount: "$55.60",
+      amount: "$15.60",
       paymentMethod: "PayPal",
       paymentIcon: <FaPaypal />,
     },
@@ -100,7 +100,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/men/55.jpg",
       country: "EG",
       countryFlag: "🇪🇬",
-      amount: "$31.20",
+      amount: "$11.20",
       paymentMethod: "Bitcoin",
       paymentIcon: <FaBitcoin />,
     },
@@ -109,7 +109,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/women/79.jpg",
       country: "CN",
       countryFlag: "🇨🇳",
-      amount: "$47.85",
+      amount: "$17.85",
       paymentMethod: "PayPal",
       paymentIcon: <FaPaypal />,
     },
@@ -118,7 +118,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/men/63.jpg",
       country: "IN",
       countryFlag: "🇮🇳",
-      amount: "$22.50",
+      amount: "$12.50",
       paymentMethod: "Amazon",
       paymentIcon: <FaAmazon />,
     },
@@ -129,7 +129,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/men/32.jpg",
       country: "US",
       countryFlag: "🇺🇸",
-      amount: "$25.00",
+      amount: "$15.00",
       paymentMethod: "PayPal",
       paymentIcon: <FaPaypal />,
       timeAgo: "2 minutes ago"
@@ -140,7 +140,7 @@ function usePeriodicUpdates(initialData, initialAmount) {
       avatar: "https://randomuser.me/api/portraits/women/44.jpg",
       country: "UK",
       countryFlag: "🇬🇧",
-      amount: "$50.00",
+      amount: "$20.00",
       paymentMethod: "Amazon",
       paymentIcon: <FaAmazon />,
       timeAgo: "5 minutes ago"
@@ -288,7 +288,7 @@ export default function Live() {
       avatar: "https://randomuser.me/api/portraits/women/44.jpg",
       country: "UK",
       countryFlag: "🇬🇧",
-      amount: "$50.00",
+      amount: "$10.00",
       paymentMethod: "Amazon",
       paymentIcon: <FaAmazon />,
       timeAgo: "5 minutes ago"
@@ -310,7 +310,7 @@ export default function Live() {
       avatar: "https://randomuser.me/api/portraits/women/28.jpg",
       country: "ES",
       countryFlag: "🇪🇸",
-      amount: "$32.75",
+      amount: "$22.75",
       paymentMethod: "Cash App",
       paymentIcon: <SiCashapp />,
       timeAgo: "18 minutes ago"
@@ -321,7 +321,7 @@ export default function Live() {
       avatar: "https://randomuser.me/api/portraits/men/52.jpg",
       country: "AU",
       countryFlag: "🇦🇺",
-      amount: "$45.20",
+      amount: "$25.20",
       paymentMethod: "PayPal",
       paymentIcon: <FaPaypal />,
       timeAgo: "25 minutes ago"
@@ -335,7 +335,7 @@ export default function Live() {
     animateNewItem, 
     animateAmount,
     totalTransactions 
-  } = usePeriodicUpdates(initialCashouts, "$855,173.30");
+  } = usePeriodicUpdates(initialCashouts, "$255,173.30");
 
   return (
     <div className="live-dashboard">

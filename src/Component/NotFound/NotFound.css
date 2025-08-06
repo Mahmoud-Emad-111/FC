@@ -1,6 +1,6 @@
 .not-found {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-color: var(--main-dark-color);
 }
 
 .not-found-content {
@@ -34,7 +34,7 @@
 .error-number {
   font-size: 8rem;
   font-weight: 900;
-  color: #ffd700;
+  color: var(--btn-color);
   text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
   animation: pulse 2s infinite alternate;
 }
@@ -88,8 +88,8 @@
 .not-found-inner > p {
   font-size: 1.3rem;
   margin-bottom: 40px;
-  opacity: 0.9;
-  max-width: 500px;
+  color: var(--text-color);
+  max-width: 600px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -104,7 +104,8 @@
 }
 
 .home-btn,
-.offers-btn {
+.offers-btn,
+.back-btn {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -115,47 +116,63 @@
   font-size: 1.1rem;
   transition: all 0.3s ease;
   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  border: none;
+  cursor: pointer;
 }
 
 .home-btn {
-  background: linear-gradient(135deg, #ffd700, #ffed4e);
-  color: #333;
-}
-
-.offers-btn {
-  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  background: var(--btn-color);
   color: white;
 }
 
+.offers-btn {
+  background: #1d1e30;
+  color: white;
+  border: 2px solid var(--btn-color);
+}
+
+.back-btn {
+  background: transparent;
+  color: var(--text-color);
+  border: 2px solid var(--text-color);
+}
+
 .home-btn:hover,
-.offers-btn:hover {
+.offers-btn:hover,
+.back-btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(0,0,0,0.3);
   text-decoration: none;
 }
 
 .home-btn:hover {
-  color: #333;
+  color: white;
+  background: #00b359;
 }
 
 .offers-btn:hover {
   color: white;
+  background: var(--btn-color);
+}
+
+.back-btn:hover {
+  color: white;
+  background: var(--text-color);
 }
 
 /* Helpful Links */
 .helpful-links {
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(10px);
+  background: #1d1e30;
   border-radius: 20px;
   padding: 40px;
   margin-top: 40px;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(1, 214, 118, 0.2);
 }
 
 .helpful-links h3 {
   font-size: 1.5rem;
   margin-bottom: 30px;
-  color: #ffd700;
+  color: var(--btn-color);
 }
 
 .links-grid {
@@ -165,21 +182,54 @@
 }
 
 .links-grid a {
-  color: white;
+  color: var(--text-color);
   text-decoration: none;
   padding: 12px 20px;
-  background: rgba(255,255,255,0.1);
+  background: var(--main-dark-color);
   border-radius: 10px;
   transition: all 0.3s ease;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(1, 214, 118, 0.2);
   text-align: center;
 }
 
 .links-grid a:hover {
-  background: rgba(255,255,255,0.2);
+  background: var(--btn-color);
   transform: translateY(-2px);
   text-decoration: none;
-  color: #ffd700;
+  color: white;
+}
+
+/* Help Section */
+.help-section {
+  margin-top: 40px;
+  padding: 30px;
+  background: rgba(1, 214, 118, 0.1);
+  border-radius: 15px;
+  border: 1px solid rgba(1, 214, 118, 0.3);
+}
+
+.help-section svg {
+  font-size: 2rem;
+  color: var(--btn-color);
+  margin-bottom: 15px;
+}
+
+.help-section p {
+  color: var(--text-color);
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.contact-link {
+  color: var(--btn-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: #00b359;
+  text-decoration: underline;
 }
 
 /* Responsive */

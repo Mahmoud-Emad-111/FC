@@ -48,8 +48,10 @@ export default function Footer() {
               <li><Link to="/earn">Earn</Link></li>
               <li><Link to="/cashout">Cashout</Link></li>
               <li><Link to="/contest">Contest</Link></li>
-              <li><Link to="/signin">Sign In</Link></li>
-              <li><Link to="/signup">Sign Up</Link></li>
+              {/* <li><Link to="/signin">Sign In</Link></li>
+              <li><Link to="/signup">Sign Up</Link></li> */}
+              <li><Link to="/contact">Contact</Link></li>
+
             </ul>
           </div>
 
@@ -61,7 +63,6 @@ export default function Footer() {
               <li><Link to="/profile">Profile</Link></li>
               <li><Link to="/my-offers">My Offers</Link></li>
               <li><Link to="/offers">All Offers</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
             </ul>
           </div>
 

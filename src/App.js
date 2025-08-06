@@ -12,6 +12,12 @@ import Cashout from './Component/Cashout/Cashout';
 import MyOffers from './Component/MyOffers/MyOffers';
 import FAQ from './Component/FAQ/FAQ';
 import Contest from './Component/Contest/Contest';
+import AboutUs from './Component/AboutUs/AboutUs';
+import Contact from './Component/Contact/Contact';
+import Terms from './Component/Terms/Terms';
+import Privacy from './Component/Privacy/Privacy';
+import Cookies from './Component/Cookies/Cookies';
+import NotFound from './Component/NotFound/NotFound';
 
 let routers=createBrowserRouter([
   {
@@ -65,6 +71,30 @@ let routers=createBrowserRouter([
       {
         path:"/contest",
         element:<Contest />
+      },
+      {
+        path:"/about-us",
+        element:<AboutUs />
+      },
+      {
+        path:"/contact",
+        element:<Contact />
+      },
+      {
+        path:"/terms",
+        element:<Terms />
+      },
+      {
+        path:"/privacy",
+        element:<Privacy />
+      },
+      {
+        path:"/cookies",
+        element:<Cookies />
+      },
+      {
+        path:"*",
+        element:<NotFound />
       },
     ]
     }
