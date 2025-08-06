@@ -8,6 +8,8 @@ import image3 from '../../Assets/cashout/3.jpg';
 import Footer from '../Footer/Footer';
 import { FaTimes, FaCheckCircle } from 'react-icons/fa';
 import https from '../https';
+import { setGlobalModalHandler } from '../https';
+import AlertModal from '../Modal/AlertModal';
 
 export default function Cashout() {
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -17,6 +19,43 @@ export default function Cashout() {
   const [amountValue, setAmountValue] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(null);
+
+  // Modal state
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    type: '',
+    title: '',
+    message: '',
+    onClose: null
+  });
+
+  // Setup modal handler
+  useEffect(() => {
+    console.log('🚀 Cashout.jsx - Setting up modal handlers...');
+    
+    const showModal = (modalData) => {
+      console.log('🎯 Cashout showModal called with:', modalData);
+      setModalState({
+        isOpen: true,
+        ...modalData
+      });
+    };
+
+    setGlobalModalHandler(showModal);
+    window.showAlertModal = showModal;
+
+    return () => {
+      setGlobalModalHandler(null);
+      window.showAlertModal = null;
+    };
+  }, []);
+
+  const closeModal = () => {
+    if (modalState.onClose) {
+      modalState.onClose();
+    }
+    setModalState(prev => ({ ...prev, isOpen: false }));
+  };
 
   // جلب إحصائيات الـ cashout
   useEffect(() => {
@@ -234,6 +273,17 @@ export default function Cashout() {
         )}
 
         <Footer/>
+        
+        {/* Modal */}
+        {modalState.isOpen && (
+          <AlertModal
+            isOpen={modalState.isOpen}
+            type={modalState.type}
+            title={modalState.title}
+            message={modalState.message}
+            onClose={closeModal}
+          />
+        )}
     </div>
   )
 }

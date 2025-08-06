@@ -1,7 +1,17 @@
 import axios from "axios";
 
+// Global modal handler
+let globalModalHandler = null;
+
+// Function to set modal handler
+export const setGlobalModalHandler = (handler) => {
+  console.log('setGlobalModalHandler called with:', typeof handler);
+  globalModalHandler = handler;
+  console.log('Modal handler set. Current type:', typeof globalModalHandler);
+};
+
 const https = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'https://api.dumbucks.com/api',
+  baseURL: 'http://localhost:8000/api',
   withCredentials: true,
   timeout: 10000,
   headers: {
@@ -36,68 +46,51 @@ https.interceptors.request.use(
 
 // Response interceptor للتعامل مع 401 errors
 https.interceptors.response.use(
-  (response) => {
-    console.log('✅ Response received:', {
-      status: response.status,
-      url: response.config.url?.split('/').pop(),
-      hasData: !!response.data,
-      setCookie: response.headers['set-cookie'] || 'none'
-    });
+  response => response,
+  async (error) => {
+    console.log('HTTP Error:', error.response?.status, error.response?.data);
 
-    // Log cookies after login/register
-    if (response.config.url?.includes('Login') || response.config.url?.includes('Register')) {
-      // تحقق من Set-Cookie header
-      const setCookieHeader = response.headers['set-cookie'];
-      if (setCookieHeader) {
-        console.log('🍪 Set-Cookie header found:', setCookieHeader);
+    if (error.response?.status === 403) {
+      console.log('🚫 403 Forbidden - Account status issue');
+      
+      const errorData = error.response.data;
+      const errorType = errorData?.error_type;
+      
+      console.log('Error type:', errorType);
+      console.log('globalModalHandler available:', typeof globalModalHandler);
 
-        // محاولة استخراج التوكن من header
-        const authTokenMatch = setCookieHeader.toString().match(/auth_token=([^;]+)/);
-        if (authTokenMatch) {
-          const token = authTokenMatch[1];
-          console.log('🍪 Manually setting cookie:', token.substring(0, 20) + '...');
-
-          // حفظ الـ cookie يدوياً كـ fallback
-          document.cookie = `auth_token=${token}; path=/; SameSite=Lax`;
+      if (errorType === 'account_blocked') {
+        if (globalModalHandler && typeof globalModalHandler === 'function') {
+          console.log('Showing blocked modal via globalModalHandler');
+          globalModalHandler({
+            type: 'blocked',
+            title: 'Your account has been blocked.',
+            message: 'If you dont know the reason, please contact support.',
+            onClose: () => {
+              localStorage.removeItem('user');
+              window.location.href = '/';
+            }
+          });
+        } else {
+          console.log('globalModalHandler is not a function:', typeof globalModalHandler);
+        }
+      } else if (errorType === 'account_pending') {
+        if (globalModalHandler && typeof globalModalHandler === 'function') {
+          console.log('Showing pending modal via globalModalHandler');
+          globalModalHandler({
+            type: 'pending',
+            title: 'The account has been temporarily disabled.',
+            message: 'If you dont know the reason, please contact support.',
+            onClose: () => {
+              console.log('Pending modal closed');
+            }
+          });
+        } else {
+          console.log('globalModalHandler is not a function:', typeof globalModalHandler);
         }
       }
-
-      setTimeout(() => {
-        console.log('🍪 Cookies after login/register:', document.cookie);
-      }, 100);
     }
-
-    return response;
-  },
-  async (error) => {
-    console.error('❌ Response error:', {
-      status: error.response?.status,
-      message: error.response?.data?.message,
-      url: error.config?.url?.split('/').pop()
-    });
-
-    // Handle 401 Unauthorized - منع multiple redirects
-    if (error.response?.status === 401) {
-      console.log('🔓 401 Unauthorized - session expired');
-
-      // لا redirect إذا كنا في صفحات عامة
-      const publicPages = ['/signin', '/signup', '/', '/home'];
-      const currentPath = window.location.pathname;
-
-      if (!publicPages.includes(currentPath) && !window.isRedirecting) {
-        window.isRedirecting = true;
-        console.log('🏠 Redirecting to home');
-
-        setTimeout(() => {
-          window.location.href = '/';
-        }, 100);
-
-        // إعادة تعيين بعد ثانيتين
-        setTimeout(() => {
-          window.isRedirecting = false;
-        }, 2000);
-      }
-    }
+    
     return Promise.reject(error);
   }
 );

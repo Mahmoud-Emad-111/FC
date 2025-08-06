@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { FaFacebook } from 'react-icons/fa';
-import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiX } from 'react-icons/fi';
+import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiX, FiGift } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import './SignUp.css';
 import https from '../https';
@@ -11,12 +11,19 @@ export default function SignUp({ toggleSignUp }) {
     name: '',
     email: '',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
+    referralCode: ''
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [passwordValidation, setPasswordValidation] = useState({
+    minLength: false,
+    hasNumber: false,
+    hasCapital: false,
+    hasSmall: false
+  });
 
 
   // Add overflow hidden to body when component mounts
@@ -29,9 +36,24 @@ export default function SignUp({ toggleSignUp }) {
     // };
   }, []);
 
+  const validatePassword = (password) => {
+    return {
+      minLength: password.length >= 8,
+      hasNumber: /\d/.test(password),
+      hasCapital: /[A-Z]/.test(password),
+      hasSmall: /[a-z]/.test(password)
+    };
+  };
+
   const handleChange = e => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
     setError('');
+    
+    // إذا كان الـ field هو password، نحدث الـ validation
+    if (name === 'password') {
+      setPasswordValidation(validatePassword(value));
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -53,6 +75,7 @@ export default function SignUp({ toggleSignUp }) {
         email: form.email,
         password: form.password,
         password_confirmation: form.confirmPassword
+        // referral_code سيتم إضافته لاحقاً عند تطبيق نظام الإحالة
       });
 
       console.log('✅ Registration response:', response.data);
@@ -178,6 +201,28 @@ export default function SignUp({ toggleSignUp }) {
                 {showPassword ? <FiEye /> : <FiEyeOff />}
               </div>
             </div>
+            
+            {/* Password Validation */}
+            {form.password && (
+              <div className="password-validation">
+                <div className={`validation-item ${passwordValidation.minLength ? 'valid' : 'invalid'}`}>
+                  <span className="validation-icon">{passwordValidation.minLength ? '✓' : '○'}</span>
+                  Must have at least 8 characters
+                </div>
+                <div className={`validation-item ${passwordValidation.hasNumber ? 'valid' : 'invalid'}`}>
+                  <span className="validation-icon">{passwordValidation.hasNumber ? '✓' : '○'}</span>
+                  Must have at least 1 number
+                </div>
+                <div className={`validation-item ${passwordValidation.hasCapital ? 'valid' : 'invalid'}`}>
+                  <span className="validation-icon">{passwordValidation.hasCapital ? '✓' : '○'}</span>
+                  Must have at least 1 capital letter
+                </div>
+                <div className={`validation-item ${passwordValidation.hasSmall ? 'valid' : 'invalid'}`}>
+                  <span className="validation-icon">{passwordValidation.hasSmall ? '✓' : '○'}</span>
+                  Must have at least 1 small case letter
+                </div>
+              </div>
+            )}
           </div>
           <div className="input-group">
             <div className="input-wrapper">
@@ -205,6 +250,28 @@ export default function SignUp({ toggleSignUp }) {
               </div>
             </div>
           </div>
+          
+          {/* Referral Code Field */}
+          {/* <div className="input-group">
+            <div className="input-wrapper">
+              <div className="input-icon">
+                <FiGift />
+              </div>
+              <input
+                type="text"
+                name="referralCode"
+                value={form.referralCode}
+                onChange={handleChange}
+                placeholder="Referral code (optional)"
+                className="input"
+                autoComplete="off"
+              />
+            </div>
+            <div className="referral-note">
+              Have a Referral code?
+            </div>
+          </div> */}
+          
           {error && <div className="form-error">{error}</div>}
           <button type="submit" className="signin-button" disabled={loading}>
             {loading ? 'Signing Up...' : 'Sign Up'}

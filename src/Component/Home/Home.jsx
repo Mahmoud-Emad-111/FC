@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect, useCallback } from 'react';
 import NavBar from '../NavBar/NavBar'
 import Hero from '../Hero/Hero'
 import offer1 from '../../Assets/offers/offer1.png';
@@ -17,12 +17,55 @@ import Footer from '../Footer/Footer';
 import { useAuth } from '../../contexts/AuthContext';
 import SEOHead from '../../components/SEO/SEOHead';
 import { seoConfig, structuredDataTemplates } from '../../components/SEO/seoConfig';
-import { useEffect, useState, useCallback } from 'react';
+import https from '../https';
+import { setGlobalModalHandler } from '../https';
+import AlertModal from '../Modal/AlertModal';
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
   const [oauthError, setOauthError] = useState('');
   const [errorChecked, setErrorChecked] = useState(false);
+  
+  // Modal state
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    type: '',
+    title: '',
+    message: '',
+    onClose: null
+  });
+
+  // Setup modal handler
+  useEffect(() => {
+    console.log('🚀 Home.jsx - Setting up modal handlers...');
+    
+    const showModal = (modalData) => {
+      console.log('🎯 showModal called with:', modalData);
+      setModalState({
+        isOpen: true,
+        ...modalData
+      });
+    };
+
+    console.log('✅ showModal type:', typeof showModal);
+    
+    // تسجيل الـ modal handler
+    setGlobalModalHandler(showModal);
+    window.showAlertModal = showModal;
+    console.log('🌍 window.showAlertModal registered:', typeof window.showAlertModal);
+
+    return () => {
+      setGlobalModalHandler(null);
+      window.showAlertModal = null;
+    };
+  }, []);
+
+  const closeModal = () => {
+    if (modalState.onClose) {
+      modalState.onClose();
+    }
+    setModalState(prev => ({ ...prev, isOpen: false }));
+  };
 
   const checkOAuthError = useCallback(() => {
     if (errorChecked) return;
@@ -185,6 +228,17 @@ export default function Home() {
 
                 </div>
                 <Footer/>
+
+      {/* Modal */}
+      {modalState.isOpen && (
+        <AlertModal
+          isOpen={modalState.isOpen}
+          type={modalState.type}
+          title={modalState.title}
+          message={modalState.message}
+          onClose={closeModal}
+        />
+      )}
     </div>
   )
 }

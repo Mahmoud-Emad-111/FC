@@ -10,6 +10,8 @@ import FakeLead from '../FakeLead/FakeLead';
 import { Link, useNavigate } from 'react-router-dom';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
+import { setGlobalModalHandler } from '../https';
+import AlertModal from '../Modal/AlertModal';
 
 export default function Profile() {
   const [activeTab, setActiveTab] = useState('inProgress'); // تغيير التاب الافتراضي إلى inProgress
@@ -21,6 +23,43 @@ export default function Profile() {
   const [myOffers, setMyOffers] = useState([]);
   const [myOffersLoading, setMyOffersLoading] = useState(true);
   const navigate = useNavigate();
+
+  // Modal state
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    type: '',
+    title: '',
+    message: '',
+    onClose: null
+  });
+
+  // Setup modal handler
+  useEffect(() => {
+    console.log('🚀 Profile.jsx - Setting up modal handlers...');
+    
+    const showModal = (modalData) => {
+      console.log('🎯 Profile showModal called with:', modalData);
+      setModalState({
+        isOpen: true,
+        ...modalData
+      });
+    };
+
+    setGlobalModalHandler(showModal);
+    window.showAlertModal = showModal;
+
+    return () => {
+      setGlobalModalHandler(null);
+      window.showAlertModal = null;
+    };
+  }, []);
+
+  const closeModal = () => {
+    if (modalState.onClose) {
+      modalState.onClose();
+    }
+    setModalState(prev => ({ ...prev, isOpen: false }));
+  };
 
   // حالة الزر من localStorage
   const [showFakeLead, setShowFakeLead] = useState(
@@ -562,6 +601,16 @@ export default function Profile() {
       </div>
       <Footer />
       {/* إظهار FakeLead فقط إذا كان الزر مفعل */}
+      {/* Modal */}
+      {modalState.isOpen && (
+        <AlertModal
+          isOpen={modalState.isOpen}
+          type={modalState.type}
+          title={modalState.title}
+          message={modalState.message}
+          onClose={closeModal}
+        />
+      )}
     </div>
   );
 }

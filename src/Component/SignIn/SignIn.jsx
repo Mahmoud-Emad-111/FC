@@ -7,6 +7,7 @@ import './SignIn.css';
 import https from '../https';
 import SEOHead from '../../components/SEO/SEOHead';
 import { seoConfig } from '../../components/SEO/seoConfig';
+import { useAuth } from '../../contexts/AuthContext';
 
 export default function SignIn({ toggleSignIn }) {
   const [email, setEmail] = useState('');
@@ -14,6 +15,7 @@ export default function SignIn({ toggleSignIn }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
 
 
   // Add overflow hidden to body when component mounts
@@ -52,8 +54,17 @@ export default function SignIn({ toggleSignIn }) {
       if (response.data.status === 'success') {
         console.log('🎉 Login successful!');
 
-        // Redirect to Profile with refresh
-        window.location.href = '/Profile';
+        // انتظار حفظ الكوكيز ثم تحديث الـ auth context
+        setTimeout(async () => {
+          try {
+            await login(true); // انتظار الكوكيز
+            window.location.href = '/Profile';
+          } catch (error) {
+            console.error('❌ Failed to update auth context after login');
+            // إعادة توجيه حتى لو فشل تحديث الـ context
+            window.location.href = '/Profile';
+          }
+        }, 300);
 
       } else {
         setError(response.data.message || 'Login failed');

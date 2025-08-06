@@ -10,12 +10,51 @@ import Footer from '../Footer/Footer'
 import https from '../https'
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
+import { setGlobalModalHandler } from '../https';
+import AlertModal from '../Modal/AlertModal';
 
 export default function Offers() {
   const [sort, setSort] = useState('highest');
   const [offers, setOffers] = useState([]);
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  // Modal state
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    type: '',
+    title: '',
+    message: '',
+    onClose: null
+  });
+
+  // Setup modal handler
+  useEffect(() => {
+    console.log('🚀 Offers.jsx - Setting up modal handlers...');
+    
+    const showModal = (modalData) => {
+      console.log('🎯 Offers showModal called with:', modalData);
+      setModalState({
+        isOpen: true,
+        ...modalData
+      });
+    };
+
+    setGlobalModalHandler(showModal);
+    window.showAlertModal = showModal;
+
+    return () => {
+      setGlobalModalHandler(null);
+      window.showAlertModal = null;
+    };
+  }, []);
+
+  const closeModal = () => {
+    if (modalState.onClose) {
+      modalState.onClose();
+    }
+    setModalState(prev => ({ ...prev, isOpen: false }));
+  };
 
   useEffect(() => {
     const getDeviceInfo = () => {
@@ -221,6 +260,16 @@ price={item.payout ? `$${(item.payout / 100).toFixed(2)}` : ""}
       <br />
       <br />
       <Footer/>
+      {/* Modal */}
+      {modalState.isOpen && (
+        <AlertModal
+          isOpen={modalState.isOpen}
+          type={modalState.type}
+          title={modalState.title}
+          message={modalState.message}
+          onClose={closeModal}
+        />
+      )}
     </div>
   )
 }

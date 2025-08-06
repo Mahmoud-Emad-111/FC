@@ -7,11 +7,50 @@ import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 import './MyOffers.css';
 import https from '../https';
+import { setGlobalModalHandler } from '../https';
+import AlertModal from '../Modal/AlertModal';
 
 export default function MyOffers() {
   const [offers, setOffers] = useState([]);
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  // Modal state
+  const [modalState, setModalState] = useState({
+    isOpen: false,
+    type: '',
+    title: '',
+    message: '',
+    onClose: null
+  });
+
+  // Setup modal handler
+  useEffect(() => {
+    console.log('🚀 MyOffers.jsx - Setting up modal handlers...');
+    
+    const showModal = (modalData) => {
+      console.log('🎯 MyOffers showModal called with:', modalData);
+      setModalState({
+        isOpen: true,
+        ...modalData
+      });
+    };
+
+    setGlobalModalHandler(showModal);
+    window.showAlertModal = showModal;
+
+    return () => {
+      setGlobalModalHandler(null);
+      window.showAlertModal = null;
+    };
+  }, []);
+
+  const closeModal = () => {
+    if (modalState.onClose) {
+      modalState.onClose();
+    }
+    setModalState(prev => ({ ...prev, isOpen: false }));
+  };
 
   // جلب عروض المستخدم
   useEffect(() => {
@@ -191,6 +230,17 @@ export default function MyOffers() {
         </div>
       </div>
       <Footer />
+      
+      {/* Modal */}
+      {modalState.isOpen && (
+        <AlertModal
+          isOpen={modalState.isOpen}
+          type={modalState.type}
+          title={modalState.title}
+          message={modalState.message}
+          onClose={closeModal}
+        />
+      )}
     </div>
   );
 }

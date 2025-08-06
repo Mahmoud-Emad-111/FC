@@ -45,9 +45,14 @@ export const AuthProvider = ({ children }) => {
     }
   }, [authChecked]);
 
-  const login = useCallback(async () => {
+  const login = useCallback(async (waitForCookie = false) => {
     try {
       console.log('🔐 Processing login via cookies...');
+
+      // انتظار قصير للسماح للكوكيز بالحفظ إذا لزم الأمر
+      if (waitForCookie) {
+        await new Promise(resolve => setTimeout(resolve, 500));
+      }
 
       const res = await https.post('/user/Profile');
       console.log('✅ Profile fetched after login');
