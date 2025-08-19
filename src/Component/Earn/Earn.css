@@ -27,6 +27,9 @@
   .Earn .cursor-pointer .image {
     height: 110px;
   }
+  .Earn h2{
+    font-size: 15px;
+  }
 }
 .Earn .custom-checkbox:checked {
   background-color: var(--btn-color);

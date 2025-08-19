@@ -20,12 +20,17 @@ import { seoConfig, structuredDataTemplates } from '../../components/SEO/seoConf
 import https from '../https';
 import { setGlobalModalHandler } from '../https';
 import AlertModal from '../Modal/AlertModal';
+import SignIn from '../SignIn/SignIn';
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
   const [oauthError, setOauthError] = useState('');
   const [errorChecked, setErrorChecked] = useState(false);
-  
+
+  // إضافة حالة نافذة تسجيل الدخول
+  const [showSignIn, setShowSignIn] = useState(false);
+  const toggleSignIn = () => setShowSignIn(v => !v);
+
   // Modal state
   const [modalState, setModalState] = useState({
     isOpen: false,
@@ -155,13 +160,29 @@ export default function Home() {
     }
   ];
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const btn = document.querySelector('.primaryButtonHome');
+      if (btn) {
+        if (window.scrollY > 200) {
+          btn.classList.add('ButtonHomeDisable');
+        } else {
+          btn.classList.remove('ButtonHomeDisable');
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+  
   return (
     <div className='Home'>
         <SEOHead
           {...seoConfig.home}
           structuredData={structuredData}
         />
-        <NavBar/>
+        <NavBar toggleSignIn={toggleSignIn} />
         {oauthError && (
           <div style={{
             position: 'fixed',
@@ -182,6 +203,18 @@ export default function Home() {
         <div className="container">
             <Hero/>
               <div className='home_content'>
+        {isAuthenticated ? (
+             ''
+
+        ):<button
+                type="button"
+                className='primaryButtonHome'
+                onClick={toggleSignIn}
+              >
+                Start earning now
+              </button>}
+           
+
                    <div className="items">
                      {
                         items.map( (item, index) => (
@@ -191,7 +224,9 @@ export default function Home() {
                         ))
                     }
                    </div>
-                    
+                    <div className="ratingStar">
+                      
+                    </div>
                     {!isAuthenticated && (
                       <div className='home_content_signup'>
                         <SignUpHero/>
@@ -239,6 +274,7 @@ export default function Home() {
           onClose={closeModal}
         />
       )}
+      {showSignIn && <SignIn toggleSignIn={toggleSignIn} />}
     </div>
   )
 }

@@ -131,10 +131,10 @@ export default function SignUp({ toggleSignUp }) {
                    <FcGoogle />
                    <span>Sign in with Google</span>
                  </button>
-          <button className="social-button facebook-button" type="button" onClick={handleFacebookLogin}>
+          {/* <button className="social-button facebook-button" type="button" onClick={handleFacebookLogin}>
             <FaFacebook />
             <span>Sign in with Facebook</span>
-          </button>
+          </button> */}
         </div>
 
         <div className="divider">

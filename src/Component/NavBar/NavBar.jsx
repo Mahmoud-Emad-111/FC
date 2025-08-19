@@ -17,11 +17,10 @@ import https from '../https';
 import { useAuth } from '../../contexts/AuthContext';
 import { FaWhatsapp, FaFacebookF, FaTelegram, FaCopy, FaRedo } from 'react-icons/fa';
 import image from '../../Assets/image.png';
-export default function NavBar() {
+export default function NavBar({ toggleSignIn }) {
   const { isAuthenticated, user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [showSignIn, setShowSignIn] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [referralLink, setReferralLink] = useState('https://dumbucks.com/ref/user123');
@@ -81,15 +80,9 @@ export default function NavBar() {
   // Menu toggles
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
-  const toggleSignIn = () => {
-    setShowSignIn(!showSignIn);
-    if (menuOpen) setMenuOpen(false);
-    if (showSignUp) setShowSignUp(false);
-  };
   const toggleSignUp = () => {
     setShowSignUp(!showSignUp);
     if (menuOpen) setMenuOpen(false);
-    if (showSignIn) setShowSignIn(false);
   };
 
   const handleInviteFriends = (e) => {
@@ -297,7 +290,6 @@ export default function NavBar() {
         </div>
       )}
       
-      {showSignIn && <SignIn toggleSignIn={toggleSignIn} toggleSignUp={toggleSignUp} />}
       {showSignUp && <SignUp toggleSignIn={toggleSignIn} toggleSignUp={toggleSignUp} />}
       {showFakeLead && <FakeLead />}
     </>

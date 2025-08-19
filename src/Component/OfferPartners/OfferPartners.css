@@ -70,3 +70,17 @@
   gap: 5px;
   color: orange;
 }/*# sourceMappingURL=OfferPartners.css.map */
+
+@media (max-width:400px){
+  .OfferPartners .PartnersContent a {
+      height: 160px ;
+
+  }
+  .OfferPartners .PartnersContent a img {
+      width: 85px;
+  }
+  .OfferPartners .PartnersContent a svg {
+    font-size: 10px;
+  }
+}
+

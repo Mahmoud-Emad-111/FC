@@ -283,7 +283,10 @@ export default function Earn() {
             <br />
             <br />
             <br />
-            <Footer />
+            {/* <br />
+            <br />
+            <br />
+            <Footer /> */}
         </div>
     )
 }

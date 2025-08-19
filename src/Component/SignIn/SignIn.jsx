@@ -121,11 +121,11 @@ export default function SignIn({ toggleSignIn }) {
             <span>Sign in with Google</span>
           </button>
           
-          <button className="social-button facebook-button" onClick={handleFacebookLogin}>
+          {/* <button className="social-button facebook-button" onClick={handleFacebookLogin}>
             <FaFacebook />
             <span>Sign in with Facebook</span>
           </button>
-          
+           */}
           
         </div>
         
