@@ -1,0 +1,508 @@
+[
+  {
+    "offer": "pt_player_reached_200_depth",
+    "amount": 0.34,
+    "wall": "Offery"
+  },
+  {
+    "offer": "pt_player_reached_400_depth",
+    "amount": 2.52,
+    "wall": "Crakrevenue"
+  },
+  {
+    "offer": "pt_player_reached_700_depth",
+    "amount": 11.2,
+    "wall": "Ad-maven"
+  },
+  {
+    "offer": "pt_player_reached_1200_depth",
+    "amount": 33.6,
+    "wall": "Bitcotasks"
+  },
+  {
+    "offer": "Gemini",
+    "amount": 15.2,
+    "wall": "Mm-wall"
+  },
+  {
+    "offer": "AUDIBLE",
+    "amount": 1.6,
+    "wall": "Admantum"
+  },
+  {
+    "offer": "Greenlight",
+    "amount": 22.4,
+    "wall": "Notik"
+  },
+  {
+    "offer": "Reach hight 250",
+    "amount": 0.28,
+    "wall": "Farly"
+  },
+  {
+    "offer": "Reach hight 400",
+    "amount": 2.52,
+    "wall": "Adtowall"
+  },
+  {
+    "offer": "Reach hight 700",
+    "amount": 11.2,
+    "wall": "Admantium"
+  },
+  {
+    "offer": "Reach hight 1000",
+    "amount": 33.6,
+    "wall": "Adjump"
+  },
+  {
+    "offer": "Reach height 300",
+    "amount": 0.56,
+    "wall": "Timewall"
+  },
+  {
+    "offer": "Reach height 500",
+    "amount": 2.52,
+    "wall": "Mobivortex"
+  },
+  {
+    "offer": "Reach height 800",
+    "amount": 11.2,
+    "wall": "Cpx-research"
+  },
+  {
+    "offer": "Reach height 1000",
+    "amount": 33.6,
+    "wall": "Pubscale"
+  },
+  {
+    "offer": "Complete Level 10",
+    "amount": 0.36,
+    "wall": "Gleamads"
+  },
+  {
+    "offer": "Complete Level 30",
+    "amount": 0.53,
+    "wall": "Clickwall"
+  },
+  {
+    "offer": "Complete Level 50",
+    "amount": 3.84,
+    "wall": "Upwall"
+  },
+  {
+    "offer": "Complete Level 100",
+    "amount": 36.0,
+    "wall": "Tplayad"
+  },
+  {
+    "offer": "SisalFunClub",
+    "amount": 2.8,
+    "wall": "Revtoo"
+  },
+  {
+    "offer": "cg_player_reached_400_distancelevel",
+    "amount": 1.36,
+    "wall": "Adswedmedia"
+  },
+  {
+    "offer": "cg_player_reached_600_distancelevel",
+    "amount": 5.88,
+    "wall": "Revlum"
+  },
+  {
+    "offer": "cg_player_reached_900_distancelevel",
+    "amount": 27.44,
+    "wall": "Offery"
+  },
+  {
+    "offer": "cg_player_reached_1700_distancelevel",
+    "amount": 137.2,
+    "wall": "Crakrevenue"
+  },
+  {
+    "offer": "cg_player_reached_2000_distancelevel",
+    "amount": 196.0,
+    "wall": "Ad-maven"
+  },
+  {
+    "offer": "Tiktok",
+    "amount": 8.4,
+    "wall": "Bitcotasks"
+  },
+  {
+    "offer": "Kikoff",
+    "amount": 13.6,
+    "wall": "Mm-wall"
+  },
+  {
+    "offer": "Gemini",
+    "amount": 15.2,
+    "wall": "Admantum"
+  },
+  {
+    "offer": "KovoCredit",
+    "amount": 22.4,
+    "wall": "Notik"
+  },
+  {
+    "offer": "OCU",
+    "amount": 12.0,
+    "wall": "Farly"
+  },
+  {
+    "offer": "Lottoland Casino",
+    "amount": 3.36,
+    "wall": "Adtowall"
+  },
+  {
+    "offer": "Revolut",
+    "amount": 20.0,
+    "wall": "Admantium"
+  },
+  {
+    "offer": "MobileXpression",
+    "amount": 4.48,
+    "wall": "Adjump"
+  },
+  {
+    "offer": "Chime",
+    "amount": 3.92,
+    "wall": "Timewall"
+  },
+  {
+    "offer": "Verv",
+    "amount": 22.4,
+    "wall": "Mobivortex"
+  },
+  {
+    "offer": "Capcut Install",
+    "amount": 0.96,
+    "wall": "Cpx-research"
+  },
+  {
+    "offer": "Capcut",
+    "amount": 0.17,
+    "wall": "Pubscale"
+  },
+  {
+    "offer": "TikTok Lite",
+    "amount": 0.1,
+    "wall": "Gleamads"
+  },
+  {
+    "offer": "TikTok Lite",
+    "amount": 0.78,
+    "wall": "Clickwall"
+  },
+  {
+    "offer": "Crypto.com",
+    "amount": 36.0,
+    "wall": "Upwall"
+  },
+  {
+    "offer": "Acorns - Get A $20 Bonus",
+    "amount": 23.4,
+    "wall": "Tplayad"
+  },
+  {
+    "offer": "Alibaba",
+    "amount": 0.36,
+    "wall": "Revtoo"
+  },
+  {
+    "offer": "Gemini - Buy Sell & Store Crypto",
+    "amount": 19.6,
+    "wall": "Adswedmedia"
+  },
+  {
+    "offer": "Prime Video",
+    "amount": 2.5,
+    "wall": "Revlum"
+  },
+  {
+    "offer": "Free Prints",
+    "amount": 1.6,
+    "wall": "Offery"
+  },
+  {
+    "offer": "JobGet - Find Jobs",
+    "amount": 0.8,
+    "wall": "Crakrevenue"
+  },
+  {
+    "offer": "NPD - Streaming Survey",
+    "amount": 4.4,
+    "wall": "Ad-maven"
+  },
+  {
+    "offer": "RAID Shadow Legends",
+    "amount": 4.0,
+    "wall": "Bitcotasks"
+  },
+  {
+    "offer": "Mph.bank",
+    "amount": 38.4,
+    "wall": "Mm-wall"
+  },
+  {
+    "offer": "SisalFunClub",
+    "amount": 2.37,
+    "wall": "Admantum"
+  },
+  {
+    "offer": "Prime Video Free",
+    "amount": 3.2,
+    "wall": "Notik"
+  },
+  {
+    "offer": "SmartCredit",
+    "amount": 2.0,
+    "wall": "Farly"
+  },
+  {
+    "offer": "Sign Up",
+    "amount": 0.0,
+    "wall": "Adtowall"
+  },
+  {
+    "offer": "Start 7-Day Free Trial",
+    "amount": 0.0,
+    "wall": "Admantium"
+  },
+  {
+    "offer": "Purchase Any Subscription",
+    "amount": 15.6,
+    "wall": "Adjump"
+  },
+  {
+    "offer": "Install",
+    "amount": 0.0,
+    "wall": "Timewall"
+  },
+  {
+    "offer": "First deposit",
+    "amount": 14.4,
+    "wall": "Mobivortex"
+  },
+  {
+    "offer": "Shopkick",
+    "amount": 4.0,
+    "wall": "Cpx-research"
+  },
+  {
+    "offer": "Flex Mobile",
+    "amount": 7.8,
+    "wall": "Pubscale"
+  },
+  {
+    "offer": "MobileX",
+    "amount": 12.0,
+    "wall": "Gleamads"
+  },
+  {
+    "offer": "Coinbase",
+    "amount": 16.0,
+    "wall": "Clickwall"
+  },
+  {
+    "offer": "GoHenry Kids & Teens Banking",
+    "amount": 8.4,
+    "wall": "Upwall"
+  },
+  {
+    "offer": "MyCashBacks",
+    "amount": 2.8,
+    "wall": "Tplayad"
+  },
+  {
+    "offer": "Cleanfox - Email Cleaner",
+    "amount": 1.02,
+    "wall": "Revtoo"
+  },
+  {
+    "offer": "Treat Spot",
+    "amount": 0.21,
+    "wall": "Adswedmedia"
+  },
+  {
+    "offer": "Upside",
+    "amount": 9.6,
+    "wall": "Revlum"
+  },
+  {
+    "offer": "Barkbox",
+    "amount": 15.6,
+    "wall": "Offery"
+  },
+  {
+    "offer": "ABCmouse",
+    "amount": 2.0,
+    "wall": "Crakrevenue"
+  },
+  {
+    "offer": "Gamefly",
+    "amount": 2.4,
+    "wall": "Ad-maven"
+  },
+  {
+    "offer": "Helium Mobile",
+    "amount": 4.0,
+    "wall": "Bitcotasks"
+  },
+  {
+    "offer": "Reach depth level 400",
+    "amount": 0.45,
+    "wall": "Mm-wall"
+  },
+  {
+    "offer": "Reach depth level 700",
+    "amount": 1.98,
+    "wall": "Admantum"
+  },
+  {
+    "offer": "Reach depth level 1200",
+    "amount": 5.98,
+    "wall": "Notik"
+  },
+  {
+    "offer": "Reach level 700",
+    "amount": 0.46,
+    "wall": "Farly"
+  },
+  {
+    "offer": "Reach level 900",
+    "amount": 2.8,
+    "wall": "Adtowall"
+  },
+  {
+    "offer": "Reach level 1000",
+    "amount": 5.32,
+    "wall": "Admantium"
+  },
+  {
+    "offer": "Reach level 2000",
+    "amount": 28.0,
+    "wall": "Adjump"
+  },
+  {
+    "offer": "Reach level 5000",
+    "amount": 112.0,
+    "wall": "Timewall"
+  },
+  {
+    "offer": "Reach distance level 400",
+    "amount": 0.46,
+    "wall": "Mobivortex"
+  },
+  {
+    "offer": "Reach distance level 600",
+    "amount": 2.0,
+    "wall": "Cpx-research"
+  },
+  {
+    "offer": "Reach distance level 900",
+    "amount": 9.36,
+    "wall": "Pubscale"
+  },
+  {
+    "offer": "Reach distance level 1700",
+    "amount": 16.08,
+    "wall": "Gleamads"
+  },
+  {
+    "offer": "Reach distance level 2000",
+    "amount": 23.04,
+    "wall": "Clickwall"
+  },
+  {
+    "offer": "Reach level 700",
+    "amount": 0.46,
+    "wall": "Upwall"
+  },
+  {
+    "offer": "Reach level 900",
+    "amount": 2.0,
+    "wall": "Tplayad"
+  },
+  {
+    "offer": "Reach level 1000",
+    "amount": 6.24,
+    "wall": "Revtoo"
+  },
+  {
+    "offer": "Reach level 2000",
+    "amount": 36.4,
+    "wall": "Adswedmedia"
+  },
+  {
+    "offer": "Reach level 5000",
+    "amount": 280.0,
+    "wall": "Revlum"
+  },
+  {
+    "offer": "Reach hight 400",
+    "amount": 0.44,
+    "wall": "Offery"
+  },
+  {
+    "offer": "Reach hight 700",
+    "amount": 1.96,
+    "wall": "Crakrevenue"
+  },
+  {
+    "offer": "Reach hight 1000",
+    "amount": 5.96,
+    "wall": "Ad-maven"
+  },
+  {
+    "offer": "Reach needle level 50",
+    "amount": 0.16,
+    "wall": "Bitcotasks"
+  },
+  {
+    "offer": "Reach needle level 100",
+    "amount": 0.62,
+    "wall": "Mm-wall"
+  },
+  {
+    "offer": "Reach needle level 1000",
+    "amount": 4.2,
+    "wall": "Admantum"
+  },
+  {
+    "offer": "Reach height 550",
+    "amount": 0.46,
+    "wall": "Notik"
+  },
+  {
+    "offer": "Reach height 800",
+    "amount": 2.02,
+    "wall": "Farly"
+  },
+  {
+    "offer": "Reach height 1000",
+    "amount": 9.36,
+    "wall": "Adtowall"
+  },
+  {
+    "offer": "Reach distance level 500",
+    "amount": 0.16,
+    "wall": "Admantium"
+  },
+  {
+    "offer": "Reach distance level 700",
+    "amount": 1.4,
+    "wall": "Adjump"
+  },
+  {
+    "offer": "Reach distance level 900",
+    "amount": 9.52,
+    "wall": "Timewall"
+  },
+  {
+    "offer": "Reach distance level 1000",
+    "amount": 17.92,
+    "wall": "Mobivortex"
+  }
+  
+]

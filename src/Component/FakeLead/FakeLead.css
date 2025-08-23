@@ -34,12 +34,14 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  justify-content: space-between;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   transition: transform 0.28s cubic-bezier(0.68, -0.55, 0.27, 1.55), box-shadow 0.18s;
   border: 1px solid #23243a;
   position: relative;
   opacity: 0.98;
   height: 32px;
+  width: 169px;
 }
 .fakelead-item:hover {
   transform: scale(1.05) translateY(-2px);
@@ -128,3 +130,30 @@
   letter-spacing: 0.3px;
   opacity: 0.85;
 }/*# sourceMappingURL=FakeLead.css.map */
+.information{
+  opacity: 0;
+  margin-top: 5px;
+  background: #23243a;
+ border-radius: 10px;
+  padding: 1px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition-duration: 0.3s;
+  
+}
+.item-info {
+  display: flex;
+  /* justify-content: space-between; */
+  font-size: 0.6rem;
+  color: #fff;
+  font-weight: 500;
+  gap: 3px;
+ 
+}
+.item-info span:first-of-type{
+  font-weight: bold;
+  color: #10b981;
+}
+.item_lea:hover .information {
+  height: fit-content;  
+  opacity: 1;
+}
