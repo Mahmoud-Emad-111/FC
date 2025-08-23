@@ -112,7 +112,7 @@ export default function NavBar({ toggleSignIn }) {
   };
 
   // تحقق من حالة btn-Fake-Lead في localStorage
-  const showFakeLead = localStorage.getItem('btn-Fake-Lead') == 'true';
+  const showFakeLead = localStorage.getItem('btn-Fake-Lead') == 'false' ? false : true;
 
   return (
     <>
