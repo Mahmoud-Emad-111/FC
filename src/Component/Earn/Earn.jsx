@@ -76,6 +76,17 @@ export default function Earn() {
     const [Offers, setOffers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selectedOffer, setSelectedOffer] = useState(null);
+    const [selectedDevice, setSelectedDevice] = useState('all'); // all | PC | Android | iOS
+
+    // Detect default device once
+    const detectDefaultDevice = () => {
+        const ua = navigator.userAgent || '';
+        const platform = navigator.platform || '';
+        if (/Android/i.test(ua)) return 'Android';
+        if (/iPhone|iPad|iPod/i.test(ua)) return 'iOS';
+        if (platform.includes('Mac') || platform.includes('Win') || platform.includes('Linux')) return 'PC';
+        return 'all';
+    };
 
     useEffect(() => {
         const getDeviceInfo = () => {
@@ -83,16 +94,13 @@ export default function Earn() {
             const platform = navigator.platform || "Unknown";
             const device_type = /Mobi|Android/i.test(userAgent) ? "mobile" : "desktop";
             
-            // تحسين detection للـ device_os
             let device_os = platform.toLowerCase();
-            
-            // تحويل القيم المختلفة لقيم موحدة
             if (device_os.includes('win')) {
                 device_os = 'windows';
             } else if (platform.includes('Mac') || platform.includes('iPhone') || platform.includes('iPad')) {
                 device_os = 'macosx';
             } else if (platform.includes('Linux') || device_os.includes('linux')) {
-                device_os = 'linux'; // نسيبه linux
+                device_os = 'linux';
             } else if (/Android/i.test(userAgent)) {
                 device_os = 'android';
             } else if (/iPhone|iPad|iPod/i.test(userAgent)) {
@@ -121,28 +129,45 @@ export default function Earn() {
             }
         };
 
-        const sendDeviceData = async () => {
+        const fetchOffers = async () => {
             setLoading(true);
-            const device = getDeviceInfo();
+            const deviceInfo = getDeviceInfo();
             const location = await getLocationInfo();
-            const payload = { ...device, ...location };
+
+            const payload = {
+                // Offery expects either 'countries' or 'country_code'
+                country_code: location.country_code,
+                // If filter is set, send device; otherwise let backend detect
+                ...(selectedDevice !== 'all' ? { device: selectedDevice } : {}),
+                // For future mapping/debug
+                device_os: deviceInfo.device_os,
+                device_type: deviceInfo.device_type,
+                user_agent: deviceInfo.user_agent,
+            };
 
             try {
-                const res = await https.post('/Offers/Get', payload);
+                const res = await https.post('/Offers/Offery/Get', payload);
                 setOffers(res.data?.data || []);
             } catch (err) {
-                console.error('Error fetching offers:', err);
+                console.error('Error fetching offers (Offery):', err);
                 setOffers([]);
             } finally {
                 setLoading(false);
             }
         };
 
-        sendDeviceData();
-    }, []);
+        // Initialize default device once
+        if (selectedDevice === 'all') {
+            const d = detectDefaultDevice();
+            // don't trigger extra render if already all
+            if (d !== 'all') setSelectedDevice(d);
+        }
+
+        fetchOffers();
+    }, [selectedDevice]);
 
     // Helper to render rating stars
-    const renderStars = (rate) => {
+    const renderStars = (rate = 0) => {
         const fullStars = Math.floor(rate);
         const halfStar = rate % 1 >= 0.5;
         const stars = [];
@@ -155,8 +180,16 @@ export default function Earn() {
         return stars;
     };
 
-    // Skeleton array for loading state
-    const skeletonArray = Array(8).fill(0);
+    const getPayoutDisplay = (item) => {
+        const payoutCents = item.payout_cents;
+        const payout = item.payout;
+        const amount = typeof payoutCents === 'number' ? payoutCents / 100 : (typeof payout === 'number' ? payout : null);
+        return amount !== null ? `${amount.toFixed(2)}` : '';
+    };
+
+    const getPlatformLabel = (item) => {
+        return item.platform || item.device || (Array.isArray(item.devices) ? item.devices[0] : undefined) || '';
+    };
 
     const breadcrumbs = [
         { name: "Home", url: "/" },
@@ -167,6 +200,71 @@ export default function Earn() {
         structuredDataTemplates.website,
         structuredDataTemplates.breadcrumbList(breadcrumbs)
     ];
+
+    const DeviceFilter = () => (
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '8px 0 12px 0' }}>
+            <button
+                onClick={() => setSelectedDevice('all')}
+                style={{
+                    padding: '6px 10px',
+                    borderRadius: 16,
+                    border: '1px solid #444',
+                    background: selectedDevice === 'all' ? '#3b3b5b' : 'transparent',
+                    color: '#fff',
+                    cursor: 'pointer'
+                }}
+            >All</button>
+            <button
+                onClick={() => setSelectedDevice('PC')}
+                style={{
+                    padding: '6px 10px',
+                    borderRadius: 16,
+                    border: '1px solid #444',
+                    background: selectedDevice === 'PC' ? '#3b3b5b' : 'transparent',
+                    color: '#fff',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 6
+                }}
+            ><IoIosDesktop /> PC</button>
+            <button
+                onClick={() => setSelectedDevice('Android')}
+                style={{
+                    padding: '6px 10px',
+                    borderRadius: 16,
+                    border: '1px solid #444',
+                    background: selectedDevice === 'Android' ? '#3b3b5b' : 'transparent',
+                    color: '#fff',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 6
+                }}
+            ><DiAndroid /> Android</button>
+            <button
+                onClick={() => setSelectedDevice('iOS')}
+                style={{
+                    padding: '6px 10px',
+                    borderRadius: 16,
+                    border: '1px solid #444',
+                    background: selectedDevice === 'iOS' ? '#3b3b5b' : 'transparent',
+                    color: '#fff',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 6
+                }}
+            ><FaApple /> iOS</button>
+        </div>
+    );
+
+    const platformIcon = (platform) => {
+        const p = (platform || '').toLowerCase();
+        if (p.includes('android')) return <DiAndroid />;
+        if (p.includes('ios') || p.includes('iphone') || p.includes('ipad')) return <FaApple />;
+        return <IoIosDesktop />;
+    };
 
     return (
         <div className='Earn'>
@@ -202,13 +300,16 @@ export default function Earn() {
                             </div>
                         </div>
                     </div>
+
+                    {/* Device filters */}
+                    <DeviceFilter />
+
                     {loading ? (
                         <div style={{ padding: "20px 0" }}>
                             <Slider {...settings}>
-                                {skeletonArray.map((_, idx) => (
+                                {Array(8).fill(0).map((_, idx) => (
                                     <div key={idx} style={{ padding: "0 8px" }}>
                                         <Skeleton height={220} width={145} borderRadius={16} highlightColor='#141524'  baseColor="#252539" />
-                                       
                                     </div>
                                 ))}
                             </Slider>
@@ -219,11 +320,12 @@ export default function Earn() {
                                 <div key={index} onClick={() => setSelectedOffer(item)} className="cursor-pointer">
                                     <OfferCart
                                         className="offerItem"
-                                        image={item.image_url}
+                                        image={item.image_url || item.image || item.icon || item.icon_url}
                                         name={item.name}
-                                        price={item.payout ? `$${(item.payout / 100).toFixed(2)}` : ""}
-                                        task={item.categories}
+                                        price={getPayoutDisplay(item)}
+                                        task={item.categories || item.category}
                                         rate={item.rate}
+                                        platform={getPlatformLabel(item)}
                                     />
                                 </div>
                             ))}
@@ -242,25 +344,25 @@ export default function Earn() {
                             </button>
                         </div>
                         <div className="offer-modal-bg-overlay">
-                            <img src={selectedOffer.image_url} alt={selectedOffer.title} className="offer-modal-bg" />
-                            <img src={selectedOffer.image_url} alt={selectedOffer.title} className="offer-modal-img" />
-                            <FaApple className="offer-modal-appicon" />
+                            <img src={selectedOffer.image_url || selectedOffer.image || selectedOffer.icon} alt={selectedOffer.title} className="offer-modal-bg" />
+                            <img src={selectedOffer.image_url || selectedOffer.image || selectedOffer.icon} alt={selectedOffer.title} className="offer-modal-img" />
+                            <span className="offer-modal-appicon">{platformIcon(getPlatformLabel(selectedOffer))}</span>
                         </div>
                         <div className="offer-modal-price">
-                            <h3>{selectedOffer.payout}</h3>
+                            <h3>{getPayoutDisplay(selectedOffer)}</h3>
                             <div className="offer-modal-rating">
                                 {renderStars(selectedOffer.rate)}
                                 <span className="offer-modal-rating-num">{selectedOffer.rate}</span>
                             </div>
                         </div>
-                        <Link to={selectedOffer.click_url} target="_blank" className="offer-modal-play-btn">
+                        <Link to={(selectedOffer.click_url || selectedOffer.url) || '#'} target="_blank" className="offer-modal-play-btn">
                             <h3>
                                 Play and Earn
                             </h3>
                         </Link>
                         <div className="offer-modal-text">
                             <h4>description:</h4>
-                            <p>{selectedOffer.description1}</p>
+                            <p>{selectedOffer.description1 || selectedOffer.description}</p>
                             <p>{selectedOffer.description2}</p>
                             <p>{selectedOffer.description3}</p>
                         </div>

@@ -12,7 +12,8 @@ export const setGlobalModalHandler = (handler) => {
 
 const https = axios.create({
   // baseURL: process.env.REACT_APP_API_URL,
-  baseURL: 'https://api.dumbucks.com/api',
+  baseURL: 'http://127.0.0.1:8000/api',
+  // baseURL: 'https://api.dumbucks.com/api',
 
   withCredentials: true,
   timeout: 10000,

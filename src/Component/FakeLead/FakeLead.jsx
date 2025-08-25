@@ -16,14 +16,50 @@ const getAvatarGradient = (i) => {
 export default function FakeLead() {
   const [leads, setLeads] = useState([]);
   const [animate, setAnimate] = useState(false);
+  const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const containerRef = useRef();
   const intervalRef = useRef();
   const timeoutRef = useRef();
   const LEAD_COUNT = 12; // عدد العناصر المعروضة
 
+  // راقب حالة الإنترنت لإيقاف/استئناف السلايدر
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+
+    // تحديث الحالة مبدئيًا
+    setIsOnline(typeof navigator !== 'undefined' ? navigator.onLine : true);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
+
   // توليد متزامن معتمد على الوقت بحيث كل الأجهزة/التابات تشوف نفس القايمة
   useEffect(() => {
     if (!offersData || !offersData.length) return;
+
+    const clearTimers = () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      timeoutRef.current = null;
+      intervalRef.current = null;
+    };
+
+    // نظف المؤقتات القديمة في كل مرة تتغير حالة الاتصال
+    clearTimers();
+
+    if (!isOnline) {
+      // لما يبقى الجهاز أوفلاين، قف الحركة
+      setAnimate(false);
+      return () => {
+        clearTimers();
+      };
+    }
 
     const buildLead = (index) => {
       const offer = offersData[Math.abs(index) % offersData.length];
@@ -42,12 +78,10 @@ export default function FakeLead() {
       return Array.from({ length: LEAD_COUNT }, (_, i) => buildLead(tick - i));
     };
 
-    // إعداد أولي متوافق مع التيك الحالي
     const now = Date.now();
     const currentTick = Math.floor(now / TICK_MS);
     setLeads(computeLeads(currentTick));
 
-    // محاذاة لأول Boundary وبعدين كل TICK_MS
     const msToNext = TICK_MS - (now % TICK_MS);
     timeoutRef.current = setTimeout(() => {
       setAnimate(true);
@@ -62,10 +96,9 @@ export default function FakeLead() {
     }, msToNext);
 
     return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      if (intervalRef.current) clearInterval(intervalRef.current);
+      clearTimers();
     };
-  }, []);
+  }, [isOnline]);
 
   
   
@@ -81,6 +114,7 @@ export default function FakeLead() {
                 <div className="fakelead-avatar" style={{ color: '#fff', background: lead.avatarBg }}>
                   {lead.name && lead.name.length > 0 ? lead.name[0] : "?"}
                 </div>
+                
               </div>
               {/* الاسم والمصدر */}
               <div className="fakelead-info">
