@@ -137,6 +137,7 @@ export default function Earn() {
             const payload = {
                 // Offery expects either 'countries' or 'country_code'
                 country_code: location.country_code,
+
                 // If filter is set, send device; otherwise let backend detect
                 ...(selectedDevice !== 'all' ? { device: selectedDevice } : {}),
                 // For future mapping/debug
@@ -157,11 +158,11 @@ export default function Earn() {
         };
 
         // Initialize default device once
-        if (selectedDevice === 'all') {
-            const d = detectDefaultDevice();
-            // don't trigger extra render if already all
-            if (d !== 'all') setSelectedDevice(d);
-        }
+        // if (selectedDevice === 'all') {
+        //     const d = detectDefaultDevice();
+        //     // don't trigger extra render if already all
+        //     if (d !== 'all') setSelectedDevice(d);
+        // }
 
         fetchOffers();
     }, [selectedDevice]);
@@ -179,7 +180,7 @@ export default function Earn() {
         }
         return stars;
     };
-
+    console.log('Selected Device:', selectedDevice);
     const getPayoutDisplay = (item) => {
         const payoutCents = item.payout_cents;
         const payout = item.payout;
@@ -320,9 +321,10 @@ export default function Earn() {
                                 <div key={index} onClick={() => setSelectedOffer(item)} className="cursor-pointer">
                                     <OfferCart
                                         className="offerItem"
-                                        image={item.image_url || item.image || item.icon || item.icon_url}
-                                        name={item.name}
-                                        price={getPayoutDisplay(item)}
+                                        image={item.image_url || item.offer.image || item.icon || item.icon_url}
+                                        name={item.name ||item.offer.name }
+                                        price={item.payout.reward}
+                                        // price={getPayoutDisplay(item)}
                                         task={item.categories || item.category}
                                         rate={item.rate}
                                         platform={getPlatformLabel(item)}
@@ -336,20 +338,21 @@ export default function Earn() {
             {/* Modal */}
             {selectedOffer && (
                 <div className="offer-modal-overlay">
+                    {console.log(selectedOffer)}
                     <div className="offer-modal">
                         <div className="head-model">
-                            <h2 className="offer-modal-title">{selectedOffer.name}</h2>
+                            <h2 className="offer-modal-title">{selectedOffer.offer.name}</h2>
                             <button className="offer-modal-close" onClick={() => setSelectedOffer(null)} aria-label="Close">
                                 <FaTimes />
                             </button>
                         </div>
                         <div className="offer-modal-bg-overlay">
-                            <img src={selectedOffer.image_url || selectedOffer.image || selectedOffer.icon} alt={selectedOffer.title} className="offer-modal-bg" />
-                            <img src={selectedOffer.image_url || selectedOffer.image || selectedOffer.icon} alt={selectedOffer.title} className="offer-modal-img" />
+                            <img src={selectedOffer.image_url || selectedOffer.offer.image || selectedOffer.icon} alt={selectedOffer.title} className="offer-modal-bg" />
+                            <img src={selectedOffer.image_url || selectedOffer.offer.image || selectedOffer.icon} alt={selectedOffer.title} className="offer-modal-img" />
                             <span className="offer-modal-appicon">{platformIcon(getPlatformLabel(selectedOffer))}</span>
                         </div>
                         <div className="offer-modal-price">
-                            <h3>{getPayoutDisplay(selectedOffer)}</h3>
+                            <h3>${selectedOffer.payout.reward}</h3>
                             <div className="offer-modal-rating">
                                 {renderStars(selectedOffer.rate)}
                                 <span className="offer-modal-rating-num">{selectedOffer.rate}</span>
@@ -362,7 +365,11 @@ export default function Earn() {
                         </Link>
                         <div className="offer-modal-text">
                             <h4>description:</h4>
-                            <p>{selectedOffer.description1 || selectedOffer.description}</p>
+                            <div
+                                dangerouslySetInnerHTML={{
+                                __html: selectedOffer.description1 || selectedOffer.offer.description,
+                                }}
+                            />
                             <p>{selectedOffer.description2}</p>
                             <p>{selectedOffer.description3}</p>
                         </div>

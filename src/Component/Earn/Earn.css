@@ -343,7 +343,7 @@
 .offer-modal-overlay .offer-modal .offer-modal-bg-overlay {
   position: relative;
   width: 100%;
-  height: 180px;
+  min-height: 180px;
   margin-bottom: 1rem;
   border-radius: 10px;
   overflow: hidden;
@@ -389,6 +389,7 @@
   background: rgba(0, 0, 0, 0.5);
   padding: 8px;
   border-radius: 50%;
+  display: flex;
 }
 @media (max-width: 576px) {
   .offer-modal-overlay .offer-modal .offer-modal-bg-overlay .offer-modal-appicon {
