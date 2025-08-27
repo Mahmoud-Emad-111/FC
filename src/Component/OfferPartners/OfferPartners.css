@@ -47,7 +47,7 @@
   padding: 28px;
   margin: 0px 5px;
   background: #11998e; /* fallback for old browsers */ /* Chrome 10-25, Safari 5.1-6 */
-  background: linear-gradient(to left, rgba(56, 239, 126, 0.1058823529), rgba(17, 153, 142, 0.0666666667)); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to top, rgb(69 72 103), rgba(17, 153, 142, 0.0666666667)); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
   border-radius: 6px;
   display: flex;
   flex-direction: column;
@@ -58,7 +58,7 @@
 .OfferPartners .PartnersContent a img {
   width: 130px;
   position: absolute;
-  top: 30%;
+  top: 24%;
   left: 50%;
   transform: translate(-50%, -50%);
   -o-object-fit: contain;
@@ -82,5 +82,105 @@
   .OfferPartners .PartnersContent a svg {
     font-size: 10px;
   }
+}
+
+/* overlay */
+.partner-modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 24px;
+}
+
+/* main container (modal card) */
+.partner-modal-container{
+  width: 92%;
+  max-width: 980px;
+  height: 82vh;
+  background: #222337;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+/* header */
+.partner-modal-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.partner-left{ display:flex; align-items:center; gap:12px; }
+.partner-thumb{
+  width:44px; height:44px; object-fit:contain; border-radius:10px; background:rgba(255,255,255,0.04); padding:8px;
+}
+.partner-meta{ display:flex; gap:10px; align-items:center; }
+.partner-title{ margin:0; font-size:1.05rem; color:#fff; font-weight:600; text-transform:capitalize; }
+.partner-external{ color:rgba(255,255,255,0.6); font-size:1.05rem; }
+
+/* close button (header) */
+.partner-modal-close{
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  border: 0;
+  width:44px; height:44px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+}
+
+/* thin top progress line */
+.partner-modal-topbar{ padding:6px 18px; background:transparent; }
+.progress-line{ width:100%; height:6px; background:rgba(255,255,255,0.04); border-radius:6px; overflow:hidden; }
+.progress-fill{ width:38%; height:100%; background:linear-gradient(90deg,#7b61ff,#b46bff); box-shadow:0 6px 20px rgba(123,97,255,0.18); }
+
+/* body: center iframe card like mobile screen inside modal */
+.partner-modal-body{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  overflow:hidden;
+}
+.iframe-card{
+  width: 100%;
+  height: calc(100% - 8px);
+  background: #222337;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* iframe styling - rounded inside card */
+.iframe-card iframe{
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  border: 1px solid rgba(255,255,255,0.03);
+  background:#000;
+}
+
+/* small responsive tweak */
+@media (max-width:900px){
+  .partner-modal-container{ max-width: 640px; height:85vh; }
+  .iframe-card{ max-width: 520px; height: calc(100% - 8px); }
+}
+@media (max-width:520px){
+  .partner-modal-container{ width: 100%; height:95vh; border-radius:8px; }
+  .partner-thumb{ width:36px; height:36px; }
+  .iframe-card{ padding:8px; border-radius:10px; }
 }
 
