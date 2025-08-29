@@ -567,7 +567,7 @@
     bottom: 12px;
   }
   .navbar .NavBar-mobile .navbar-links {
-    width: 85%;
+    width: 100%;
     min-height: 42px;
   }
   .navbar .NavBar-mobile .navbar-links a {

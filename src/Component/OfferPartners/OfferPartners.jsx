@@ -12,9 +12,6 @@ import image9 from '../../Assets/partners/9.png';
 import image10 from '../../Assets/partners/10.png';
 import { Link } from 'react-router-dom';
 import { FaStar, FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Slider from 'react-slick';
 import { FaTimes } from 'react-icons/fa';
 import { FiExternalLink } from 'react-icons/fi';
 
@@ -91,7 +88,12 @@ export default function OfferPartners() {
         },
 
     ];
- const sliderRef = useRef();
+ const scrollRef = useRef();
+ // dragging state refs
+ const isDownRef = useRef(false);
+ const startXRef = useRef(0);
+ const scrollLeftRef = useRef(0);
+ const isDraggingRef = useRef(false);
 
  // new: modal state for partner iframe
  const [activePartner, setActivePartner] = useState(null);
@@ -102,7 +104,7 @@ export default function OfferPartners() {
         speed: 500,
         slidesToShow: 8,
         slidesToScroll: 1,
-        initialSlide: 0,
+        initialSlide: 3,
         arrows: false, // سنستخدم أسهم مخصصة
         
         responsive: [
@@ -127,7 +129,9 @@ export default function OfferPartners() {
                 breakpoint: 480,
                 settings: {
                     slidesToShow: 3,
-                    slidesToScroll: 1
+                    slidesToScroll: 3,
+                            initialSlide: 3,
+
                 }
             }
         ]
@@ -157,55 +161,102 @@ export default function OfferPartners() {
             <MdGames />
             <h2>offer partner</h2>
         </div>
-            <div className="arrows">
-                    <button
-                        className="arrow arrow-left"
-                        onClick={() => sliderRef.current.slickPrev()}
-                        aria-label="Previous"
-                    >
-                        <FaChevronLeft />
-                    </button>
-                    <button
-                        className="arrow arrow-right"
-                        onClick={() => sliderRef.current.slickNext()}
-                        aria-label="Next"
-                    >
-                        <FaChevronRight />
-                    </button>
-                </div>
+      <div className="arrows">
+          <button
+            className="arrow arrow-left"
+            onClick={() => {
+              const el = scrollRef.current;
+              if (!el) return;
+              const amount = el.clientWidth * 0.6; // scroll by portion of container
+              el.scrollBy({ left: -amount, behavior: 'smooth' });
+            }}
+            aria-label="Previous"
+          >
+            <FaChevronLeft />
+          </button>
+          <button
+            className="arrow arrow-right"
+            onClick={() => {
+              const el = scrollRef.current;
+              if (!el) return;
+              const amount = el.clientWidth * 0.6;
+              el.scrollBy({ left: amount, behavior: 'smooth' });
+            }}
+            aria-label="Next"
+          >
+            <FaChevronRight />
+          </button>
+        </div>
       </div>
       <div className="PartnersContent">
-            <Slider ref={sliderRef} {...settings}>
-                {partners.map((item, index) => (
-                    <div key={index}>
-                        {/* prevent navigation, open modal instead */}
-                        <a
-                          href={item.link}
-                          onClick={(e) => { e.preventDefault(); setActivePartner(item); }}
-                          className="partner-link"
-                          style={{
-                            background: item.bg || 'transparent',
-                            borderRadius: 12,
-                            padding: 12,
-                            color: '#fff',
-                            textDecoration: 'none',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: 8,
-                            minHeight: 160
-                          }}
-                        >
-                            <img src={item.image} alt={item.title} />
-                            <p>{item.title}</p>
-                            <div className="rate">
-                                <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
-                            </div>
-                        </a>
-                    </div>
-                ))}
-            </Slider>
+        {/* draggable horizontal scroll container (mouse/touch drag) */}
+        <div
+          className="partners-scroll"
+          ref={scrollRef}
+          onPointerDown={(e) => {
+            // only intercept mouse drags; allow touch to use native scrolling on mobile
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            isDownRef.current = true;
+            startXRef.current = e.clientX || 0;
+            scrollLeftRef.current = scrollRef.current ? scrollRef.current.scrollLeft : 0;
+            isDraggingRef.current = false;
+            // add dragging class to prevent text selection
+            scrollRef.current && scrollRef.current.classList.add('dragging');
+            // capture pointer for consistent events
+            try { e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); } catch (err) {}
+          }}
+          onPointerMove={(e) => {
+            if (e.pointerType && e.pointerType !== 'mouse') return; // ignore touch
+            if (!isDownRef.current || !scrollRef.current) return;
+            const x = e.clientX || 0;
+            const walk = (startXRef.current - x);
+            if (Math.abs(walk) > 5) isDraggingRef.current = true;
+            scrollRef.current.scrollLeft = scrollLeftRef.current + walk;
+          }}
+          onPointerUp={(e) => {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            isDownRef.current = false;
+            // restore
+            scrollRef.current && scrollRef.current.classList.remove('dragging');
+            try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (err) {}
+            // small timeout to avoid click firing right after drag
+            setTimeout(() => { isDraggingRef.current = false; }, 50);
+          }}
+          onPointerCancel={(e) => {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            isDownRef.current = false;
+            scrollRef.current && scrollRef.current.classList.remove('dragging');
+            try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (err) {}
+            isDraggingRef.current = false;
+          }}
+        >
+          {partners.map((item, index) => (
+            <div key={index} className="partner-item-wrap">
+              {/* prevent navigation, open modal instead. Ignore clicks when dragging */}
+              <a
+                href={item.link}
+                onClick={(e) => {
+                  if (isDraggingRef.current) {
+                    e.preventDefault();
+                    return;
+                  }
+                  e.preventDefault();
+                  setActivePartner(item);
+                }}
+                className="partner-link"
+                style={{
+                  background: item.bg || 'transparent',
+                }}
+              >
+                <img src={item.image} alt={item.title} />
+                <p>{item.title}</p>
+                <div className="rate">
+                  <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Modal for iframe displayed in styled modal (new design) */}

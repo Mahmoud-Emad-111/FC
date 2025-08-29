@@ -1,11 +1,8 @@
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import React, { useEffect, useRef, useState } from 'react'
 import NavBar from '../NavBar/NavBar'
 import { DiAndroid } from 'react-icons/di'
 import { IoIosDesktop } from 'react-icons/io'
 import OfferCart from '../OfferCart/OfferCart'
-import Slider from "react-slick";
 import './Earn.css';
 import { Link } from "react-router-dom";
 import Surveys from "../Surveys/Surveys";
@@ -21,57 +18,10 @@ import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 
 export default function Earn() {
-
-    const sliderRef = useRef();
-
-    var settings = {
-        dots: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 9, // زيادة عدد العناصر المعروضة
-        slidesToScroll: 1,
-        initialSlide: 0,
-        arrows: false,
-        responsive: [
-            {
-                breakpoint: 1200,
-                settings: {
-                    slidesToShow: 7,
-                    slidesToScroll: 1,
-                    infinite: true,
-                }
-            },
-            {
-                breakpoint: 992,
-                settings: {
-                    slidesToShow: 6,
-                    slidesToScroll: 1,
-                }
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 4,
-                    slidesToScroll: 1,
-                }
-            },
-            {
-                breakpoint: 576,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                }
-            },
-            {
-                breakpoint: 480,
-                settings: {
-                    slidesToShow: 2,
-                    slidesToScroll: 1,
-                }
-            }
-            
-        ]
-    };
+    const scrollContainerRef = useRef(null);
+    const [isDragging, setIsDragging] = useState(false);
+    const [startX, setStartX] = useState(0);
+    const [scrollLeft, setScrollLeft] = useState(0);
 
     const [Offers, setOffers] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -121,11 +71,11 @@ export default function Earn() {
                 if (!res.ok) throw new Error("Failed to fetch location");
                 const data = await res.json();
                 return {
-                    country_code: data.country_code || "",
+                    country_code: data.country_code || "eg",
                     ip: data.ip || ""
                 };
             } catch {
-                return { country_code: "", ip: "" };
+                return { country_code: "eg", ip: "" };
             }
         };
 
@@ -166,6 +116,55 @@ export default function Earn() {
 
         fetchOffers();
     }, [selectedDevice]);
+
+    // Mouse drag functionality
+    useEffect(() => {
+        const container = scrollContainerRef.current;
+        if (!container) return;
+
+        const handleMouseDown = (e) => {
+            setIsDragging(true);
+            setStartX(e.clientX - container.offsetLeft);
+            setScrollLeft(container.scrollLeft);
+            container.style.cursor = 'grabbing';
+            container.style.userSelect = 'none';
+        };
+
+        const handleMouseMove = (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.clientX - container.offsetLeft;
+            const walk = x - startX; // Natural mouse movement without speed multiplier
+            container.scrollLeft = scrollLeft - walk;
+        };
+
+        const handleMouseUp = () => {
+            setIsDragging(false);
+            container.style.cursor = 'grab';
+            container.style.userSelect = 'auto';
+        };
+
+        const handleMouseLeave = () => {
+            setIsDragging(false);
+            container.style.cursor = 'grab';
+            container.style.userSelect = 'auto';
+        };
+
+        container.addEventListener('mousedown', handleMouseDown);
+        container.addEventListener('mousemove', handleMouseMove, { passive: false });
+        container.addEventListener('mouseup', handleMouseUp);
+        container.addEventListener('mouseleave', handleMouseLeave);
+
+        // Set initial cursor style
+        container.style.cursor = 'grab';
+
+        return () => {
+            container.removeEventListener('mousedown', handleMouseDown);
+            container.removeEventListener('mousemove', handleMouseMove);
+            container.removeEventListener('mouseup', handleMouseUp);
+            container.removeEventListener('mouseleave', handleMouseLeave);
+        };
+    }, [isDragging, startX, scrollLeft]);
 
     // Helper to render rating stars
     const renderStars = (rate = 0) => {
@@ -283,22 +282,6 @@ export default function Earn() {
                         </div>
                         <div className="arrows">
                             <Link to='/offers'>view All</Link>
-                            <div className="slider-arrows">
-                                <button
-                                    className="arrow arrow-left"
-                                    onClick={() => sliderRef.current.slickPrev()}
-                                    aria-label="Previous"
-                                >
-                                    <FaChevronLeft />
-                                </button>
-                                <button
-                                    className="arrow arrow-right"
-                                    onClick={() => sliderRef.current.slickNext()}
-                                    aria-label="Next"
-                                >
-                                    <FaChevronRight />
-                                </button>
-                            </div>
                         </div>
                     </div>
 
@@ -306,32 +289,34 @@ export default function Earn() {
                     <DeviceFilter />
 
                     {loading ? (
-                        <div style={{ padding: "20px 0" }}>
-                            <Slider {...settings}>
+                        <div ref={scrollContainerRef} className="offers-scroll-container" style={{ padding: "20px 0" }}>
+                            <div className="offers-scroll-content">
                                 {Array(8).fill(0).map((_, idx) => (
-                                    <div key={idx} style={{ padding: "0 8px" }}>
+                                    <div key={idx} style={{ padding: "0 8px", flexShrink: 0 }}>
                                         <Skeleton height={220} width={145} borderRadius={16} highlightColor='#141524'  baseColor="#252539" />
                                     </div>
                                 ))}
-                            </Slider>
+                            </div>
                         </div>
                     ) : (
-                        <Slider ref={sliderRef} {...settings}>
-                            {(Offers || []).map((item, index) => (
-                                <div key={index} onClick={() => setSelectedOffer(item)} className="cursor-pointer">
-                                    <OfferCart
-                                        className="offerItem"
-                                        image={item.image_url || item.offer.image || item.icon || item.icon_url}
-                                        name={item.name ||item.offer.name }
-                                        price={item.payout.reward}
-                                        // price={getPayoutDisplay(item)}
-                                        task={item.categories || item.category}
-                                        rate={item.rate}
-                                        platform={getPlatformLabel(item)}
-                                    />
-                                </div>
-                            ))}
-                        </Slider>
+                        <div ref={scrollContainerRef} className="offers-scroll-container">
+                            <div className="offers-scroll-content">
+                                {(Offers || []).map((item, index) => (
+                                    <div key={index} onClick={() => setSelectedOffer(item)} className="cursor-pointer" style={{ flexShrink: 0 }}>
+                                        <OfferCart
+                                            className="offerItem"
+                                            image={item.image_url || item.offer.image || item.icon || item.icon_url}
+                                            name={item.name ||item.offer.name }
+                                            price={item.payout.reward}
+                                            // price={getPayoutDisplay(item)}
+                                            task={item.categories || item.category}
+                                            rate={item.rate}
+                                            platform={getPlatformLabel(item)}
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     )}
                 </div>
             </div>
