@@ -1,8 +1,9 @@
 import logo from './logo.svg';
 import './App.css';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { HelmetProvider } from 'react-helmet-async';
+import { useState, useEffect } from 'react';
 import Home from './Component/Home/Home';
 import SignIn from './Component/SignIn/SignIn';
 import Profile from './Component/Profile/Profile';
@@ -18,96 +19,55 @@ import Terms from './Component/Terms/Terms';
 import Privacy from './Component/Privacy/Privacy';
 import Cookies from './Component/Cookies/Cookies';
 import NotFound from './Component/NotFound/NotFound';
+import Loading from './Component/Loading/Loading';
 
-let routers=createBrowserRouter([
-  {
-    // path:"",
-    // element:<MainLayouts/>,
-    children:[
-      {
-        index:true,
-        element:<Home/>
-      },
-      {
-        path:"/",
-        element:<Home/>
-      },
-      {
-        path:"/signup",
-        element:<SignIn/>
-      },
-      {
-        path:"/signin",
-        element:<SignIn/>
-      },
-      
-      {
-        path:"/Profile",
-        element:<Profile/>
-      },
-
-      {
-        path:"/Earn",
-        element:<Earn/>
-      },
-    
-      {
-        path:"/offers",
-        element:<Offers/>
-      },
-      {
-        path:"/Cashout",
-        element:<Cashout/>
-      },
-
-      {
-        path:"/my-offers",
-        element:<MyOffers />
-      },
-      {
-        path:"/faq",
-        element:<FAQ />
-      },
-      {
-        path:"/contest",
-        element:<Contest />
-      },
-      {
-        path:"/about-us",
-        element:<AboutUs />
-      },
-      {
-        path:"/contact",
-        element:<Contact />
-      },
-      {
-        path:"/terms",
-        element:<Terms />
-      },
-      {
-        path:"/privacy",
-        element:<Privacy />
-      },
-      {
-        path:"/cookies",
-        element:<Cookies />
-      },
-      {
-        path:"*",
-        element:<NotFound />
-      },
-    ]
-    }
-  ])
 function App() {
   return (
     <HelmetProvider>
       <AuthProvider>
-        <div className="App">
-           <RouterProvider router={routers}/>
-        </div>
+        <BrowserRouter>
+          <AppContent />
+        </BrowserRouter>
       </AuthProvider>
     </HelmetProvider>
+  );
+}
+
+function AppContent() {
+  const [loading, setLoading] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setLoading(true);
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500); // Show loading for 1.5 seconds
+
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
+
+  return (
+    <div className="App">
+      {loading && <Loading />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/signup" element={<SignIn />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/Profile" element={<Profile />} />
+        <Route path="/Earn" element={<Earn />} />
+        <Route path="/offers" element={<Offers />} />
+        <Route path="/Cashout" element={<Cashout />} />
+        <Route path="/my-offers" element={<MyOffers />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/contest" element={<Contest />} />
+        <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/cookies" element={<Cookies />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
   );
 }
 export default App;

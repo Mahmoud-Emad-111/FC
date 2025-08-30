@@ -27,7 +27,10 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await https.post('/user/Profile');
       console.log('✅ Profile fetched successfully');
-
+      if (localStorage.getItem('ID')===null) {
+        localStorage.setItem('ID',res.data.data.id);
+        
+      }
       if (res.data.status === 'success') {
         setUser(res.data.data);
         setIsAuthenticated(true);

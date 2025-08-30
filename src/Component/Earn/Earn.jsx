@@ -43,7 +43,7 @@ export default function Earn() {
             const userAgent = navigator.userAgent;
             const platform = navigator.platform || "Unknown";
             const device_type = /Mobi|Android/i.test(userAgent) ? "mobile" : "desktop";
-            
+
             let device_os = platform.toLowerCase();
             if (device_os.includes('win')) {
                 device_os = 'windows';
@@ -56,10 +56,18 @@ export default function Earn() {
             } else if (/iPhone|iPad|iPod/i.test(userAgent)) {
                 device_os = 'ios';
             }
-            
+
+            // Determine device_name
+            let device_name = 'other';
+            if (/iPhone/i.test(userAgent)) {
+                device_name = 'iphone';
+            } else if (/iPad/i.test(userAgent)) {
+                device_name = 'ipad';
+            }
+
             return {
                 device_type,
-                device_name: platform,
+                device_name,
                 device_os,
                 user_agent: userAgent
             };
@@ -67,15 +75,15 @@ export default function Earn() {
 
         const getLocationInfo = async () => {
             try {
-                const res = await fetch("https://ipapi.co/json/");
+                const res = await fetch("https://ipwho.is/");
                 if (!res.ok) throw new Error("Failed to fetch location");
                 const data = await res.json();
                 return {
-                    country_code: data.country_code || "eg",
+                    country_code: data.country_code || "",
                     ip: data.ip || ""
                 };
             } catch {
-                return { country_code: "eg", ip: "" };
+                return { country_code: "", ip: "" };
             }
         };
 
@@ -87,6 +95,7 @@ export default function Earn() {
             const payload = {
                 // Offery expects either 'countries' or 'country_code'
                 country_code: location.country_code,
+                ip: location.ip,
 
                 // If filter is set, send device; otherwise let backend detect
                 ...(selectedDevice !== 'all' ? { device: selectedDevice } : {}),
@@ -94,10 +103,11 @@ export default function Earn() {
                 device_os: deviceInfo.device_os,
                 device_type: deviceInfo.device_type,
                 user_agent: deviceInfo.user_agent,
+                device_name: deviceInfo.device_name,
             };
 
             try {
-                const res = await https.post('/Offers/Offery/Get', payload);
+                const res = await https.post('/Offers/Get', payload);
                 setOffers(res.data?.data || []);
             } catch (err) {
                 console.error('Error fetching offers (Offery):', err);
@@ -302,12 +312,13 @@ export default function Earn() {
                         <div ref={scrollContainerRef} className="offers-scroll-container">
                             <div className="offers-scroll-content">
                                 {(Offers || []).map((item, index) => (
+                                    
                                     <div key={index} onClick={() => setSelectedOffer(item)} className="cursor-pointer" style={{ flexShrink: 0 }}>
                                         <OfferCart
                                             className="offerItem"
                                             image={item.image_url || item.offer.image || item.icon || item.icon_url}
-                                            name={item.name ||item.offer.name }
-                                            price={item.payout.reward}
+                                            name={item.name || item.offer.name }
+                                            price={item.payout.reward || item.payout }
                                             // price={getPayoutDisplay(item)}
                                             task={item.categories || item.category}
                                             rate={item.rate}
@@ -323,10 +334,9 @@ export default function Earn() {
             {/* Modal */}
             {selectedOffer && (
                 <div className="offer-modal-overlay">
-                    {console.log(selectedOffer)}
                     <div className="offer-modal">
                         <div className="head-model">
-                            <h2 className="offer-modal-title">{selectedOffer.offer.name}</h2>
+                            <h2 className="offer-modal-title">{selectedOffer.name || selectedOffer.name}</h2>
                             <button className="offer-modal-close" onClick={() => setSelectedOffer(null)} aria-label="Close">
                                 <FaTimes />
                             </button>
@@ -337,7 +347,7 @@ export default function Earn() {
                             <span className="offer-modal-appicon">{platformIcon(getPlatformLabel(selectedOffer))}</span>
                         </div>
                         <div className="offer-modal-price">
-                            <h3>${selectedOffer.payout.reward}</h3>
+                            <h3>${selectedOffer.payout.reward || selectedOffer.payout}</h3>
                             <div className="offer-modal-rating">
                                 {renderStars(selectedOffer.rate)}
                                 <span className="offer-modal-rating-num">{selectedOffer.rate}</span>

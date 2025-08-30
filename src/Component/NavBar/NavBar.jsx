@@ -108,7 +108,7 @@ export default function NavBar({ toggleSignIn }) {
     // In a real app, you would call an API to generate a new link
     // For now, we'll just simulate it with a random string
     const randomString = Math.random().toString(36).substring(2, 8);
-    setReferralLink(`https://freecash.com/ref/${randomString}`);
+    setReferralLink(`http://dumbucks.com/ref/${randomString}`);
   };
 
   // تحقق من حالة btn-Fake-Lead في localStorage

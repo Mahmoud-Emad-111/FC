@@ -4,18 +4,20 @@ import './OfferPartners.css';
 import image1 from '../../Assets/partners/mobivortex.png';
 import image2 from '../../Assets/partners/Pubscale.png';
 import image4 from '../../Assets/partners/Gleam.png';
-import image5 from '../../Assets/partners/5.png';
-import image6 from '../../Assets/partners/6.png';
-import image7 from '../../Assets/partners/7.png';
+import image5 from '../../Assets/partners/offery.png';
+import image6 from '../../Assets/partners/adm.png';
+import image7 from '../../Assets/partners/Admantium.png';
 import image8 from '../../Assets/partners/clickwall.png';
-import image9 from '../../Assets/partners/9.png';
-import image10 from '../../Assets/partners/10.png';
+import image9 from '../../Assets/partners/adspiritmedia.png';
+import image10 from '../../Assets/partners/notik.webp';
+import image11 from '../../Assets/partners/ad2.png';
 import { Link } from 'react-router-dom';
 import { FaStar, FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import { FaTimes } from 'react-icons/fa';
 import { FiExternalLink } from 'react-icons/fi';
 
 export default function OfferPartners() {
+    const userId = localStorage.getItem('ID') || '1'; // use 1 as default if not found
     const partners=[
         {
             image:image1,
@@ -23,7 +25,7 @@ export default function OfferPartners() {
             link:'https://timewall.io/',
             bg: 'linear-gradient(to top, rgb(76 72 112), rgba(17, 153, 142, 0.067))',
             iframe: <iframe 
-                      src="https://vortexwall.com/ow/68a611a69a4744d0753be454/1" 
+                      src={`https://vortexwall.com/ow/68a611a69a4744d0753be454/${userId}`} 
                       style={{width: '100%', height: '100%', border: 'none'}} 
                       title="Offer Wall"
                     />
@@ -35,19 +37,19 @@ export default function OfferPartners() {
             bg: 'linear-gradient(to top, rgb(10 8 227 / 43%), rgba(17, 153, 142, 0.067))',
             iframe:<iframe 
                     style={{width: '100%', height: '100%', border: 'none'}} 
-                    src="https://clickwall.net/app/iframe/10442/1">
+                    src={`https://clickwall.net/app/iframe/10442/${userId}`}>
                   </iframe>,
         },
 
         {
           image:'https://excentiv.com/images/app-logo.svg',
-          title:"TimeWall",
+          title:"Excentiv",
           link:'https://excentiv.com',
           bg: 'linear-gradient(to top, rgb(15 195 87 / 43%), rgba(17, 153, 142, 0.0666666667))',
           iframe:<iframe 
                     style={{width: '100%', height: '100%', border: 'none'}} 
                     frameBorder="0" 
-                    src="https://excentiv.com/offerwall/?userid=1&key=4DsP7EIJZF36BhjWYx5O">
+                    src={`https://excentiv.com/offerwall/?userid=${userId}&key=4DsP7EIJZF36BhjWYx5O`}>
                  </iframe>,  
         },
         {
@@ -57,7 +59,7 @@ export default function OfferPartners() {
             bg: 'linear-gradient(to top, rgb(249 172 22 / 43%), rgba(17, 153, 142, 0.067))',
             iframe:<iframe
             style={{width: '100%', height: '100%', border: 'none'}} 
-            frameborder="0" src="https://bitcotasks.com//offerwall/x0d8ss4ufq0yp1w64gh5b4ghd75f2v/1"></iframe>
+            frameborder="0" src={`https://bitcotasks.com//offerwall/x0d8ss4ufq0yp1w64gh5b4ghd75f2v/${userId}`}></iframe>
 
         },
         // {
@@ -74,7 +76,7 @@ export default function OfferPartners() {
             title:"Pubscale",
             link:'https://wow.pubscale.com',
             bg: 'linear-gradient(to top, rgb(36 196 185 / 43%), rgba(17, 153, 142, 0.067))',
-            iframe:<iframe id="pubscale-wow-iframe" src="https://wow.pubscale.com?app_id=27027313&user_id=1"></iframe>
+            iframe:<iframe id="pubscale-wow-iframe" src={`https://wow.pubscale.com?app_id=27027313&user_id=${userId}`}></iframe>
         },
         {
             image:image4,
@@ -83,9 +85,67 @@ export default function OfferPartners() {
             bg: 'linear-gradient(to top, rgb(17 163 180 /43% ), rgba(17, 153, 142, 0.067))',
             iframe: <iframe
             style={{width: '100%', height: '100%', border: 'none'}} 
-             src="https://gleamads.com/offerwall/4sf3dj2wljvmapv2nat3bmgbl7wv04/1"></iframe>
+             src={`https://gleamads.com/offerwall/4sf3dj2wljvmapv2nat3bmgbl7wv04/${userId}`}></iframe>
 
         },
+
+
+      {
+      image:image10,
+      title:"Notike",
+      link:'https://notik.me',
+      bg: 'linear-gradient(to top, rgb(0 173 180 /43% ), rgba(17, 153, 142, 0.067))',
+      iframe: <iframe 
+      src={`https://notik.me/coins?api_key=UFkpUui1jDH7eNccoUP0ZxNaG12KYfTK&pub_id=iivJLe&app_id=22Zjg4GEN6&user_id=${userId}`} style={{width: '100%', height: '100%', border: 'none'}}>
+
+      </iframe>
+      },
+
+
+      {
+      image:image5,
+      title:"Offery",
+      link:'https://offery.io',
+      bg: 'linear-gradient(to top, rgb(38 255 245 / 45%), rgba(17, 153, 142, 0.0666666667))',
+      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes" frameborder="0" src={`https://offery.io/offerwall/y2xbe5gxhb7lct7k7smfe2zhniw1bd/${userId}`}/>
+
+    },
+    {
+      image:image7,
+      title:"Admantium",
+      link:'https://wall.admantium.net',
+      bg: 'linear-gradient(to top, rgb(0 110 152 / 45%), rgba(17, 153, 142, 0.0666666667))',
+      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+       frameborder="0" src={`https://wall.admantium.net/wall?apiKey=68af5129a960b990347717&userId=${userId}`}/>
+
+    },
+    {
+      image:image6,
+      title:"Admantium",
+      link:'https://www.admantum.com',
+      bg: 'linear-gradient(to top, rgb(9 115 204 / 45%), rgba(17, 153, 142, 0.0666666667))',
+      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+       frameborder="0" src={`https://www.admantum.com/offers?appid=49243&uid=${userId}`}/>
+
+    },
+    {
+      image:image9,
+      title:"Admantium",
+      link:'https://www.admantum.com',
+      bg: 'linear-gradient(to top, rgb(9 115 204 / 45%), rgba(17, 153, 142, 0.0666666667))',
+      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+       frameborder="0" src={`https://offerwall.adspiritmedia.com/10356/${userId}`}/>
+
+    },
+  //  {
+  //     image:image11,
+  //     title:"Admantium",
+  //     link:'https://www.admantum.com',
+  //     bg: 'linear-gradient(to top, rgb(9 115 204 / 45%), rgba(17, 153, 142, 0.0666666667))',
+  //     iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+  //      frameborder="0" src={`https://offerwall.adspiritmedia.com/10356/${userId}`}/>
+
+  //   },
 
     ];
  const scrollRef = useRef();
@@ -269,7 +329,17 @@ export default function OfferPartners() {
                 <img src={activePartner.image} alt={activePartner.title} className="partner-thumb" />
                 <div className="partner-meta">
                   <h3 className="partner-title">{activePartner.title}</h3>
-                  <a className="partner-external" href={activePartner.link} target="_blank" rel="noopener noreferrer" aria-label="Open external">
+                  <a
+                    className="partner-external"
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const iframeSrc = activePartner.iframe ? activePartner.iframe.props.src : activePartner.link;
+                      window.open(iframeSrc, '_blank', 'noopener,noreferrer');
+                    }}
+                    rel="noopener noreferrer"
+                    aria-label="Open iframe in new page"
+                  >
                     <FiExternalLink />
                   </a>
                 </div>
