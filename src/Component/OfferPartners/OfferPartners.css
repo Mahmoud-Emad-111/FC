@@ -66,7 +66,7 @@
   height: 230px;
   position: relative;
   padding: 28px;
-  margin: 0px 5px;
+  margin: 0px 0px;
   background: #11998e; /* fallback for old browsers */ /* Chrome 10-25, Safari 5.1-6 */
   background: linear-gradient(to top, rgb(69 72 103), rgba(17, 153, 142, 0.0666666667)); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
   border-radius: 6px;
@@ -92,9 +92,10 @@
   color: orange;
 }/*# sourceMappingURL=OfferPartners.css.map */
 
-@media (max-width:400px){
+@media (max-width:450px){
   .OfferPartners .PartnersContent a {
       height: 160px ;
+      width: 94px;
 
   }
   .OfferPartners .PartnersContent a img {

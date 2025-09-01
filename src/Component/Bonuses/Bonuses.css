@@ -1,0 +1,91 @@
+.bonuses-page{
+  
+}
+
+h1{
+    margin:  0;
+    /* font-size: 26px; */
+  }
+  .head_text{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    
+  }
+  .head_text svg{
+      font-size: 26px;
+      margin-left: 10px;
+      color: var(--btn-color);
+    }
+  .image{
+    padding: 5px;
+    background-color: #403eb8;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    border-radius: 7px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .image  
+     img{
+    object-fit: cover;
+    height: 100%;
+    width: auto;
+    /* position: absolute; */
+    top: 0px;
+    bottom: 0px;
+    right: 0px;
+    }
+/* Mobile Tabs (Quests | Bonuses | Invite Friends) */
+.bonuses-tabs {
+  display: none; /* hidden by default, shown on mobile */
+}
+
+@media (max-width: 576px) {
+  .bonuses-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 8px 0 8px;
+    background: #1b1c2e;
+    border-bottom: 1px solid #2a2b41;
+    position: sticky;
+    top: 66px; /* below navbar height */
+    z-index: 900;
+  }
+
+  .bonuses-tabs a {
+    flex: 1;
+    text-align: center;
+    color: #b6b8d6;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 0 10px;
+    position: relative;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .bonuses-tabs a:hover {
+    color: #e0e2f5;
+  }
+
+  .bonuses-tabs a.active {
+    color: var(--btn-color);
+  }
+
+  .bonuses-tabs a.active::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -1px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--btn-color);
+    box-shadow: 0 4px 12px rgba(1, 214, 118, 0.35);
+  }
+}

@@ -10,6 +10,7 @@ import Footer from '../Footer/Footer'
 import https from '../https'
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
+import { UAParser } from 'ua-parser-js';
 import { setGlobalModalHandler } from '../https';
 import AlertModal from '../Modal/AlertModal';
 import { Link } from 'react-router-dom';
@@ -105,33 +106,152 @@ export default function Offers() {
 
   // Device + location detection and fetch
   useEffect(() => {
-    const getDeviceInfo = () => {
-      const userAgent = navigator.userAgent || '';
-      const platform = navigator.platform || "Unknown";
-      const device_type = /Mobi|Android/i.test(userAgent) ? "mobile" : "desktop";
+    const getDeviceInfo = async () => {
+      const ua = navigator.userAgent || '';
+      const uaLower = ua.toLowerCase();
+      const uaData = navigator.userAgentData || null;
 
-      let device_os = platform.toLowerCase();
-      if (device_os.includes('win')) {
-        device_os = 'windows';
-      } else if (platform.includes('Mac') || /iPhone|iPad|iPod/i.test(userAgent)) {
-        device_os = 'macosx';
-      } else if (platform.includes('Linux')) {
-        device_os = 'linux';
-      } else if (/Android/i.test(userAgent)) {
-        device_os = 'android';
+      // High-entropy UA-CH hints (Chromium)
+      let hints = {};
+      try {
+        if (uaData && typeof uaData.getHighEntropyValues === 'function') {
+          hints = await uaData.getHighEntropyValues([
+            'platform',
+            'mobile',
+            'model'
+          ]);
+        }
+      } catch {
+        // ignore
+      }
+
+      // Parse using UAParser for robust baseline
+      const parser = new UAParser(ua);
+      const parsed = parser.getResult();
+
+      const platformRaw = hints.platform || uaData?.platform || navigator.platform || '';
+      const platformLow = platformRaw.toLowerCase();
+
+      const osNameRaw = (parsed.os.name || '').toLowerCase();
+      const deviceTypeRaw = (parsed.device.type || '').toLowerCase();
+      const deviceModelRaw = (parsed.device.model || '').toLowerCase();
+
+      // iOS family detection (iPadOS 13+ can look like Mac)
+      const isIPhone = /iphone/.test(deviceModelRaw) || /\biphone\b/.test(uaLower);
+      const isIPod = /ipod/.test(deviceModelRaw) || /\bipod\b/.test(uaLower);
+      const isIPadUA = /ipad/.test(deviceModelRaw) || /\bipad\b/.test(uaLower);
+      const isMacLikeUA = /macintosh|mac os x/.test(uaLower) || /mac/.test(platformLow);
+      const hasTouch = Number(navigator.maxTouchPoints || 0) > 1;
+      const isIPadModern = !isIPadUA && isMacLikeUA && hasTouch;
+      const isIPad = isIPadUA || isIPadModern;
+      const isIOS = isIPhone || isIPad || isIPod || osNameRaw.includes('ios');
+
+      // OS flags fallback
+      const isAndroid = osNameRaw.includes('android') || /android/.test(uaLower) || platformLow.includes('android');
+      const isWindows = osNameRaw.includes('windows') || /windows/.test(uaLower) || platformLow.includes('win');
+      const isChromeOS = platformLow.includes('cros') || platformLow.includes('chrome os') || /cros|chrome os/.test(uaLower);
+      const isLinux = osNameRaw.includes('linux') || /linux/.test(uaLower) || platformLow.includes('linux') || isChromeOS;
+      const isMacDesktop = (osNameRaw.includes('mac') || platformLow.includes('mac') || /macintosh|mac os x/.test(uaLower)) && !isIOS;
+
+      // Phone vs Tablet heuristics
+      const isTabletUA = /tablet|ipad/i.test(ua);
+      const isMobileUA = /mobi|mobile/i.test(ua);
+      const dpWidth = (Math.min(window.screen.width || 0, window.screen.height || 0) / (window.devicePixelRatio || 1)) || 0;
+      const looksTablet = dpWidth >= 600; // common tablet threshold
+      const modelLow = (hints.model || deviceModelRaw || '').toLowerCase();
+      const isAndroidTabletByModel = /(\bsm\-t\b|tab|nexus 7|nexus 9|xoom|shield|kffowi|kfsowi|kfapwi|lenovo|mediapad)/i.test(modelLow);
+
+      // device_type mapping (tablet | mobile | desktop)
+      let device_type = 'desktop';
+      if (deviceTypeRaw === 'tablet') {
+        device_type = 'tablet';
+      } else if (deviceTypeRaw === 'mobile') {
+        device_type = 'mobile';
+      } else if (isIPad) {
+        device_type = 'tablet';
+      } else if (isIPhone) {
+        device_type = 'mobile';
+      } else if (isAndroid) {
+        if (typeof hints.mobile === 'boolean') {
+          device_type = hints.mobile ? 'mobile' : 'tablet';
+        } else if (isTabletUA || isAndroidTabletByModel || (!isMobileUA && looksTablet)) {
+          device_type = 'tablet';
+        } else {
+          device_type = isMobileUA ? 'mobile' : 'desktop';
+        }
+      } else if (typeof hints.mobile === 'boolean') {
+        device_type = hints.mobile ? 'mobile' : 'desktop';
+      } else {
+        // Non-Android/iOS touch-capable devices (e.g., Windows tablets/convertibles)
+        const touchPoints = Number(navigator.maxTouchPoints || 0);
+        if (touchPoints > 1 && looksTablet) {
+          device_type = 'tablet';
+        } else if (touchPoints > 1 && !looksTablet) {
+          device_type = 'mobile';
+        } else {
+          device_type = /mobi|mobile/.test(uaLower) ? 'mobile' : 'desktop';
+        }
+      }
+
+      // device_name mapping
+      let device_name = 'other';
+      if (isIPhone) device_name = 'iphone';
+      else if (isIPad) device_name = 'ipad';
+
+      // device_os mapping to required list
+      const platformMap = (name) => {
+        const p = (name || '').toLowerCase();
+        if (p.includes('android')) return 'android';
+        if (p.includes('ios')) return 'ios';
+        if (p.includes('windows')) return 'windows';
+        if (p.includes('mac')) return isIOS ? 'ios' : 'macosx';
+        if (p.includes('linux') || p.includes('cros') || p.includes('chrome os')) return 'linux';
+        return null;
+      };
+
+      let device_os =
+        platformMap(platformRaw) ||
+        (osNameRaw.includes('android') ? 'android' :
+         osNameRaw.includes('ios') ? 'ios' :
+         osNameRaw.includes('windows') ? 'windows' :
+         osNameRaw.includes('mac') ? (isIOS ? 'ios' : 'macosx') :
+         osNameRaw.includes('linux') ? 'linux' : null);
+
+      if (!device_os) {
+        if (isAndroid) device_os = 'android';
+        else if (isIOS) device_os = 'ios';
+        else if (isWindows) device_os = 'windows';
+        else if (isMacDesktop) device_os = 'macosx';
+        else if (isLinux) device_os = 'linux';
+        else device_os = 'linux'; // safe default
+      }
+
+      // Final normalization to ensure exact values
+      if (isIOS) device_os = 'ios';
+      device_name = isIPhone ? 'iphone' : (isIPad ? 'ipad' : 'other');
+      if (isIPhone) device_type = 'mobile';
+      else if (isIPad) device_type = 'tablet';
+
+      device_os = (device_os || '').toLowerCase();
+      if (!['android', 'ios', 'windows', 'macosx', 'linux'].includes(device_os)) {
+        device_os = isIOS ? 'ios'
+          : isAndroid ? 'android'
+          : isWindows ? 'windows'
+          : isMacDesktop ? 'macosx'
+          : 'linux';
       }
 
       return {
+        user_agent: ua,
+        device_name,
         device_type,
-        device_name: platform,
-        device_os,
-        user_agent: userAgent
+        device_os
       };
     };
 
     const getLocationInfo = async () => {
       try {
-        const res = await fetch("https://ipapi.co/json/");
+        const res = await fetch("https://ipwho.is/");
         if (!res.ok) throw new Error("Failed to fetch location");
         const data = await res.json();
         return {
@@ -145,21 +265,21 @@ export default function Offers() {
 
     const sendDeviceData = async () => {
       setLoading(true);
-      const device = getDeviceInfo();
+      const device = await getDeviceInfo();
       const location = await getLocationInfo();
 
       const payload = {
-        // Offery expects either 'countries' or 'country_code'
         country_code: location.country_code,
-        // If user applied a device filter, include it
+        ip: location.ip,
         ...(selectedDevice !== 'all' ? { device: selectedDevice } : {}),
         device_os: device.device_os,
         device_type: device.device_type,
-        user_agent: device.user_agent
+        user_agent: device.user_agent,
+        device_name: device.device_name,
       };
 
       try {
-        const res = await https.post('/Offers/Offery/Get', payload);
+        const res = await https.post('/Offers/Get', payload);
         // API may return different shapes; prefer res.data.data else res.data
         const list = (res?.data?.data) ?? (res?.data) ?? [];
         setOffers(list);
@@ -251,7 +371,7 @@ export default function Offers() {
             <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
               <Link to="/earn" style={{ color: 'var(--btn-color)' }}>Back to Earn</Link>
             </div>
-          <DeviceFilter />
+          {/* <DeviceFilter /> */}
           </div>
 
 
@@ -272,7 +392,7 @@ export default function Offers() {
                   className="offerItem"
                   image={item.image_url || item.offer?.image || item.icon || item.icon_url}
                   name={item.name || item.offer?.name || item.title}
-                                        price={item.payout.reward}
+                                            price={item.payout.reward || item.payout }
                   task={item.categories || item.category}
                   rate={item.rate || 5}
                   platform={getPlatformLabel(item)}
@@ -297,11 +417,11 @@ export default function Offers() {
             <div className="offer-modal-bg-overlay">
               <img src={selectedOffer.image_url || selectedOffer.offer?.image || selectedOffer.icon} alt={selectedOffer.title || selectedOffer.name} className="offer-modal-bg" />
               <img src={selectedOffer.image_url || selectedOffer.offer?.image || selectedOffer.icon} alt={selectedOffer.title || selectedOffer.name} className="offer-modal-img" />
-              <span className="offer-modal-appicon">{platformIcon(getPlatformLabel(selectedOffer))}</span>
+              {/* <span className="offer-modal-appicon">{platformIcon(getPlatformLabel(selectedOffer))}</span> */}
             </div>
             {/* Price & Reward */}
             <div className="offer-modal-price">
-              <h3>${selectedOffer.payout.reward}</h3>
+                            <h3>${selectedOffer.payout.reward || selectedOffer.payout}</h3>
               <div className="offer-modal-rating">
                 {renderStars(selectedOffer.rate || 5)}
                 <span className="offer-modal-rating-num">{selectedOffer.rate || 5}</span>

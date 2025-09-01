@@ -6,8 +6,7 @@ const Loading = () => {
   return (
     <div className="loading-overlay">
       <div className="loading-container">
-        <img src={logo} alt="Logo" className="loading-logo" />
-        <div className="loading-spinner"></div>
+        <img src={logo} alt="Loading..." className="loading-logo" />
         <p className="loading-text">Loading...</p>
       </div>
     </div>

@@ -221,7 +221,7 @@
   align-items: center;
   gap: 1.5rem;
 }
-.navbar-links a {
+.navbar-links a ,.navbar-links button {
   display: flex;
   align-items: center;
   color: #7d7d9e;
@@ -231,6 +231,11 @@
   transition: color 0.2s ease;
   padding: 0.5rem 0;
   text-transform: capitalize;
+}
+.navbar-links button{
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
 .navbar-links a:hover {
   color: var(--btn-color);
@@ -578,3 +583,98 @@
     font-size: 16px;
   }
 }/*# sourceMappingURL=NavBar.css.map */
+
+/* Mobile Rewards Submenu (for bottom mobile navbar) */
+.mobile-submenu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1800; /* Above bottom navbar (1200) and below modals (2000) */
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.2s ease;
+}
+
+.mobile-submenu {
+  position: absolute;
+  left: 50%;
+  bottom: 95px; /* Sit above the bottom navbar */
+  transform: translateX(-50%);
+  width: 96vw;
+  max-width: 380px;
+  padding: 0 8px;
+}
+
+.mobile-submenu .linkMenue-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background-color: rgba(29, 30, 48, 0.98);
+  border-radius: 16px;
+  padding: 14px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 2px 10px rgba(0, 0, 0, 0.2);
+  animation: submenuPop 0.25s ease;
+}
+
+.mobile-submenu .linkMenue-content button{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d1d3e8;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.mobile-submenu .linkMenue-content a:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.mobile-submenu .linkMenue-content buttonsvg {
+  font-size: 18px;
+  color: var(--btn-color);
+}
+
+.mobile-submenu .linkMenue-content buttonspan {
+  text-transform: none;
+}
+
+/* Small devices fine-tuning */
+@media (max-width: 576px) {
+  .mobile-submenu {
+    width: 98vw;
+    max-width: 350px;
+    bottom: 80px;
+  }
+  .mobile-submenu .linkMenue-content {
+    padding: 12px;
+    gap: 8px;
+  }
+  .mobile-submenu .linkMenue-content button{
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+  .mobile-submenu .linkMenue-content buttonsvg {
+    font-size: 17px;
+  }
+}
+
+/* Pop animation for submenu card */
+@keyframes submenuPop {
+  0% {
+    transform: translateY(8px) scale(0.98);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}

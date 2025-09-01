@@ -28,3 +28,73 @@ h1,h2,h3,h4,h5,h6{
   margin: 0;
 }
 
+
+/* Offline overlay styles */
+.offline-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 21, 36, 0.98);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001; /* above loading overlay */
+  padding: 16px;
+  backdrop-filter: blur(2px);
+}
+
+.offline-card {
+  width: min(560px, 92%);
+  background: #1b1c2e;
+  border: 1px solid #2a2b41;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: popIn 0.25s ease-out;
+}
+
+.offline-title {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.offline-message {
+  color: var(--text-color);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.offline-reload {
+  appearance: none;
+  background: var(--btn-color);
+  color: #0c0f1a;
+  font-weight: 700;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 20px rgba(1, 214, 118, 0.25);
+}
+
+.offline-reload:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px rgba(1, 214, 118, 0.33);
+}
+
+.offline-reload:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px rgba(1, 214, 118, 0.2);
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

@@ -84,6 +84,12 @@
   font-size: 14px;
   z-index: 57;
 }
+@media (max-width: 576px) {
+ 
+  .Surveys .SurveysContent .PrivateItems .text-lock {
+    display: none;
+}
+}
 .Surveys .SurveysContent .PrivateItems .text-lock h3 {
   transform: translate(25%, -50%);
   margin: 0px;

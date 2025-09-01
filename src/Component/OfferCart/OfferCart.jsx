@@ -32,7 +32,7 @@ export default function OfferCart(props) {
           props.icon ? props.icon : <img src={props.image} alt="" />
         }
         {/* Platform badge top-right */}
-        {props.platform && (
+        {/* {props.platform && (
           <div style={{
             position: 'absolute',
             top: 8,
@@ -48,7 +48,7 @@ export default function OfferCart(props) {
             {platformIcon(props.platform)}
             <span style={{ color: '#fff' }}>{props.platform}</span>
           </div>
-        )}
+        )} */}
         <div className="StartOffer">
             <IoPlayCircle />
             <p>start offer</p>

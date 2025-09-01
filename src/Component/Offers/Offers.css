@@ -14,8 +14,8 @@
   cursor: pointer;
 }
 .Offers .cursor-pointer {
-  width: -moz-fit-content !important;
-  width: fit-content !important;
+  width: 140px;
+  height: 224px;
 }
 .Offers .cursor-pointer .image {
   background-color: #2f314e;

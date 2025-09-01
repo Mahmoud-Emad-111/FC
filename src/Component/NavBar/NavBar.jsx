@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import './NavBar.css';
 import './InviteModal.css';
 import { SlKey } from 'react-icons/sl'
-import { FaBars, FaMoneyBillTransfer, FaRegUser } from 'react-icons/fa6';
+import { FaBars, FaMoneyBillTransfer, FaRegUser, FaTrophy } from 'react-icons/fa6';
 import { FaGift, FaTimes } from 'react-icons/fa';
 import SignIn from '../SignIn/SignIn';
 import SignUp from '../SignUp/SignUp';
@@ -26,6 +26,7 @@ export default function NavBar({ toggleSignIn }) {
   const [referralLink, setReferralLink] = useState('https://dumbucks.com/ref/user123');
   const [copySuccess, setCopySuccess] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 853);
+  const [mobileRewardsOpen, setMobileRewardsOpen] = useState(false);
 
   // For mobile nav indicator
   const location = useLocation();
@@ -41,6 +42,7 @@ export default function NavBar({ toggleSignIn }) {
       setIsMobile(window.innerWidth <= 853);
       if (window.innerWidth > 853) {
         setMenuOpen(false);
+        setMobileRewardsOpen(false);
       }
     };
     window.addEventListener('resize', handleResize);
@@ -80,6 +82,14 @@ export default function NavBar({ toggleSignIn }) {
   // Menu toggles
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
+
+  // Mobile Rewards submenu controls
+  const openMobileRewardsMenu = (e) => {
+    e.preventDefault();
+    setMobileRewardsOpen(true);
+  };
+  const closeMobileRewardsMenu = () => setMobileRewardsOpen(false);
+
   const toggleSignUp = () => {
     setShowSignUp(!showSignUp);
     if (menuOpen) setMenuOpen(false);
@@ -122,17 +132,21 @@ export default function NavBar({ toggleSignIn }) {
             <div className="container">
               <div className="navbar-links" style={{ position: "relative" }}>
                 <div className="nav-indicator" ref={indicatorRef}></div>
-                {navLinks.map((link, idx) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    ref={el => navLinksRef.current[idx] = el}
-                    className={location.pathname.startsWith(link.to) ? "active" : ""}
-                    onClick={closeMenu}
-                  >
-                    {link.icon} <span>{link.label}</span>
-                  </Link>
-                ))}
+                {navLinks.map((link, idx) => {
+                  const isRewards = link.label === "Rewards";
+                  const onClickHandler = isMobile && isRewards ? openMobileRewardsMenu : closeMenu;
+                  return (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      ref={el => navLinksRef.current[idx] = el}
+                      className={location.pathname.startsWith(link.to) ? "active" : ""}
+                      onClick={onClickHandler}
+                    >
+                      {link.icon} <span>{link.label}</span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -168,12 +182,12 @@ export default function NavBar({ toggleSignIn }) {
               )}
               {isAuthenticated && (
                 <div className="linkMenue">
-                  <Link to="/Profile" onClick={closeMenu}>
+                  <button to="/leaderboard" onClick={closeMenu}>
                     <FaGift /> <span>Rewards</span><IoIosArrowDown />
-                  </Link>
+                  </button>
                   <div className='linkMenue-content'>
-                    <Link to="/Profile" onClick={closeMenu}><TbFileInvoice /> <span>Quests</span></Link>
-                    <Link to="/Profile" onClick={closeMenu}><BiMoneyWithdraw /> <span>Bonuses</span></Link>
+                    <Link to="/bonuses" onClick={closeMenu}><TbFileInvoice /> <span>Quests</span></Link>
+                    <Link to="/leaderboard" onClick={closeMenu}><FaTrophy /> <span>Leaderboard</span></Link>
                     <Link to="#" onClick={handleInviteFriends}><IoMdPersonAdd /> <span>Invite friends</span></Link>
                   </div>
                 </div>
@@ -216,6 +230,19 @@ export default function NavBar({ toggleSignIn }) {
         </div>
       </nav>
       
+      {/* Mobile Rewards Submenu */}
+      {isMobile && mobileRewardsOpen && (
+        <div className="mobile-submenu-overlay" onClick={closeMobileRewardsMenu}>
+          <div className="mobile-submenu" onClick={e => e.stopPropagation()}>
+            <div className='linkMenue-content'>
+              <Link to="/bonuses" onClick={closeMobileRewardsMenu}><TbFileInvoice /> <span>Quests</span></Link>
+              <Link to="/leaderboard" onClick={closeMobileRewardsMenu}><FaTrophy /> <span>Leaderboard</span></Link>
+              <Link to="#" onClick={(e) => { closeMobileRewardsMenu(); handleInviteFriends(e); }}><IoMdPersonAdd /> <span>Invite friends</span></Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Invite Friends Modal */}
       {showInviteModal && (
         <div className="modal-overlay" onClick={() => setShowInviteModal(false)}>

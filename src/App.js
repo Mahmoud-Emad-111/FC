@@ -18,8 +18,10 @@ import Contact from './Component/Contact/Contact';
 import Terms from './Component/Terms/Terms';
 import Privacy from './Component/Privacy/Privacy';
 import Cookies from './Component/Cookies/Cookies';
+import Bonuses from './Component/Bonuses/Bonuses';
 import NotFound from './Component/NotFound/NotFound';
 import Loading from './Component/Loading/Loading';
+import Leaderboard from './Component/Leaderboard/Leaderboard';
 
 function App() {
   return (
@@ -35,6 +37,7 @@ function App() {
 
 function AppContent() {
   const [loading, setLoading] = useState(false);
+  const [online, setOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const location = useLocation();
 
   useEffect(() => {
@@ -46,9 +49,34 @@ function AppContent() {
     return () => clearTimeout(timer);
   }, [location.pathname]);
 
+  // Listen to network changes
+  useEffect(() => {
+    const goOnline = () => setOnline(true);
+    const goOffline = () => setOnline(false);
+    window.addEventListener('online', goOnline);
+    window.addEventListener('offline', goOffline);
+    return () => {
+      window.removeEventListener('online', goOnline);
+      window.removeEventListener('offline', goOffline);
+    };
+  }, []);
+
   return (
     <div className="App">
       {loading && <Loading />}
+      {!online && (
+        <div className="offline-overlay" role="alert" aria-live="assertive">
+          <div className="offline-card">
+            <h2 className="offline-title">Network connection error.</h2>
+            <p className="offline-message">
+              This app requires a network connection; it cannot be used offline. Please check your connection.
+            </p>
+            <button className="offline-reload" onClick={() => window.location.reload()}>
+              Reload
+            </button>
+          </div>
+        </div>
+      )}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/signup" element={<SignIn />} />
@@ -58,6 +86,7 @@ function AppContent() {
         <Route path="/offers" element={<Offers />} />
         <Route path="/Cashout" element={<Cashout />} />
         <Route path="/my-offers" element={<MyOffers />} />
+        <Route path="/bonuses" element={<Bonuses />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contest" element={<Contest />} />
         <Route path="/about-us" element={<AboutUs />} />
@@ -65,6 +94,7 @@ function AppContent() {
         <Route path="/terms" element={<Terms />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/cookies" element={<Cookies />} />
+        <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
