@@ -63,19 +63,21 @@ export default function MyOffers() {
         if (response.data && response.data.length > 0) {
           // تحويل البيانات لتتناسب مع الشكل المطلوب
           const formattedOffers = response.data.map(offer => ({
-            id: offer.id,
+            id: offer.id ?? offer.offer_id ?? offer.id,
             name: offer.name,
             image_url: offer.image_url,
             description: offer.description,
-            payout: offer.payout_cents, // تغيير اسم الحقل
+            payout: offer.payout_cents,
             platform: offer.platform || "All",
-            completed_steps: [], // سنحتاج لمعرفة الخطوات المكتملة من الـ API
+            // استخدم خطوات الإكمال القادمة من الـ API إن وُجدت
+            completed_steps: offer.completed_steps ?? [],
             total_steps: offer.total_steps,
-            events: offer.events.map(event => ({
-              id: event.id,
+            events: (offer.events || []).map(event => ({
+              id: event.id ?? event.event_id ?? event.id,
               name: event.name,
               payout: event.payout,
-              completed: event.status==1?true:false // سنحتاج لمعرفة الخطوات المكتملة من الـ API
+              // اعتمد أولاً على event.completed من السيرفر، وإلا فحصّل من status
+              completed: typeof event.completed !== 'undefined' ? !!event.completed : (event.status === 1 || event.status === true)
             }))
           }));
           
@@ -99,22 +101,42 @@ export default function MyOffers() {
     fetchOffers();
   }, []);
 
-  // حساب نسبة التقدم
+  // حساب نسبة التقدم (حقيقي): من completed_steps/total_steps أو من events.completed
   const calculateProgress = (offer) => {
     if (!offer) return 0;
-    if (!offer.completed_steps || !offer.total_steps) return 0;
-    return Math.round((offer.completed_steps.length / offer.total_steps) * 100);
+    if (Array.isArray(offer.completed_steps) && Number(offer.total_steps) > 0) {
+      return Math.round((offer.completed_steps.length / offer.total_steps) * 100);
+    }
+    // Fallback: حساب من قائمة الأحداث
+    const events = Array.isArray(offer.events) ? offer.events : [];
+    if (events.length === 0) return 0;
+    const done = events.filter(ev => ev && (ev.completed === true || ev.status === 1)).length;
+    return Math.round((done / events.length) * 100);
+  };
+
+  // لون البار حسب النسبة: من أحمر (0%) إلى أخضر (100%)
+  const getProgressColors = (percent) => {
+    const p = Math.max(0, Math.min(100, Number(percent) || 0));
+    const hue = Math.round((p / 100) * 120); // 0=red .. 120=green
+    return {
+      bar: `hsl(${hue}, 70%, 45%)`,
+      track: `hsla(${hue}, 70%, 45%, 0.25)`
+    };
   };
 
   // تنسيق العملة
   const formatCurrency = (cents) => {
-    return `$${(cents / 100000).toFixed(2)}`; // تعديل لتناسب قيمة العملة في الـ API
+    return "$" + cents; // تعديل لتناسب قيمة العملة في الـ API
   };
 
-  // مصفوفة للـ skeleton أثناء التحميل
-  const skeletonArray = Array(3).fill(0);
-
-  return (
+   // مصفوفة للـ skeleton أثناء التحميل
+    const skeletonArray = Array(3).fill(0);
+  
+    // Split events into pending and completed for rendering
+    const pendingEvents = (selectedOffer?.events || []).filter(ev => !ev.completed);
+    const completedEvents = (selectedOffer?.events || []).filter(ev => ev.completed);
+  
+    return (
     <div className="my-offers">
       <NavBar />
       <div className="container">
@@ -198,17 +220,25 @@ export default function MyOffers() {
               {selectedOffer.events && selectedOffer.events.length > 0 ? (
                 <div className="rewards-list">
                   <h3>Reward Steps</h3>
-                  <div className="rewards-progress">
-                    <div className="progress-bar">
-                      <div 
-                        className="progress" 
-                        style={{ width: `${calculateProgress(selectedOffer)}%` }}
+                  {/* <div className="rewards-progress">
+                    <div
+                      className="progress-bar"
+                      style={{
+                        backgroundColor: getProgressColors(calculateProgress(selectedOffer)).track
+                      }}
+                    >
+                      <div
+                        className="progress"
+                        style={{
+                          width: `${calculateProgress(selectedOffer)}%`,
+                          background: getProgressColors(calculateProgress(selectedOffer)).bar
+                        }}
                       ></div>
                     </div>
                     <span>{calculateProgress(selectedOffer)}% Complete</span>
-                  </div>
+                  </div> */}
                   <div className="rewards-items">
-                    {selectedOffer.events.map((event) => (
+                    {pendingEvents.map((event) => (
                       <div key={event.id} className={`reward-item ${event.completed ? 'completed' : ''}`}>
                         <div className="reward-amount">{formatCurrency(event.payout)}</div>
                         <div className="reward-description">{event.name}</div>
@@ -218,6 +248,24 @@ export default function MyOffers() {
                       </div>
                     ))}
                   </div>
+
+                  {/* Completed or Expired section */}
+                  {completedEvents.length > 0 && (
+                    <>
+                      <h3>Completed or Expired</h3>
+                      <div className="rewards-items">
+                        {completedEvents.map((event) => (
+                          <div key={`completed-${event.id}`} className="reward-item completed">
+                            <div className="reward-amount">{formatCurrency(event.payout)}</div>
+                            <div className="reward-description">{event.name}</div>
+                            <div className="reward-status">
+                              <FaCheck className="check-icon" />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
               ) : (
                 <div className="rewards-list">

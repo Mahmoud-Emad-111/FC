@@ -122,7 +122,7 @@ export default function NavBar({ toggleSignIn }) {
   };
 
   // تحقق من حالة btn-Fake-Lead في localStorage
-  const showFakeLead = localStorage.getItem('btn-Fake-Lead') == 'false' ? false : true;
+  const showFakeLead = localStorage.getItem('btn-Live-Lead') == 'false' ? false : true;
 
   return (
     <>
@@ -131,7 +131,7 @@ export default function NavBar({ toggleSignIn }) {
           <div className="NavBar-mobile">
             <div className="container">
               <div className="navbar-links" style={{ position: "relative" }}>
-                <div className="nav-indicator" ref={indicatorRef}></div>
+                {/* <div className="nav-indicator" ref={indicatorRef}></div> */}
                 {navLinks.map((link, idx) => {
                   const isRewards = link.label === "Rewards";
                   const onClickHandler = isMobile && isRewards ? openMobileRewardsMenu : closeMenu;
@@ -209,7 +209,7 @@ export default function NavBar({ toggleSignIn }) {
                         {userName ? userName.charAt(0).toUpperCase() : "U"}
                       </div>
                     )}
-                    <span className="profile-username">{userName}</span>
+                    {/* <span className="profile-username">{userName}</span> */}
                   </div>
                   <span className="notification-bell">
                     <IoNotificationsSharp />

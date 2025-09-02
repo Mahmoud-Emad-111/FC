@@ -110,6 +110,7 @@
 .navbar .NavBar-mobile .navbar-links a.active {
   color: var(--btn-color);
   transform: translateY(-2px);
+  filter: drop-shadow(2px 4px 6px #01d676);
 }
 .navbar .NavBar-mobile .navbar-links a.active svg {
   color: var(--btn-color);

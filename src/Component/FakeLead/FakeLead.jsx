@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './FakeLead.css';
 import offersData from '../../offers_feakLead.json';
+import Pusher from 'pusher-js';
 
 const sources = ["DumBucks", "SURVEY", "OFFERWALL", "TASK", "BONUS"];
 const colors = ["#10b981", "#3b82f6", "#f59e42", "#ef4444", "#a855f7"];
@@ -85,12 +86,20 @@ export default function FakeLead() {
     const msToNext = TICK_MS - (now % TICK_MS);
     timeoutRef.current = setTimeout(() => {
       setAnimate(true);
-      setLeads(computeLeads(Math.floor(Date.now() / TICK_MS)));
+      setLeads((prev) => {
+        const tick = Math.floor(Date.now() / TICK_MS);
+        const nextItem = buildLead(tick);
+        return [nextItem, ...prev].slice(0, LEAD_COUNT);
+      });
       setTimeout(() => setAnimate(false), 400);
 
       intervalRef.current = setInterval(() => {
         setAnimate(true);
-        setLeads(computeLeads(Math.floor(Date.now() / TICK_MS)));
+        setLeads((prev) => {
+          const tick = Math.floor(Date.now() / TICK_MS);
+          const nextItem = buildLead(tick);
+          return [nextItem, ...prev].slice(0, LEAD_COUNT);
+        });
         setTimeout(() => setAnimate(false), 400);
       }, TICK_MS);
     }, msToNext);
@@ -100,8 +109,57 @@ export default function FakeLead() {
     };
   }, [isOnline]);
 
-  
-  
+  // Subscribe to Pusher for real-time fake leads pushed from backend
+  useEffect(() => {
+    const key = process.env.REACT_APP_PUSHER_KEY;
+    const cluster = process.env.REACT_APP_PUSHER_CLUSTER;
+
+    if (!key || !cluster) {
+      console.warn('Missing Pusher config: REACT_APP_PUSHER_KEY / REACT_APP_PUSHER_CLUSTER');
+      return;
+    }
+
+    const pusher = new Pusher(key, {
+      cluster,
+      forceTLS: true,
+    });
+
+    const channel = pusher.subscribe('fake-leads');
+
+    const onLead = (data) => {
+      try {
+        const idx = Date.now();
+        const next = {
+          name: data?.name ?? 'Anonymous',
+          img: null,
+          amount: data?.amount ?? 0,
+          source: 'OFFERWALL',
+          color: getColorByIndex(idx),
+          avatarBg: getAvatarGradient(idx),
+          info: {
+            wall: data?.wall ?? 'Unknown',
+            offer: data?.offer ?? 'Offer',
+            amount: data?.amount ?? 0,
+          },
+        };
+
+        setAnimate(true);
+        setLeads((prev) => [next, ...prev].slice(0, LEAD_COUNT));
+        setTimeout(() => setAnimate(false), 400);
+      } catch (e) {
+        console.error('Failed to handle lead.created event', e);
+      }
+    };
+
+    channel.bind('lead.created', onLead);
+
+    return () => {
+      try { channel.unbind('lead.created', onLead); } catch (_) {}
+      try { pusher.unsubscribe('fake-leads'); } catch (_) {}
+      try { pusher.disconnect(); } catch (_) {}
+    };
+  }, [LEAD_COUNT]);
+
   return (
     <div className="FakeLead" ref={containerRef}>
       <div className={`fakelead-list slider-move-left${animate ? ' animate' : ''}`}>

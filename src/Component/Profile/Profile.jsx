@@ -63,16 +63,16 @@ export default function Profile() {
 
   // حالة الزر من localStorage
   const [showFakeLead, setShowFakeLead] = useState(
-    localStorage.getItem('btn-Fake-Lead') !== 'false' // Default to true unless explicitly set to false
+    localStorage.getItem('btn-Live-Lead') !== 'false' // Default to true unless explicitly set to false
   );
 
   // Set default value in localStorage if not exists
   useEffect(() => {
-    if (localStorage.getItem('btn-Fake-Lead') === null) {
-      localStorage.setItem('btn-Fake-Lead', 'true');
+    if (localStorage.getItem('btn-Live-Lead') === null) {
+      localStorage.setItem('btn-Live-Lead', 'true');
       console.log('🎯 FakeLead set to default: enabled');
     } else {
-      console.log('🎯 FakeLead current state:', localStorage.getItem('btn-Fake-Lead'));
+      console.log('🎯 FakeLead current state:', localStorage.getItem('btn-Live-Lead'));
     }
   }, []);
 
@@ -157,7 +157,7 @@ export default function Profile() {
   const handleFakeLeadToggle = () => {
     const newValue = !showFakeLead;
     setShowFakeLead(newValue);
-    localStorage.setItem('btn-Fake-Lead', newValue ? 'true' : 'false');
+    localStorage.setItem('btn-Live-Lead', newValue ? 'true' : 'false');
     console.log('🎯 FakeLead toggled to:', newValue ? 'enabled' : 'disabled');
   };
 
@@ -169,7 +169,7 @@ export default function Profile() {
       res => {
         if (res.status === 200) {
           localStorage.clear();     
-          navigate('/'); // إعادة توجيه المستخدم إلى الصفحة الرئيسية بعد تسجيل الخروج     
+          window.location.href = "/"; // إعادة توجيه المستخدم إلى الصفحة الرئيسية بعد تسجيل الخروج     
         }
 
          // إعادة توجيه المستخدم إلى الصفحة الرئيسية بعد تسجيل الخروج
@@ -190,7 +190,8 @@ export default function Profile() {
 
   // تنسيق العملة
   const formatCurrency = (cents) => {
-    return `$${(cents / 100000).toFixed(2)}`;
+    // return `$${(cents / 100000).toFixed(2)}`;
+    return `$${(cents)}`;
   };
 
   const cartItmes = [

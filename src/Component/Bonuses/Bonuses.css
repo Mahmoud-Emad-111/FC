@@ -2,22 +2,22 @@
   
 }
 
-h1{
+.bonuses-page h1{
     margin:  0;
     /* font-size: 26px; */
   }
-  .head_text{
+  .bonuses-page .head_text{
     display: flex;
     gap: 5px;
     align-items: center;
     
   }
-  .head_text svg{
+  .bonuses-page .head_text svg{
       font-size: 26px;
       margin-left: 10px;
       color: var(--btn-color);
     }
-  .image{
+  .bonuses-page .image{
     padding: 5px;
     background-color: #403eb8;
     width: 100%;
@@ -28,8 +28,8 @@ h1{
     justify-content: space-between;
     align-items: center;
   }
-  .image  
-     img{
+  .bonuses-page .image  
+    .bonuses-page  img{
     object-fit: cover;
     height: 100%;
     width: auto;
