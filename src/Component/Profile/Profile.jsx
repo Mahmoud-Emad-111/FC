@@ -197,22 +197,22 @@ export default function Profile() {
   const cartItmes = [
     {
       title: "Total Earnings",
-      number: loading ? "..." : `$${profile?.wallet || 0}`,
+      number: loading ? "..." : `$${(profile?.total_earnings ?? profile?.wallet ?? 0)}`,
       icon: <FaMoneyBillWave />,
     },
     {
       title: "Completed Offers",
-      number: loading ? "..." : myOffers?.filter(offer => offer.status === 'completed')?.length || 0,
+      number: loading ? "..." : (profile?.completed_offers ?? (myOffers?.filter(offer => offer.status === 'completed')?.length || 0)),
       icon: <FaCoins />,
     },
     {
       title: "Users Referred",
-      number: loading ? "..." : profile?.referrals_count || 0,
+      number: loading ? "..." : (profile?.referrals_count ?? 0),
       icon: <FaUsers />,
     },
     {
       title: "Earnings Last 30 Days",
-      number: cashoutLoading ? "..." : `$${cashoutStats?.total_amount || 0}`,
+      number: (loading && cashoutLoading) ? "..." : `$${(profile?.earnings_last_30_days ?? cashoutStats?.total_amount ?? 0)}`,
       icon: <FaChartLine />,
     },
   ];

@@ -307,6 +307,28 @@ export default function Earn() {
         return item.platform || item.device || (Array.isArray(item.devices) ? item.devices[0] : undefined) || '';
     };
 
+    // When user clicks Play, record the offer in My Offers immediately
+    const handleStartOfferClick = async (e, offer) => {
+        try {
+            const externalOfferId =
+              offer?.offer_id ??
+              offer?.id ??
+              offer?.offer?.offer_id ??
+              offer?.offer?.id;
+
+            if (!externalOfferId) {
+              console.warn('Missing offer_id for start');
+              return;
+            }
+
+            // Fire-and-forget; do not block opening the offer page (target="_blank")
+            https.post('/Offers/start', { offer_id: String(externalOfferId) })
+              .catch(err => console.error('start offer error', err));
+        } catch (err) {
+            console.error('Failed to start offer', err);
+        }
+    };
+
     const breadcrumbs = [
         { name: "Home", url: "/" },
         { name: "Earn", url: "/earn" }
@@ -459,7 +481,12 @@ export default function Earn() {
                                 <span className="offer-modal-rating-num">{selectedOffer.rate}</span>
                             </div>
                         </div>
-                        <Link to={(selectedOffer.click_url || selectedOffer.url) || '#'} target="_blank" className="offer-modal-play-btn">
+                        <Link
+                            to={(selectedOffer.click_url || selectedOffer.url) || '#'}
+                            target="_blank"
+                            className="offer-modal-play-btn"
+                            onClick={(e) => handleStartOfferClick(e, selectedOffer)}
+                        >
                             <h3>
                                 Play and Earn
                             </h3>

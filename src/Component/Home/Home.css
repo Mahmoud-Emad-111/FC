@@ -12,6 +12,7 @@
   width: 100%;
   gap: 20px;
   position: relative;
+ 
 }
 .primaryButtonHome {
   display: none;
@@ -72,6 +73,7 @@ width: calc(100% - 32px);
 }
 .Home .home_content .items .offerScale {
   transform: scale(1);
+
   transition: all 0.3s ease;
 }
 @media (max-width: 768px) {
@@ -102,6 +104,13 @@ width: calc(100% - 32px);
 .Home .home_content .items .home_content_item {
   transform: scale(0.8);
   transition: all 0.3s ease;
+  width: fit-content;
+
+}
+
+.Home .home_content .items .home_content_item img {
+  max-width: 134px;
+
 }
 @media (max-width: 768px) {
   .Home .home_content .items .home_content_item {

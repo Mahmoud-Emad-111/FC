@@ -28,13 +28,13 @@
 }
 .navbar .NavBar-mobile {
   position: fixed;
-  bottom: 20px;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   width: 96vw;
   max-width: 380px;
   z-index: 1200;
-  background: rgba(0, 184, 107, 0.08);
+  background: #141524;
   border-radius: 30px;
   box-shadow: 0 6px 25px 0 rgba(0, 0, 0, 0.15), 0 2px 12px 0 rgba(0, 0, 0, 0.08);
   padding: 0.15rem 0 0.25rem 0;
@@ -677,5 +677,48 @@
   100% {
     transform: translateY(0) scale(1);
     opacity: 1;
+  }
+}
+
+/* Mobile bottom navbar full-width override */
+@media (max-width: 853px) {
+  :root {
+    --mobile-nav-height: 64px;
+  }
+
+  /* Reserve space so content isn't hidden behind the fixed bottom bar */
+  body {
+    padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .navbar .NavBar-mobile {
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    bottom: 0 !important;
+    border-radius: 0 !important;
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 0px)) 0 !important;
+
+    /* Subtle top shadow and divider like the screenshot */
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .navbar .NavBar-mobile .navbar-links {
+    /* min-height: var(--mobile-nav-height); */
+    justify-content: space-around;
+  }
+
+  /* Indicator line at top of active item */
+  .navbar .NavBar-mobile .navbar-links .nav-indicator {
+    top: 0 !important;
+    height: 3px !important;
+  }
+
+  /* Ensure submenu sits above the full-width bottom bar */
+  .mobile-submenu {
+    bottom: calc(var(--mobile-nav-height) + 16px) !important;
   }
 }

@@ -34,7 +34,7 @@ export default function OfferPartners() {
             image:image8,
             title:"clickwall",
             link:'https://clickwall.net',
-            bg: 'linear-gradient(to top, rgb(10 8 227 / 43%), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient(to top, rgb(10 8 227 / 82%), rgba(17, 153, 142, 0.067))',
             iframe:<iframe 
                     style={{width: '100%', height: '100%', border: 'none'}} 
                     src={`https://clickwall.net/app/iframe/10442/${userId}`}>
@@ -45,7 +45,7 @@ export default function OfferPartners() {
           image:'https://excentiv.com/images/app-logo.svg',
           title:"Excentiv",
           link:'https://excentiv.com',
-          bg: 'linear-gradient(to top, rgb(15 195 87 / 43%), rgba(17, 153, 142, 0.0666666667))',
+          bg: 'linear-gradient(to top, rgb(15 195 87 / 82%), rgba(17, 153, 142, 0.0666666667))',
           iframe:<iframe 
                     style={{width: '100%', height: '100%', border: 'none'}} 
                     frameBorder="0" 
@@ -56,7 +56,7 @@ export default function OfferPartners() {
             image:'https://bitcotasks.com/assets2/img/logo-nobg1.png',
             title:"Bitcotasks",
             link:'https://bitcotasks.com',
-            bg: 'linear-gradient(to top, rgb(249 172 22 / 43%), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient(to top, rgb(249 172 22 / 82%), rgba(17, 153, 142, 0.067))',
             iframe:<iframe
             style={{width: '100%', height: '100%', border: 'none'}} 
             frameborder="0" src={`https://bitcotasks.com//offerwall/x0d8ss4ufq0yp1w64gh5b4ghd75f2v/${userId}`}></iframe>
@@ -75,14 +75,14 @@ export default function OfferPartners() {
             image:image2,
             title:"Pubscale",
             link:'https://wow.pubscale.com',
-            bg: 'linear-gradient(to top, rgb(36 196 185 / 43%), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient(to top, rgb(36 196 185 / 82%), rgba(17, 153, 142, 0.067))',
             iframe:<iframe id="pubscale-wow-iframe" src={`https://wow.pubscale.com?app_id=27027313&user_id=${userId}`}></iframe>
         },
         {
             image:image4,
             title:"Gleamads",
             link:'https://gleamads.com',
-            bg: 'linear-gradient(to top, rgb(17 163 180 /43% ), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient(to top, rgb(17 163 180 /82% ), rgba(17, 153, 142, 0.067))',
             iframe: <iframe
             style={{width: '100%', height: '100%', border: 'none'}} 
              src={`https://gleamads.com/offerwall/4sf3dj2wljvmapv2nat3bmgbl7wv04/${userId}`}></iframe>
@@ -94,7 +94,7 @@ export default function OfferPartners() {
       image:image10,
       title:"Notike",
       link:'https://notik.me',
-      bg: 'linear-gradient(to top, rgb(0 173 180 /43% ), rgba(17, 153, 142, 0.067))',
+      bg: 'linear-gradient(to top, rgb(0 173 180 /82% ), rgba(17, 153, 142, 0.067))',
       iframe: <iframe 
       src={`https://notik.me/coins?api_key=UFkpUui1jDH7eNccoUP0ZxNaG12KYfTK&pub_id=iivJLe&app_id=22Zjg4GEN6&user_id=${userId}`} style={{width: '100%', height: '100%', border: 'none'}}>
 
@@ -123,7 +123,7 @@ export default function OfferPartners() {
       image:image6,
       title:"Admantium",
       link:'https://www.admantum.com',
-      bg: 'linear-gradient(to top, rgb(9 115 204 / 45%), rgba(17, 153, 142, 0.0666666667))',
+      bg: 'linear-gradient(to top, rgb(9 115 204 / 82%), rgba(17, 153, 142, 0.0666666667))',
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
        frameborder="0" src={`https://www.admantum.com/offers?appid=49243&uid=${userId}`}/>
 
@@ -132,7 +132,7 @@ export default function OfferPartners() {
       image:image9,
       title:"Admantium",
       link:'https://www.admantum.com',
-      bg: 'linear-gradient(to top, rgb(9 115 204 / 45%), rgba(17, 153, 142, 0.0666666667))',
+      bg: 'linear-gradient(to top, rgb(9 115 204 / 82%), rgba(17, 153, 142, 0.0666666667))',
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
        frameborder="0" src={`https://offerwall.adspiritmedia.com/10356/${userId}`}/>
 

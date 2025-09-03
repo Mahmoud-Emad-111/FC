@@ -22,6 +22,7 @@ export default function NavBar({ toggleSignIn }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
+  const [showSignIn, setShowSignIn] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [referralLink, setReferralLink] = useState('https://dumbucks.com/ref/user123');
   const [copySuccess, setCopySuccess] = useState(false);
@@ -92,6 +93,12 @@ export default function NavBar({ toggleSignIn }) {
 
   const toggleSignUp = () => {
     setShowSignUp(!showSignUp);
+    if (menuOpen) setMenuOpen(false);
+  };
+
+  // Local Sign In modal toggle (fallback when no prop is provided)
+  const handleToggleSignIn = () => {
+    setShowSignIn(v => !v);
     if (menuOpen) setMenuOpen(false);
   };
 
@@ -217,7 +224,7 @@ export default function NavBar({ toggleSignIn }) {
                 </Link>
               ) : (
                 <>
-                  <button className="signin-btn" onClick={toggleSignIn}>
+                  <button className="signin-btn" onClick={toggleSignIn || handleToggleSignIn}>
                     <FaRegUser /> <span>sign in</span>
                   </button>
                   <button className="signup-btn" onClick={toggleSignUp}>
@@ -317,7 +324,8 @@ export default function NavBar({ toggleSignIn }) {
         </div>
       )}
       
-      {showSignUp && <SignUp toggleSignIn={toggleSignIn} toggleSignUp={toggleSignUp} />}
+      {showSignIn && <SignIn toggleSignIn={handleToggleSignIn} />}
+      {showSignUp && <SignUp toggleSignIn={handleToggleSignIn} toggleSignUp={toggleSignUp} />}
       {showFakeLead && <FakeLead />}
     </>
   )
