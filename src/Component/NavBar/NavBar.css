@@ -35,7 +35,7 @@
   max-width: 380px;
   z-index: 1200;
   background: #141524;
-  border-radius: 30px;
+  /* border-radius: 30px; */
   box-shadow: 0 6px 25px 0 rgba(0, 0, 0, 0.15), 0 2px 12px 0 rgba(0, 0, 0, 0.08);
   padding: 0.15rem 0 0.25rem 0;
   display: none;
@@ -44,14 +44,14 @@
   animation: navMobilePop 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
   -webkit-backdrop-filter: blur(30px);
           backdrop-filter: blur(30px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* border: 1px solid rgba(255, 255, 255, 0.1); */
 }
 @media (max-width: 576px) {
   .navbar .NavBar-mobile {
     width: 98vw;
     max-width: 350px;
     bottom: 15px;
-    border-radius: 25px;
+    /* border-radius: 25px; */
     padding: 0.1rem 0 0.2rem 0;
   }
 }
@@ -698,13 +698,14 @@
     width: 100% !important;
     max-width: none !important;
     bottom: 0 !important;
-    border-radius: 0 !important;
+    /* border-radius: 0 !important; */
     padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 0px)) 0 !important;
 
     /* Subtle top shadow and divider like the screenshot */
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  }
+    /* border-top: 1px solid rgba(255, 255, 255, 0.08) !important; */
+    border: none;
+  } 
 
   .navbar .NavBar-mobile .navbar-links {
     /* min-height: var(--mobile-nav-height); */
