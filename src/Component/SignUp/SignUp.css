@@ -28,7 +28,7 @@
 .SignUp .signin-container {
   width: 100%;
   max-width: 28rem;
-  background: linear-gradient(135deg, rgba(1, 214, 118, 0.4) 0%, rgba(1, 214, 118, 0) 40%);
+  background: linear-gradient(135deg, rgba(214, 1, 1, 0.4) 0%, rgba(1, 214, 118, 0) 40%);
   background-color: #141523;
   border-radius: 0.75rem;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -139,7 +139,7 @@
 }
 .SignUp .input:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 0 2px rgba(185, 16, 16, 0.5);
 }
 .SignUp .input::-moz-placeholder {
   color: #6b7280;
@@ -163,7 +163,7 @@
   justify-content: flex-end;
 }
 .SignUp .forgot-password a {
-  color: #10b981;
+  color: var(--btn-color);
   font-size: 0.875rem;
   transition: all 300ms ease;
 }
@@ -173,7 +173,7 @@
 .SignUp .signin-button {
   width: 100%;
   padding: 0.75rem;
-  background-color: #10b981;
+  background-color: var(--btn-color);
   color: #000000;
   font-weight: 600;
   border: none;
@@ -182,18 +182,18 @@
   transition: all 300ms ease;
 }
 .SignUp .signin-button:hover {
-  background-color: #059669;
+  background-color: #960505;
 }
 .SignUp .signup-link {
   text-align: center;
   color: #9ca3af;
 }
 .SignUp .signup-link a {
-  color: #10b981;
+  color: var(--btn-color);
   transition: all 300ms ease;
 }
 .SignUp .signup-link a:hover {
-  color: #059669;
+  color: #960505;
 }
 .SignUp .terms-privacy {
   text-align: center;
@@ -201,11 +201,11 @@
   color: #6b7280;
 }
 .SignUp .terms-privacy a {
-  color: #10b981;
+  color: var(--btn-color);
   transition: all 300ms ease;
 }
 .SignUp .terms-privacy a:hover {
-  color: #059669;
+  color: #960505;
 }
 
 /* Password Validation Styles */
@@ -231,7 +231,7 @@
 }
 
 .SignUp .validation-item.valid {
-  color: #10b981;
+  color: var(--btn-color);
 }
 
 .SignUp .validation-item.invalid {
@@ -244,7 +244,7 @@
 }
 
 .SignUp .validation-item.valid .validation-icon {
-  color: #10b981;
+  color: var(--btn-color);
 }
 
 .SignUp .validation-item.invalid .validation-icon {

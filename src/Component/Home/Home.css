@@ -22,7 +22,7 @@ width: calc(100% - 32px);
   padding: 0.875rem;
   border-radius: 6px;
   border: none;
-  background-color: #00e389;
+  background-color: var(--btn-color);
   color: #000;
   font-weight: 600;
   font-size: 1rem;

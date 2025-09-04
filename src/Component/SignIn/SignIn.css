@@ -29,7 +29,7 @@
 .SignIn .signin-container {
   width: 100%;
   max-width: 25rem;
-  background: linear-gradient(135deg, rgba(1, 214, 118, 0.4) 0%, rgba(1, 214, 118, 0) 40%);
+  background: linear-gradient(135deg, rgba(214, 1, 1, 0.4) 0%, rgba(1, 214, 118, 0) 40%);
   
   background-color: #141523;
   border-radius: 0.75rem;
@@ -141,7 +141,7 @@
 }
 .SignIn .input:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 0 2px rgba(185, 16, 16, 0.5);
 }
 .SignIn .input::-moz-placeholder {
   color: #6b7280;
@@ -165,21 +165,21 @@
   justify-content: flex-end;
 }
 .SignIn .forgot-password a {
-  color: #10b981;
+  color: var(--btn-color);
   font-size: 0.875rem;
   transition: all 300ms ease;
 }
 .SignIn .forgot-password .forgot-password-button {
   background: none;
   border: none;
-  color: #10b981;
+  color: var(--btn-color);
   font-size: 0.875rem;
   cursor: pointer;
   transition: all 300ms ease;
 }
 
 .SignIn .forgot-password .forgot-password-button:hover {
-  color: #059669;
+  color: var(--btn-color);
 }
 
 .SignIn .back-to-login {
@@ -190,14 +190,14 @@
 .SignIn .back-button {
   background: none;
   border: none;
-  color: #10b981;
+  color: var(--btn-color);
   font-size: 0.875rem;
   cursor: pointer;
   transition: all 300ms ease;
 }
 
 .SignIn .back-button:hover {
-  color: #059669;
+  color: #960505;
 }
 
 .SignIn .message {
@@ -236,7 +236,7 @@
 .SignIn .signin-button {
   width: 100%;
   padding: 0.75rem;
-  background-color: #10b981;
+  background-color: var(--btn-color);
   color: #000000;
   font-weight: 600;
   border: none;
@@ -245,14 +245,14 @@
   transition: all 300ms ease;
 }
 .SignIn .signin-button:hover {
-  background-color: #059669;
+  background-color: #961105;
 }
 .SignIn .signup-link {
   text-align: center;
   color: #9ca3af;
 }
 .SignIn .signup-link a {
-  color: #10b981;
+  color: var(--btn-color);
   transition: all 300ms ease;
 }
 .SignIn .signup-link a:hover {
@@ -264,7 +264,7 @@
   color: #6b7280;
 }
 .SignIn .terms-privacy a {
-  color: #10b981;
+  color: var(--btn-color);
   transition: all 300ms ease;
 }
 .SignIn .terms-privacy a:hover {
