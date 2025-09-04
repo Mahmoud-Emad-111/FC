@@ -1,4 +1,5 @@
 import axios from "axios";
+import { loadingManager } from "../utils/loadingManager";
 
 // Global modal handler
 let globalModalHandler = null;
@@ -26,6 +27,7 @@ const https = axios.create({
 // Request interceptor
 https.interceptors.request.use(
   (config) => {
+    loadingManager.show(); // Show loader on request
     const token = getTokenFromCookies();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -42,6 +44,7 @@ https.interceptors.request.use(
     return config;
   },
   (error) => {
+    loadingManager.hide(); // Hide loader on request error
     console.error('❌ Request interceptor error:', error);
     return Promise.reject(error);
   }
@@ -49,8 +52,12 @@ https.interceptors.request.use(
 
 // Response interceptor للتعامل مع 401 errors
 https.interceptors.response.use(
-  response => response,
+  response => {
+    loadingManager.hide(); // Hide loader on successful response
+    return response;
+  },
   async (error) => {
+    loadingManager.hide(); // Hide loader on response error
     console.log('HTTP Error:', error.response?.status, error.response?.data);
 
     if (error.response?.status === 403) {

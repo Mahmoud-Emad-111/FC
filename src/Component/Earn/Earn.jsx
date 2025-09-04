@@ -424,7 +424,10 @@ export default function Earn() {
                     </div>
 
                     {/* Device filters */}
+                    <div className="deviceFilte">
+
                     <DeviceFilter />
+                    </div>
 
                     {loading ? (
                         <div ref={scrollContainerRef} className="offers-scroll-container" style={{ padding: "20px 0" }}>
@@ -524,6 +527,9 @@ export default function Earn() {
             <br />
             <br />
             <Footer /> */}
+            <div className="EarnFooter">
+                <Footer />
+            </div>
         </div>
     )
 }

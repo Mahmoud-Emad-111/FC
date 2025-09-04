@@ -89,7 +89,7 @@
 
 .fakelead-amount {
   color: #fff;
-  background: #10b981;
+  background: var(--btn-color);
   border-radius: 5px;
   font-size: 0.55rem;
   font-weight: bold;
@@ -127,7 +127,7 @@
 }
 
 .fakelead-source {
-  color: #10b981;
+  color: var(--btn-color);
   font-size: 0.5rem;
   font-weight: 500;
   letter-spacing: 0.3px;
@@ -154,7 +154,7 @@
 }
 .item-info span:first-of-type{
   font-weight: bold;
-  color: #10b981;
+  color: var(--btn-color);
 }
 .item_lea:hover .information {
   height: fit-content;  

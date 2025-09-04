@@ -90,7 +90,7 @@
 }
 
 .copy-link-btn {
-  background-color: #01d676;
+  background-color: var(--btn-color);
   color: white;
 }
 

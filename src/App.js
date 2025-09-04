@@ -3,7 +3,8 @@ import './App.css';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { HelmetProvider } from 'react-helmet-async';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
+import { loadingManager } from './utils/loadingManager';
 import Home from './Component/Home/Home';
 import SignIn from './Component/SignIn/SignIn';
 import Profile from './Component/Profile/Profile';
@@ -36,18 +37,22 @@ function App() {
 }
 
 function AppContent() {
-  const [loading, setLoading] = useState(false);
+  const loading = useSyncExternalStore(loadingManager.subscribe, loadingManager.isVisible);
   const [online, setOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const location = useLocation();
 
   useEffect(() => {
-    setLoading(true);
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1500); // Show loading for 1.5 seconds
-
+    // Show loader on route change
+    loadingManager.show();
+    // Hide after a short delay to allow content to start rendering
+    const timer = setTimeout(() => loadingManager.hide(), 500); // Adjust delay as needed
     return () => clearTimeout(timer);
   }, [location.pathname]);
+
+  // Hide initial loader after the app mounts
+  useEffect(() => {
+    loadingManager.hide();
+  }, []);
 
   // Listen to network changes
   useEffect(() => {

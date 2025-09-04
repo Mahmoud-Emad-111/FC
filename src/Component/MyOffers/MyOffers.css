@@ -10,7 +10,7 @@
 .my-offers-header h1 {
   font-size: 2.5rem;
   margin-bottom: 0.5rem;
-  background: linear-gradient(90deg, #fff, #01d676);
+  background: linear-gradient(90deg, #fff, var(--btn-color), #fff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -74,8 +74,8 @@
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 .my-offers .offer-item.selected {
-  border-color: #01d676;
-  background-color: rgba(1, 214, 118, 0.1);
+  border-color: var(--btn-color);
+  background-color: rgba(214, 1, 1, 0.1);
 }
 .my-offers .offer-item-image {
   position: relative;
@@ -100,7 +100,7 @@
 }
 .my-offers .offer-item-image .progress-bar .progress {
   height: 100%;
-  background-color: #01d676;
+  background-color: var(--btn-color);
 }
 .my-offers .offer-item-details {
   flex: 1;
@@ -110,7 +110,7 @@
   margin-bottom: 0.25rem;
 }
 .my-offers .offer-item-details p {
-  color: #01d676;
+  color: var(--btn-color);
   font-weight: bold;
   font-size: 0.9rem;
 }
@@ -214,7 +214,7 @@
 .my-offers .selected-offer-section .selected-offer-info .reward-info .total-reward {
   font-size: 2rem;
   font-weight: bold;
-  color: #01d676;
+  color: var(--btn-color);
 }
 .my-offers .selected-offer-section .selected-offer-info .reward-info .reward-details {
   display: flex;
@@ -231,7 +231,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: #01d676;
+  background-color: var(--btn-color);
   color: #000;
   padding: 0.75rem 1.5rem;
   border-radius: 30px;
@@ -287,7 +287,7 @@
   background-color: rgba(255, 255, 255, 0.1);
 }
 .my-offers .rewards-list .reward-item.completed {
-  border-left: 3px solid #01d676;
+  border-left: 3px solid var(--btn-color);
 }
 @media (max-width: 576px) {
   .my-offers .rewards-list .reward-item {
@@ -296,8 +296,8 @@
   }
 }
 .my-offers .rewards-list .reward-item .reward-amount {
-  background-color: rgba(1, 214, 118, 0.2);
-  color: #01d676;
+  background-color: rgba(206, 31, 31, 0.237);
+  color: var(--btn-color);
   padding: 2px 5px;
   border-radius: 6px;
   font-weight: bold;
@@ -328,5 +328,5 @@
   }
 }
 .my-offers .rewards-list .reward-item .reward-status .check-icon {
-  color: #01d676;
+  color: var(--btn-color);
 }/*# sourceMappingURL=MyOffers.css.map */

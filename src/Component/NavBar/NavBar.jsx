@@ -18,7 +18,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { FaWhatsapp, FaFacebookF, FaTelegram, FaCopy, FaRedo } from 'react-icons/fa';
 import image from '../../Assets/image.png';
 export default function NavBar({ toggleSignIn }) {
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, user, logout, loading } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
@@ -201,7 +201,7 @@ export default function NavBar({ toggleSignIn }) {
               )}
             </div>
             <div className="btn_auth">
-              {isAuthenticated ? (
+              {loading ? null : isAuthenticated ? (
                 <Link to="/Profile" className="user-info-navbar" onClick={closeMenu}>
                   <span className="wallet-balance">${userWallet}</span>
                   <div className="user-name">

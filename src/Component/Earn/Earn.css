@@ -201,7 +201,7 @@
     /* gap: 10px; */
     padding: 0 8px;
     min-width: max-content;
-    gap: 1rem;
+    gap: 10px;
 }
 .Earn .offers .LinkOffers {
   display: flex;
@@ -209,13 +209,13 @@
   justify-content: space-between;
   margin-bottom: 1rem;
 }
-@media (max-width: 576px) {
+/* @media (max-width: 576px) {
   .Earn .offers .LinkOffers {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
   }
-}
+} */
 .Earn .offers .LinkOffers .head_offer {
   display: flex;
   align-items: center;
@@ -229,9 +229,16 @@
   .Earn .offers .LinkOffers .head_offer svg {
     font-size: 1.2rem;
   }
+  .Earn .offers .deviceFilte{
+    display: none;
+  }
+  .EarnFooter{
+    display: none;
+    
+  }
 }
 .Earn .offers .LinkOffers .head_offer h2 {
-  color: var(--text-color);
+  /* color: var(--text-color); */
   font-size: 1.2rem;
 }
 @media (max-width: 576px) {
@@ -246,7 +253,7 @@
 }
 @media (max-width: 576px) {
   .Earn .offers .LinkOffers .arrows {
-    width: 100%;
+    /* width: 100%; */
     justify-content: space-between;
   }
 }

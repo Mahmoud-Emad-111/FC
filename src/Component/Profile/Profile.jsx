@@ -272,10 +272,10 @@ export default function Profile() {
                 <div className="profile-settings-body">
                   <div className="profile-settings-info">
                     <h3>Information</h3>
-                    <div className="info-row">
+                    {/* <div className="info-row">
                       <span>Freecash ID</span>
                       <span style={{color: "#10b981", cursor: "pointer"}}>44528929</span>
-                    </div>
+                    </div> */}
                     <div className="info-row">
                       <span>Referrer</span>
                       <span>-</span>

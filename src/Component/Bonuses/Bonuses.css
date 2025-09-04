@@ -5,7 +5,7 @@
 .bonuses-page h1{
     margin:  0;
     /* font-size: 26px; */
-  }
+}
   .bonuses-page .head_text{
     display: flex;
     gap: 5px;
@@ -28,8 +28,8 @@
     justify-content: space-between;
     align-items: center;
   }
-  .bonuses-page .image  
-    .bonuses-page  img{
+  /* .bonuses-page .image   */
+    .bonuses-page .image img{
     object-fit: cover;
     height: 100%;
     width: auto;

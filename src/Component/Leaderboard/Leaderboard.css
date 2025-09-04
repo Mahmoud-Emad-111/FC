@@ -50,10 +50,10 @@
 }
 
 .lb-chip.active {
-  background: rgba(1, 214, 118, 0.15);
-  color: #01d676;
-  border-color: rgba(1, 214, 118, 0.4);
-  box-shadow: 0 4px 14px rgba(1, 214, 118, 0.18);
+  background: rgba(214, 1, 1, 0.1);
+  color: var(--btn-color);
+  border-color: rgba(214, 29, 1, 0.4);
+  box-shadow: 0 4px 14px rgba(214, 29, 1, 0.18);
 }
 
 /* Card */
@@ -127,7 +127,7 @@
 
 .points {
   font-weight: 800;
-  color: #01d676;
+  color: var(--btn-color);
 }
 
 /* Rank badge */
