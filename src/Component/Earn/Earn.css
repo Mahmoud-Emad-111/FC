@@ -443,7 +443,7 @@
 }
 .offer-modal-overlay .offer-modal .offer-modal-play-btn {
   width: 100%;
-  background: #00b86b;
+  background: var(--btn-color);
   color: black;
   font-weight: bold;
   padding: 0.8rem 0;
@@ -462,7 +462,7 @@
   }
 }
 .offer-modal-overlay .offer-modal .offer-modal-play-btn:hover {
-  background: #009e5a;
+  background: var(--btn-color-hover);
 }
 .offer-modal-overlay .offer-modal .offer-modal-play-btn h3 {
   margin: 0;
@@ -526,8 +526,8 @@
 .offer-modal-overlay .offer-modal .offer-modal-events .event-item h4 {
   padding: 4px 12px;
   border-radius: 5px;
-  background-color: rgba(0, 184, 107, 0.16);
-  color: #00c975;
+  background-color: rgba(184, 0, 0, 0.16);
+  color: var(--btn-color);
   margin: 0;
   font-size: 0.9rem;
 }

@@ -13,6 +13,7 @@ body{
 :root {
   --main-dark-color: #141524;
   --btn-color: #dc2d32;
+  --btn-color-hover: #b30f14;
   /* --btn-color: #01d676; */
   
   --text-color:#7d7d9e;

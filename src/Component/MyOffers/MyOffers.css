@@ -241,7 +241,7 @@
 }
 .my-offers .selected-offer-section .selected-offer-info .play-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(1, 214, 118, 0.4);
+  box-shadow: 0 4px 12px rgba(214, 1, 1, 0.4);
 }
 .my-offers .rewards-list {
   padding: 1.5rem;

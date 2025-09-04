@@ -161,26 +161,26 @@ export default function FakeLead() {
   }, [LEAD_COUNT]);
 
   return (
-    <div className="FakeLead" ref={containerRef}>
-      <div className={`fakelead-list slider-move-left${animate ? ' animate' : ''}`}>
+    <div className="LiveLead" ref={containerRef}>
+      <div className={`livelead-list slider-move-left${animate ? ' animate' : ''}`}>
         {leads.map((lead, idx) => (
           <div className="item_lea" key={idx}>
 
-            <div className="fakelead-item" >
+            <div className="livelead-item" >
               {/* الصورة على الشمال */}
-              <div className="fakelead-img" style={{ background: lead.color }}>
-                <div className="fakelead-avatar" style={{ color: '#fff', background: lead.avatarBg }}>
+              <div className="livelead-img" style={{ background: lead.color }}>
+                <div className="livelead-avatar" style={{ color: '#fff', background: lead.avatarBg }}>
                   {lead.name && lead.name.length > 0 ? lead.name[0] : "?"}
                 </div>
                 
               </div>
               {/* الاسم والمصدر */}
-              <div className="fakelead-info">
-                <div className="fakelead-name">{lead.name}</div>
-                <div className="fakelead-source">{lead?.info?.wall}</div>
+              <div className="livelead-info">
+                <div className="livelead-name">{lead.name}</div>
+                <div className="livelead-source">{lead?.info?.wall}</div>
               </div>
               {/* السعر على اليمين */}
-              <div className="fakelead-amount">
+              <div className="livelead-amount">
                 ${lead?.info?.amount ?? '-'}
               </div>
             </div>
