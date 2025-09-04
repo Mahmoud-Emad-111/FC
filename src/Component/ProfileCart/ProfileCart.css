@@ -8,11 +8,11 @@
 }
 .stat-item .stat-icon {
   font-size: 50px;
-  color: #01d676;
+  color: var(--btn-color);
   margin-bottom: 10px;
 }
 .stat-item .stat-icon svg {
-  background-color: rgba(1, 214, 118, 0.2470588235);
+  background-color: rgba(214, 1, 1, 0.16);
   border-radius: 10px;
   padding: 10px;
 }

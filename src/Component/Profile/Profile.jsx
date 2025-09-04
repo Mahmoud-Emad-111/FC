@@ -252,7 +252,7 @@ export default function Profile() {
                     width: 80,
                     height: 80,
                     borderRadius: "50%",
-                    background: "#4CAF50",
+                    background: "#dc2d32",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -305,7 +305,7 @@ export default function Profile() {
                     </div>
                     <div className="option-row">
                       <span>Email  </span>
-                      <span style={{color: "#10b981"}}>   {profile?.email}</span>
+                      <span style={{color: "#ef4444"}}>   {profile?.email}</span>
                     </div>
                     {/* زرار تسجيل الخروج */}
                     <div className="option-row" style={{justifyContent: "center", marginTop: "18px"}}>
@@ -353,7 +353,7 @@ export default function Profile() {
                     width: 100,
                     height: 100,
                     borderRadius: "50%",
-                    background: "#4CAF50",
+                    background: "#dc2d32",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",

@@ -11,7 +11,7 @@
   height: 100px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid #01d676;
+  border: 3px solid var(--btn-color);
 }
 .profile-page .avatar img {
   width: 100%;
@@ -22,7 +22,7 @@
 .profile-page .avatar-fallback {
   width: 100%;
   height: 100%;
-  background: var(--btn-color, #10b981);
+  background: var(--btn-color, #b91010);
   color: white;
   display: flex;
   align-items: center;
@@ -90,7 +90,7 @@
   height: 100px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid #01d676;
+  border: 3px solid #d60801;
 }
 .profile-page .top-section .user-card .user-info .avatar img {
   width: 100%;
@@ -101,7 +101,7 @@
 .profile-page .top-section .user-card .user-info .avatar-fallback {
   width: 100%;
   height: 100%;
-  background: var(--btn-color, #10b981);
+  background: var(--btn-color, (--btn-color));
   color: white;
   display: flex;
   align-items: center;
@@ -143,7 +143,7 @@
 }
 .profile-page .top-section .user-card .user-info .user-details .level-info .progress-bar .progress {
   height: 100%;
-  background-color: #01d676;
+  background-color: (--btn-color);
   border-radius: 4px;
 }
 .profile-page .top-section .stats-card {
@@ -187,13 +187,13 @@
   left: 0;
   width: 0;
   height: 3px;
-  background-color: #01d676;
+  background-color: var(--btn-color);
   transition: width 0.3s;
 }
 .profile-page .tabs-section .tabs button.active {
-  color: #01d676;
+  color: var(--btn-color);
   font-weight: 600;
-  background-color: rgba(1, 214, 118, 0.1058823529);
+  background-color: rgba(214, 1, 1, 0.106);
   border-radius: 10px 10px 0 0;
 }
 .profile-page .tabs-section .tabs button.active:after {
@@ -230,7 +230,7 @@
   font-size: 16px;
 }
 .profile-page .tabs-section .tab-content .no-offers .start-earning-btn {
-  background-color: #01d676;
+  background-color: var(--btn-color);
   color: #000;
   border: none;
   border-radius: 30px;
@@ -331,7 +331,7 @@
   transition: color 0.18s;
 }
 .profile-page .close-modal-btn:hover {
-  color: #10b981;
+  color: var(--btn-color);
 }
 .profile-page .profile-settings-header {
   display: flex;
@@ -363,7 +363,7 @@
   margin-top: 0;
   margin-bottom: 12px;
   font-size: 1.1rem;
-  color: #10b981;
+  color: var(--btn-color);
 }
 .profile-page .info-row, .profile-page .option-row {
   display: flex;
@@ -398,7 +398,7 @@
   padding: 0px !important;
 }
 .profile-page .switch input:checked + .slider {
-  background: #10b981;
+  background: var(--btn-color);
 }
 .profile-page .slider:before {
   position: absolute;
@@ -431,7 +431,7 @@
   height: 40px;
   border: 4px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
-  border-top-color: #01d676;
+  border-top-color: var(--btn-color);
   animation: spin 1s ease-in-out infinite;
   margin-bottom: 1rem;
 }
@@ -457,7 +457,7 @@
   margin: 0;
 }
 .withdrawals-content .cashout-dashboard .cashout-header .new-cashout-btn {
-  background-color: #01d676;
+  background-color: var(--btn-color);
   color: #000;
   border: none;
   border-radius: 8px;
@@ -496,7 +496,7 @@
   color: #7d7d9e;
 }
 .withdrawals-content .cashout-dashboard .cashout-balance-card .balance-icon {
-  background-color: rgba(1, 214, 118, 0.15);
+  background-color: rgba(214, 1, 1, 0.15);
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -506,7 +506,7 @@
 }
 .withdrawals-content .cashout-dashboard .cashout-balance-card .balance-icon svg {
   font-size: 1.8rem;
-  color: #01d676;
+  color: var(--btn-color);
 }
 .withdrawals-content .cashout-dashboard .cashout-stats-grid {
   display: grid;
@@ -546,7 +546,7 @@
   background-color: #3b82f6;
 }
 .withdrawals-content .cashout-dashboard .cashout-stats-grid .stat-card .stat-icon.approved-icon {
-  background-color: #10b981;
+  background-color: var(--btn-color);
 }
 .withdrawals-content .cashout-dashboard .cashout-stats-grid .stat-card .stat-details {
   margin-bottom: 0.8rem;
@@ -617,7 +617,7 @@
   max-width: 400px;
 }
 .withdrawals-content .no-cashout-data .start-cashout-btn {
-  background-color: #01d676;
+  background-color: var(--btn-color);
   color: #000;
   border: none;
   border-radius: 30px;
@@ -751,7 +751,7 @@
   gap: 0.4rem;
 }
 .in-progress-content .offers-table-container .offers-table .steps-cell .completed-steps .step-badge {
-  background-color: rgba(1, 214, 118, 0.15);
+  background-color: rgba(214, 19, 1, 0.15);
   color: var(--btn-color);
   font-size: 0.75rem;
   padding: 0.3rem 0.6rem;

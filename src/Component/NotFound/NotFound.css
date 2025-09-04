@@ -147,7 +147,7 @@
 
 .home-btn:hover {
   color: white;
-  background: #00b359;
+  background: var(--btn-color);
 }
 
 .offers-btn:hover {
@@ -166,7 +166,7 @@
   border-radius: 20px;
   padding: 40px;
   margin-top: 40px;
-  border: 1px solid rgba(1, 214, 118, 0.2);
+  border: 1px solid rgba(214, 1, 1, 0.178);
 }
 
 .helpful-links h3 {
@@ -188,7 +188,7 @@
   background: var(--main-dark-color);
   border-radius: 10px;
   transition: all 0.3s ease;
-  border: 1px solid rgba(1, 214, 118, 0.2);
+  border: 1px solid rgba(214, 1, 1, 0.2);
   text-align: center;
 }
 
@@ -203,9 +203,9 @@
 .help-section {
   margin-top: 40px;
   padding: 30px;
-  background: rgba(1, 214, 118, 0.1);
+  background: rgba(214, 1, 1, 0.1);
   border-radius: 15px;
-  border: 1px solid rgba(1, 214, 118, 0.3);
+  border: 1px solid rgba(214, 1, 1, 0.3);
 }
 
 .help-section svg {
@@ -228,7 +228,7 @@
 }
 
 .contact-link:hover {
-  color: #00b359;
+  color: var(--btn-color);
   text-decoration: underline;
 }
 
