@@ -1,7 +1,8 @@
 .live-dashboard {
-  padding: 40px 0;
+  padding-top: 40px ;
   background-color: var(--main-dark-color);
   min-height: 100vh;
+  
 }
 .live-dashboard .dashboard-title {
   font-size: 28px;

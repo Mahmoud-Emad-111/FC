@@ -10,14 +10,14 @@ export default function AboutSlider() {
     const data = [
         {
             title:'DumBucks.Com for the W!',
-            text:'Honestly so thankful for sites like this! I have a full time job and it’s still hard to make ends meet. The extra $700 odd dollars I have earned on DumBucks.com has literally helped me pay bills! Thought it was fake/scam at first then got my first cash out to',
+            text:'Honestly so thankful for sites like this! I have a full time job and it’s still hard to make ends meet. The extra $700 odd dollars I have earned on DumBucks.com has literally helped me pay bills! ',
             user:'BOnTheKeyZ',
             stars: 5,
             timeAgo: '3 years ago'
         },
         {
-            title:'The best there is, the best there was, and the best there',
-            text:'DumBucks.com is the best crypto/rewards earning site on the planet. There is absolutely no comparison. I\'ve tried them all and never went anywhere else since. I\'ve earned over 1500 dollars in about six months or so. That\'s all I have to say about that.',
+            title:'The best there is, the best there was.',
+            text:'DumBucks.com is the best crypto/rewards earning site on the planet. There is absolutely no comparison. I\'ve tried them all and never went anywhere else since. I\'ve earned over 1500 dollars in about six months or so.',
             user:'Tyler Henson',
             stars: 5,
             timeAgo: '3 years ago'

@@ -769,7 +769,7 @@
   display:flex;
   align-items:center;
   gap:8px;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 35%, rgba(229, 9, 20, 0.12) 100%);
+  /* background: linear-gradient(0deg, rgba(0, 0, 0, 0) 35%, rgba(229, 9, 20, 0.12) 100%); */
     color:#fff;
   border:none;
   padding:6px 12px;
@@ -777,12 +777,16 @@
   font-weight:700;
   /* box-shadow: var(--shadow); */
   cursor:pointer;
+  width: 104px;
+  border: 1px solid #ffffff1c !important;
+
 }
 .mobile-balance .refresh-icon img{ 
   display:flex;
   align-items:center;
   font-size:14px;
   width: 20px;
+  /* background-color: red; */
 }
 
 /* bell */
@@ -797,9 +801,21 @@
   align-items:center;
   justify-content:center;
   cursor:pointer;
+  font-size: 20px;
 }
 
 /* hide desktop-specific nav parts on mobile if they exist */
-@media (max-width: 853px){
+/* @media (max-width: 853px){
   .navbar-container:not(.navbar-mobile) { display:none; }
+} */
+
+/* When user is authenticated and viewport is small, hide the desktop main nav and show the top mobile bar */
+@media (max-width: 800px) {
+  .navbar-container.main_navBar.hidden-on-small {
+    display: none !important;
+  }
+
+  .navbar-container.navbar-mobile {
+    display: flex !important;
+  }
 }

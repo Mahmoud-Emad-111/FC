@@ -54,3 +54,18 @@
     font-size:22px ;
   }
 }
+.hero .typeP{
+  position: relative;
+  margin-left: 20px;
+}
+.hero .typeP::after{
+  content: "";
+  position: absolute;
+  left: -15px;
+  width: 10px;
+  height: 10px;
+  background-color: var(--btn-color);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}

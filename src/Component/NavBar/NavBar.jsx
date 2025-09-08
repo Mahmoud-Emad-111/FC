@@ -29,6 +29,7 @@ export default function NavBar({ toggleSignIn }) {
   const [referralLink, setReferralLink] = useState('https://dumbucks.com/ref/user123');
   const [copySuccess, setCopySuccess] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 853);
+  const [isSmall, setIsSmall] = useState(window.innerWidth < 800);
   const [mobileRewardsOpen, setMobileRewardsOpen] = useState(false);
 
   // For mobile nav indicator
@@ -43,6 +44,7 @@ export default function NavBar({ toggleSignIn }) {
     // إضافة مراقبة لتغيير حجم الشاشة
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 853);
+      setIsSmall(window.innerWidth < 800);
       if (window.innerWidth > 853) {
         setMenuOpen(false);
         setMobileRewardsOpen(false);
@@ -133,16 +135,16 @@ export default function NavBar({ toggleSignIn }) {
   // تحقق من حالة btn-Fake-Lead في localStorage
   const showFakeLead = localStorage.getItem('btn-Live-Lead') == 'false' ? false : true;
 
-  // Mobile topbar component (rendered inside main return so it stays in place)
-  const MobileTopBar = isMobile ? (
+  // Mobile topbar component (rendered only if authenticated)
+  const MobileTopBar = isSmall && isAuthenticated ? (
     <div className="navbar-container navbar-mobile">
       <div className="navbar-mobile-left">
         <div className="mobile-avatar">
-          {userImage ? <img src={userImage} alt="avatar" /> : <Link to='/profile'>{(userName ? userName[0].toUpperCase() : 'M') }</Link>}
+          {userImage ? <img src={userImage} alt="avatar" /> : <Link to="/profile">{(userName ? userName[0].toUpperCase() : 'M')}</Link>}
         </div>
       </div>
       <div className="navbar-mobile-center">
-        <button className="mobile-balance">
+        <button className="mobile-balance cart_dark_model">
           <span className="refresh-icon"><img src={icon} alt="" /></span>
           <span className="balance-value">${parseFloat(userWallet || 0).toFixed(2)}</span>
         </button>
@@ -153,6 +155,7 @@ export default function NavBar({ toggleSignIn }) {
     </div>
   ) : null;
 
+  // داخل الـ return الرئيسي
   return (
     <>
       {MobileTopBar}
@@ -182,7 +185,7 @@ export default function NavBar({ toggleSignIn }) {
           </div>
         )}
   
-        <div className="navbar-container">
+    <div className={`navbar-container main_navBar ${isAuthenticated && isSmall ? 'hidden-on-small' : ''}`}>
           <div className="navbar-logo">
             <Link to='/' className="navbar-brand">
               <img src={image} alt="DumBucks Logo" className="navbar-logo-img" /> 

@@ -24,6 +24,7 @@ import SignIn from '../SignIn/SignIn';
 import Trustpilot from '../Trustpilot/Trustpilot';
 import AboutSlider from '../AboutSlider/AboutSlider';
 import AskedHome from '../AskedHome/AskedHome';
+import HomeVideo from '../HomeVideo/HomeVideo';
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
@@ -284,12 +285,30 @@ export default function Home() {
                 <AboutSlider/>
                 <br />
                 <br />
+                <br />
                 <AskedHome />
                 <div className="container">
                 <Live/>
                 <br />
                 <br />
-
+                <div style={{ marginTop: 36 }} className='sec_video'>
+              <HomeVideo />
+              <button
+                type="button"
+                className='videoButtonHome'
+                onClick={toggleSignIn}
+              >
+                Start earning now
+              </button>
+                <br />
+               <br />
+            </div>
+             
+               <br />
+               <br />
+               <br />
+               <br />
+                <br />
                 </div>
                 <Footer/>
 

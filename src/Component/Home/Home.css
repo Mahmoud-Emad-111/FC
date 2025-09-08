@@ -31,7 +31,27 @@ width: calc(100% - 32px);
   cursor: pointer;
   transition: background-color 0.2s;
   box-shadow: 0 8px 24px -10px var(--tw-shadow-color, rgba(229,9,20,0.6));
+
 }
+.videoButtonHome{
+  padding: 0.875rem;
+  border-radius: 6px;
+  border: none;
+  background-color: var(--btn-color);
+  color: #000;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  z-index: 6446;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  box-shadow: 0 8px 24px -10px var(--tw-shadow-color, rgba(229,9,20,0.6));
+  margin: 20px 0px;
+}
+.sec_video{
+  text-align: center;
+}
+
 
 @media (max-width: 700px) {
   .primaryButtonHome {
