@@ -17,6 +17,8 @@ import https from '../https';
 import { useAuth } from '../../contexts/AuthContext';
 import { FaWhatsapp, FaFacebookF, FaTelegram, FaCopy, FaRedo } from 'react-icons/fa';
 import image from '../../Assets/image.png';
+import { FaBell, FaSyncAlt } from 'react-icons/fa';
+import icon from '../../Assets/icon.png';
 export default function NavBar({ toggleSignIn }) {
   const { isAuthenticated, user, logout, loading } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -131,8 +133,29 @@ export default function NavBar({ toggleSignIn }) {
   // تحقق من حالة btn-Fake-Lead في localStorage
   const showFakeLead = localStorage.getItem('btn-Live-Lead') == 'false' ? false : true;
 
+  // Mobile topbar component (rendered inside main return so it stays in place)
+  const MobileTopBar = isMobile ? (
+    <div className="navbar-container navbar-mobile">
+      <div className="navbar-mobile-left">
+        <div className="mobile-avatar">
+          {userImage ? <img src={userImage} alt="avatar" /> : <Link to='/profile'>{(userName ? userName[0].toUpperCase() : 'M') }</Link>}
+        </div>
+      </div>
+      <div className="navbar-mobile-center">
+        <button className="mobile-balance">
+          <span className="refresh-icon"><img src={icon} alt="" /></span>
+          <span className="balance-value">${parseFloat(userWallet || 0).toFixed(2)}</span>
+        </button>
+      </div>
+      <div className="navbar-mobile-right">
+        <button className="mobile-bell" aria-label="Notifications"><FaBell /></button>
+      </div>
+    </div>
+  ) : null;
+
   return (
     <>
+      {MobileTopBar}
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         {isAuthenticated && (
           <div className="NavBar-mobile">
@@ -158,12 +181,12 @@ export default function NavBar({ toggleSignIn }) {
             </div>
           </div>
         )}
-
+  
         <div className="navbar-container">
           <div className="navbar-logo">
             <Link to='/' className="navbar-brand">
               <img src={image} alt="DumBucks Logo" className="navbar-logo-img" /> 
-              <h1 className="navbar-logo-text"><span>um</span>Bucks</h1>
+              <h1 className="navbar-logo-text"><span>um</span>bucks</h1>
             </Link>
             <button className="menu-toggle" onClick={toggleMenu}>
               {menuOpen ? <FaTimes /> : <FaBars />}
@@ -192,10 +215,10 @@ export default function NavBar({ toggleSignIn }) {
                   <button to="/leaderboard" onClick={closeMenu}>
                     <FaGift /> <span>Rewards</span><IoIosArrowDown />
                   </button>
-                  <div className='linkMenue-content'>
+                  <div className='linkMenue-content cart_dark'>
                     <Link to="/bonuses" onClick={closeMenu}><TbFileInvoice /> <span>Quests</span></Link>
                     <Link to="/leaderboard" onClick={closeMenu}><FaTrophy /> <span>Leaderboard</span></Link>
-                    <Link to="#" onClick={handleInviteFriends}><IoMdPersonAdd /> <span>Invite friends</span></Link>
+                    {/* <Link to="#" onClick={handleInviteFriends}><IoMdPersonAdd /> <span>Invite friends</span></Link> */}
                   </div>
                 </div>
               )}
@@ -241,10 +264,10 @@ export default function NavBar({ toggleSignIn }) {
       {isMobile && mobileRewardsOpen && (
         <div className="mobile-submenu-overlay" onClick={closeMobileRewardsMenu}>
           <div className="mobile-submenu" onClick={e => e.stopPropagation()}>
-            <div className='linkMenue-content'>
+            <div className='linkMenue-content cart_dark'>
               <Link to="/bonuses" onClick={closeMobileRewardsMenu}><TbFileInvoice /> <span>Quests</span></Link>
               <Link to="/leaderboard" onClick={closeMobileRewardsMenu}><FaTrophy /> <span>Leaderboard</span></Link>
-              <Link to="#" onClick={(e) => { closeMobileRewardsMenu(); handleInviteFriends(e); }}><IoMdPersonAdd /> <span>Invite friends</span></Link>
+              {/* <Link to="#" onClick={(e) => { closeMobileRewardsMenu(); handleInviteFriends(e); }}><IoMdPersonAdd /> <span>Invite friends</span></Link> */}
             </div>
           </div>
         </div>

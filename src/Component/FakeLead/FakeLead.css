@@ -29,7 +29,7 @@
   }
 }
 .livelead-item {
-  background: #23243a;
+  background: var(--main-dark-cart);
   border-radius: 10px;
   padding: 1px 10px;
   display: flex;
@@ -38,7 +38,7 @@
   /* justify-content: space-between; */
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   transition: transform 0.28s cubic-bezier(0.68, -0.55, 0.27, 1.55), box-shadow 0.18s;
-  border: 1px solid #23243a;
+  border: 1px solid #ffffff1c;
   position: relative;
   opacity: 0.98;
   height: 32px;
@@ -89,7 +89,7 @@
 
 .livelead-amount {
   color: #fff;
-  background: var(--btn-color);
+  background: var(--main-dark-cart);
   border-radius: 5px;
   font-size: 0.55rem;
   font-weight: bold;
@@ -136,7 +136,7 @@
 .information{
   opacity: 0;
   margin-top: 5px;
-  background: #23243a;
+  background: var(--main-dark-cart);
  border-radius: 10px;
   padding: 1px 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);

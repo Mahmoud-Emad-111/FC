@@ -1,7 +1,7 @@
 import logo from './logo.svg';
 import './App.css';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { AuthProvider } from './contexts/AuthContext';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { HelmetProvider } from 'react-helmet-async';
 import { useState, useEffect, useSyncExternalStore } from 'react';
 import { loadingManager } from './utils/loadingManager';
@@ -24,6 +24,15 @@ import NotFound from './Component/NotFound/NotFound';
 import Loading from './Component/Loading/Loading';
 import Leaderboard from './Component/Leaderboard/Leaderboard';
 
+function HomeWrapper() {
+  const { isAuthenticated } = useAuth();
+
+  if (isAuthenticated) {
+    return <Navigate to="/Earn" replace />;
+  }
+
+  return <Home />;
+}
 function App() {
   return (
     <HelmetProvider>
@@ -83,7 +92,7 @@ function AppContent() {
         </div>
       )}
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomeWrapper />} />
         <Route path="/signup" element={<SignIn />} />
         <Route path="/signin" element={<SignIn />} />
         <Route path="/Profile" element={<Profile />} />

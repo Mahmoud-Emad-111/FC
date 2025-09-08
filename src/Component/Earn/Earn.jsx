@@ -347,7 +347,7 @@ export default function Earn() {
                     padding: '6px 10px',
                     borderRadius: 16,
                     border: '1px solid #444',
-                    background: selectedDevice === 'all' ? '#3b3b5b' : 'transparent',
+                    background: selectedDevice === 'all' ? '#151515' : 'transparent',
                     color: '#fff',
                     cursor: 'pointer'
                 }}
@@ -358,7 +358,7 @@ export default function Earn() {
                     padding: '6px 10px',
                     borderRadius: 16,
                     border: '1px solid #444',
-                    background: selectedDevice === 'PC' ? '#3b3b5b' : 'transparent',
+                    background: selectedDevice === 'PC' ? '#151515' : 'transparent',
                     color: '#fff',
                     cursor: 'pointer',
                     display: 'flex',
@@ -372,7 +372,7 @@ export default function Earn() {
                     padding: '6px 10px',
                     borderRadius: 16,
                     border: '1px solid #444',
-                    background: selectedDevice === 'Android' ? '#3b3b5b' : 'transparent',
+                    background: selectedDevice === 'Android' ? '#151515' : 'transparent',
                     color: '#fff',
                     cursor: 'pointer',
                     display: 'flex',
@@ -386,7 +386,7 @@ export default function Earn() {
                     padding: '6px 10px',
                     borderRadius: 16,
                     border: '1px solid #444',
-                    background: selectedDevice === 'iOS' ? '#3b3b5b' : 'transparent',
+                    background: selectedDevice === 'iOS' ? '#151515' : 'transparent',
                     color: '#fff',
                     cursor: 'pointer',
                     display: 'flex',
@@ -412,11 +412,16 @@ export default function Earn() {
             />
             <NavBar />
             <div className="container">
-                <div className="offers">
+                <div className="deviceFilte">
+
+                    <DeviceFilter />
+                    </div>
+                <div className="offers cart_dark">
+                    
                     <div className="LinkOffers">
                         <div className="head_offer">
                             <FaFire />
-                            <h2>gaming offers</h2>
+                            <h2>featured offers</h2>
                         </div>
                         <div className="arrows">
                             <Link to='/offers'>view All</Link>
@@ -424,10 +429,7 @@ export default function Earn() {
                     </div>
 
                     {/* Device filters */}
-                    <div className="deviceFilte">
-
-                    <DeviceFilter />
-                    </div>
+                    
 
                     {loading ? (
                         <div ref={scrollContainerRef} className="offers-scroll-container" style={{ padding: "20px 0" }}>
@@ -465,7 +467,7 @@ export default function Earn() {
             {/* Modal */}
             {selectedOffer && (
                 <div className="offer-modal-overlay">
-                    <div className="offer-modal">
+                    <div className="offer-modal cart_dark">
                         <div className="head-model">
                             <h2 className="offer-modal-title">{selectedOffer.name || selectedOffer.name}</h2>
                             <button className="offer-modal-close" onClick={() => setSelectedOffer(null)} aria-label="Close">
@@ -494,7 +496,7 @@ export default function Earn() {
                                 Play and Earn
                             </h3>
                         </Link>
-                        <div className="offer-modal-text">
+                        <div className="offer-modal-text ">
                             <h4>description:</h4>
                             <div
                                 dangerouslySetInnerHTML={{
@@ -507,7 +509,7 @@ export default function Earn() {
                         {selectedOffer.events && selectedOffer.events.length > 0 && (
                             <div className="offer-modal-events">
                                 {selectedOffer.events.map((event) => (
-                                    <div key={event.id} className="event-item">
+                                    <div key={event.id} className="event-item cart_dark_model">
                                         <h4>${event.payout}</h4>
                                         <p>{event.name}</p>
                                     </div>

@@ -219,7 +219,7 @@ export default function OfferPartners() {
       <div className="headIcon">
         <div className="text">
             <MdGames />
-            <h2>offer partner</h2>
+            <h2>offer partners</h2>
         </div>
       <div className="arrows">
           <button
@@ -309,9 +309,14 @@ export default function OfferPartners() {
                 }}
               >
                 <img src={item.image} alt={item.title} />
+                <div className="partner_title">
+
                 <p>{item.title}</p>
                 <div className="rate">
                   <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                </div>
+
+                <div class="glow-line"></div>
                 </div>
               </a>
             </div>

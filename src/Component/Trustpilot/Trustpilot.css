@@ -1,0 +1,33 @@
+.trustpilot-widget {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2rem;
+}
+
+.trustpilot-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 18px;
+  color: white;
+  font-weight: 600;
+}
+
+.trustpilot-header svg {
+  color: var(--btn-color);
+    font-size: 25px;
+
+}
+
+.trustpilot-stars {
+  display: flex;
+  gap: 5px;
+}
+.trustpilot-stars svg{
+    color: white;
+    padding: 1px;
+    font-size: 22px;
+    background-color:var(--btn-color);
+
+}

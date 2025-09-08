@@ -20,7 +20,8 @@
 }
 .Cashout .Payment-methods {
   background: rgba(33, 34, 54, 0.69);
-  margin-top: 2rem;
+  margin: 2rem 0px;
+  
 }
 .Cashout .Payment-methods P {
   color: var(--text-color);
@@ -70,7 +71,7 @@
   animation: fadeIn 0.2s ease-in-out;
 }
 .Cashout .payment-modal {
-  background: var(--main-dark-color);
+  background: var(--main-dark-cart);
   border-radius: 10px;
   width: 90%;
   max-width: 500px;

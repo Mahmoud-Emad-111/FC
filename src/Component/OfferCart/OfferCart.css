@@ -39,7 +39,7 @@
 .cart .image img {
   display: flex;
   align-items: center;
-  background-color: #2f314e;
+  background-color: #101010;
 }
 .cart .image .StartOffer {
   position: absolute;

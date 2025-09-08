@@ -52,6 +52,23 @@
     text-align: center;
   }
 }
+.About .AboutText.fixed {
+  position: fixed;
+  width: 353px;
+  top: 0;
+  transform: translateY(18%);
+  z-index: 10;
+}
+
+/* التأكد من أن التأثير لا يعمل على الشاشات الصغيرة */
+@media (max-width: 992px) {
+  .About .AboutText.fixed {
+    position: static !important;
+    width: auto !important;
+    transform: none !important;
+    z-index: auto !important;
+  }
+}
 .About .AboutText h1 {
   line-height: 1.4;
   color: #646464;
@@ -96,6 +113,7 @@
   line-height: 36px;
   margin-top: 64px;
   margin-bottom: 33px;
+  box-shadow: var(--shadow);
 }
 @media (max-width: 992px) {
   .About .AboutText button {

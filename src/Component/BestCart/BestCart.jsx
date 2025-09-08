@@ -57,7 +57,7 @@ export default function BestCart() {
       </div>
       <div className="top">
         {cartItems.map((item, index) => (
-          <div className="BestItem" key={index}>
+          <div className="BestItem cart_dark" key={index}>
             <h2>{item.title}</h2>
             <p>{item.description}</p>
             <p>{item.earnText}</p>

@@ -1,0 +1,232 @@
+.AboutSlider {
+    /* background-color: #1A1A2E; */
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+.AboutSlider h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+        color: #e50914;
+    filter: drop-shadow(2px 4px 10px #e5091499);
+}
+
+.slider-item {
+    background-color: #2A2A4A;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+    min-width: 300px;
+    margin-right: 10px;
+}
+
+.stars {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+.AboutSlider .stars svg{
+    background-color: var(--btn-color);
+    margin: 0px 2px;
+
+}
+
+.review-text {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.user {
+    font-weight: bold;
+}
+
+.time-ago {
+    color: #999;
+}
+
+.trustpilot-link {
+    color: var(--btn-color);
+    text-decoration: none;
+}
+
+.start-earning-button {
+    background-color: var(--btn-color);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* Styles for react-slick dots */
+.slick-dots {
+    bottom: -45px; /* Adjust position as needed */
+}
+
+.slick-dots li button:before {
+    font-size: 12px; /* Adjust dot size */
+    color: #999; /* Inactive dot color */
+    opacity: 0.7;
+}
+
+.slick-dots li.slick-active button:before {
+    color: var(--btn-color); /* Active dot color */
+    opacity: 1;
+}
+
+/* Custom arrow styles */
+.slick-prev,
+.slick-next {
+    width: 35px;
+    height: 35px;
+    border-radius: 5px;
+ background-color: var(--main-dark-cart) !important;
+  border: 1px solid #ffffff1c;
+    color: white;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+     top: 100%;
+    bottom: 0;
+    display: flex !important;
+}
+
+.slick-prev {
+    left: 40%;
+}
+
+.slick-next {
+    right: 40%;
+}
+
+.slick-prev:before,
+.slick-next:before {
+    font-family: 'Arial';
+    font-size: 25px;
+    line-height: 1;
+    opacity: 1;
+    color: var(--btn-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.slick-prev:before {
+    content: '<'; /* Unicode character for left arrow */
+}
+
+.slick-next:before {
+    content: '>'; /* Unicode character for right arrow */
+}
+
+.slick-dots {
+    bottom: -45px; /* Adjust position as needed */
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+.slick-slider {
+    position: relative;
+}
+
+.slick-list {
+    margin: 0 -40px; /* Corrected margin value */
+}
+
+.slick-dots {
+    bottom: -45px; /* Adjust position as needed */
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width: 100%;
+    padding: 0 40px; /* Added padding to make space for arrows */
+}
+
+/* .slick-prev {
+    left: 0px;
+}
+
+.slick-next {
+    right: 0px;
+} */
+
+.slider-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    scroll-behavior: smooth; /* Added scroll-behavior for smooth scrolling */
+    justify-content: center; /* Center the slider items */
+}
+
+.slider-item {
+    /* flex: 0 0 80%; */
+    background-color: #1d1e30;
+    border-radius: 10px;
+    padding: 20px;
+    margin-right: 10px;
+    scroll-snap-align: center; /* Center the items when snapped */
+    text-align: left;
+    min-width: 300px; /* Added min-width to prevent content collapse */
+   
+
+   
+    flex-shrink: 0;
+    padding: 24px 16px;
+    border-radius: 15px;
+    height: 264px;
+    /* max-width: 90dvw;                                                                         */
+    margin: 0 80px;
+}
+
+@media (max-width: 768px) {
+    .slider-item {
+        margin: 0 20px;
+        min-width: 250px;
+    }
+
+    .slick-prev {
+        left: 10%;
+    }
+
+    .slick-next {
+        right: 10%;
+    }
+    .AboutSlider .slider-item p {
+ 
+    margin-bottom: 17px;
+ 
+}
+}
+
+.slider-item p {
+    font-size: 12px;
+    margin-bottom: 25px;
+    color: #a9a9ca;
+}
+.AboutSlider .slick-slide{
+    margin: 0 10px;
+}
+.AboutSlider .slick-slider{
+    height: 320px;
+}
+.AboutSlider .slick-dots{
+    bottom: -12px;
+}
+.AboutSlider .slick-next {
+   
+}

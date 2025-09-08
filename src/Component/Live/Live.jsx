@@ -340,11 +340,11 @@ export default function Live() {
   return (
     <div className="live-dashboard">
       <div className="container">
-        <h2 className="dashboard-title">Live Cashout Dashboard</h2>
+        <h2 className="dashboard-title head_text">Live Cashout Dashboard</h2>
         
         <div className="dashboard-content">
           {/* Left Section - Monthly Cashout Summary */}
-          <div className="monthly-cashout-card">
+          <div className="monthly-cashout-card cart_dark">
             <div className="card-background">
               <div className="floating-coin coin-1"></div>
               <div className="floating-coin coin-2"></div>
@@ -373,7 +373,7 @@ export default function Live() {
           </div>
           
           {/* Right Section - Live Cashouts */}
-          <div className="live-cashouts-card">
+          <div className="live-cashouts-card cart_dark">
             <div className="card-header">
               <h3 className="card-title">
                 <span className="live-indicator"></span>

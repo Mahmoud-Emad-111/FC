@@ -234,7 +234,7 @@ export default function Profile() {
         {/* Settings Modal */}
         {showSettings && (
           <div className="profile-settings-modal-overlay" onClick={() => setShowSettings(false)}>
-            <div className="profile-settings-modal" onClick={e => e.stopPropagation()}>
+            <div className="profile-settings-modal cart_dark" onClick={e => e.stopPropagation()}>
               <button className="close-modal-btn" onClick={() => setShowSettings(false)}>×</button>
               <div className="profile-settings-content">
                 <div className="profile-settings-header">
@@ -270,7 +270,7 @@ export default function Profile() {
                   </div>
                 </div>
                 <div className="profile-settings-body">
-                  <div className="profile-settings-info">
+                  <div className="profile-settings-info cart_dark_model">
                     <h3>Information</h3>
                     {/* <div className="info-row">
                       <span>Freecash ID</span>
@@ -286,7 +286,7 @@ export default function Profile() {
                       <span>{new Date().toLocaleDateString()}</span>
                     </div>
                   </div>
-                  <div className="profile-settings-options">
+                  <div className="profile-settings-options cart_dark_model">
                     <h3>Settings</h3>
              
                  
@@ -337,7 +337,7 @@ export default function Profile() {
         {/* Top section */}
         <div className="top-section">
           {/* User card */}
-          <div className="user-card">
+          <div className="user-card cart_dark">
             <div className="user-info">
               <div className="avatar">
                 {loading ? (
@@ -373,7 +373,7 @@ export default function Profile() {
           </div>
 
           {/* Stats card */}
-          <div className="stats-card">
+          <div className="stats-card cart_dark">
             {cartItmes.map((item, index) => (
               <ProfileCart
                 key={index}
@@ -386,8 +386,8 @@ export default function Profile() {
         </div>
 
         {/* Tabs section */}
-        <div className="tabs-section">
-          <div className="tabs">
+        <div className="tabs-section ">
+          <div className="tabs ">
             <button
               className={activeTab === 'inProgress' ? 'active' : ''}
               onClick={() => handleTabChange('inProgress')}
@@ -404,7 +404,7 @@ export default function Profile() {
           </div>
 
           {/* Tab content */}
-          <div className="tab-content">
+          <div className="tab-content cart_dark">
             {activeTab === 'inProgress' && (
               <div className="in-progress-content">
                 {myOffersLoading ? (
@@ -421,7 +421,7 @@ export default function Profile() {
                     </div>
                   </div>
                 ) : myOffers.length > 0 ? (
-                  <div className="offers-table-container">
+                  <div className="offers-table-container cart_dark">
                     <table className="offers-table">
                       <thead>
                         <tr>

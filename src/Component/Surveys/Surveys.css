@@ -1,7 +1,8 @@
 .Surveys {
   overflow: hidden;
   margin: 3rem 0px;
-  background: rgba(33, 34, 54, 0.69);
+  background:var(--main-dark-cart);
+  
 }
 .Surveys .headIcon {
   display: flex;
@@ -147,3 +148,9 @@
   background: #FDC830;
   background: linear-gradient(to right, #F37335, #FDC830);
 }/*# sourceMappingURL=Surveys.css.map */
+
+@media (max-width: 576px) {
+    .Surveys  h2 {
+        font-size: 1rem;
+    }
+}

@@ -18,13 +18,13 @@ export default function Footer() {
               The #1 platform to earn dumbucks online. Complete offers, take surveys, and get paid instantly to your favorite payment methods.
             </p>
             <div className="app-download">
-              <a href="#" className="google-play-btn">
+              {/* <a href="#" className="google-play-btn">
                 <FaGoogle />
                 <div className="btn-text">
                   <span className="small-text">GET IT ON</span>
                   <span className="large-text">Google Play</span>
                 </div>
-              </a>
+              </a> */}
             </div>
             <div className="trustpilot">
               <div className="trustpilot-text">

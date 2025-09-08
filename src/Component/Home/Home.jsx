@@ -21,6 +21,9 @@ import https from '../https';
 import { setGlobalModalHandler } from '../https';
 import AlertModal from '../Modal/AlertModal';
 import SignIn from '../SignIn/SignIn';
+import Trustpilot from '../Trustpilot/Trustpilot';
+import AboutSlider from '../AboutSlider/AboutSlider';
+import AskedHome from '../AskedHome/AskedHome';
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
@@ -40,10 +43,11 @@ export default function Home() {
     onClose: null
   });
 
+   
+
   // Setup modal handler
   useEffect(() => {
-    console.log('🚀 Home.jsx - Setting up modal handlers...');
-    
+  
     const showModal = (modalData) => {
       console.log('🎯 showModal called with:', modalData);
       setModalState({
@@ -163,10 +167,25 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       const btn = document.querySelector('.primaryButtonHome');
-      if (btn) {
-        if (window.scrollY > 200) {
+      const signUpHero = document.querySelector('.SingnUpHero');
+      const signUpButton = document.querySelector('.SingnUpHero .primaryButton');
+
+      if (btn && signUpHero && signUpButton) {
+        const btnRect = btn.getBoundingClientRect();
+        const signUpButtonRect = signUpButton.getBoundingClientRect();
+        const signUpHeroRect = signUpHero.getBoundingClientRect();
+
+        // عندما يقترب .primaryButtonHome جداً من .SingnUpHero .primaryButton
+        const distance = Math.abs(btnRect.bottom - signUpButtonRect.top);
+
+        if (distance < 10 && signUpHeroRect.top < window.innerHeight) {
+          // إخفاء الزر عندما يقترب جداً
           btn.classList.add('ButtonHomeDisable');
-        } else {
+        } else if (signUpHeroRect.bottom < 0) {
+          // إظهار الزر بعد تجاوز .SingnUpHero تماماً
+          btn.classList.remove('ButtonHomeDisable');
+        } else if (signUpHeroRect.top > window.innerHeight) {
+          // إظهار الزر عندما يكون .SingnUpHero بعيد (في البداية)
           btn.classList.remove('ButtonHomeDisable');
         }
       }
@@ -214,19 +233,25 @@ export default function Home() {
                 Start earning now
               </button>}
            
+                  <div className='OfferCartSection'>
 
-                   <div className="items">
-                     {
+                    <div className="items">
+                      {
                         items.map( (item, index) => (
-                            <div key={index} className={index===1 ? 'offerScale' :'home_content_item' }>
-                                <OfferCart image={item.image} name={item.title}  task={item.task} price={item.price} rate={item.rate}/>
-                            </div>
-                        ))
-                    }
-                   </div>
+                          <div key={index} className={index===1 ? 'offerScale' :'home_content_item' }>
+                                  <OfferCart image={item.image} name={item.title}  task={item.task} price={item.price} rate={item.rate}/>
+                              </div>
+                          ))
+                        }
+                    </div>
+                      <Trustpilot />
+              
+
+                    </div>
                     <div className="ratingStar">
                       
                     </div>
+                  
                     {!isAuthenticated && (
                       <div className='home_content_signup'>
                         <SignUpHero/>
@@ -256,6 +281,10 @@ export default function Home() {
                 <Slider/>
                 <br />
                 <br />
+                <AboutSlider/>
+                <br />
+                <br />
+                <AskedHome />
                 <div className="container">
                 <Live/>
                 <br />

@@ -10,13 +10,41 @@ body{
   box-sizing: border-box;
   scroll-behavior: smooth;
 }
+
 :root {
-  --main-dark-color: #141524;
-  --btn-color: #dc2d32;
+  /* --main-dark-color: #141524; */
+  --main-dark-cart: #151515;
+  --main-dark-cart-model: #101010;
+  --main-dark-color: #0a0101; 
+  
+  /* #0a0101 */
+  /* #151515 */
+  --btn-color: #e50914;
   --btn-color-hover: #b30f14;
   /* --btn-color: #01d676; */
-  
-  --text-color:#7d7d9e;
+  --shadow:0 8px 24px -10px var(--tw-shadow-color, rgba(229,9,20,0.6));
+  --text-color:#ffffffd0;
+}
+input{
+  background-color: var(--main-dark-color) !important;
+
+}
+.cart_dark{
+  background-color: var(--main-dark-cart) !important;
+  border: 1px solid #ffffff1c;
+}
+.cart_dark_model{
+  background-color: var(--main-dark-cart-model) !important;
+  border: 1px solid #ffffff1c;
+}
+.head_text{
+  color: #e50914;
+    filter: drop-shadow(2px 4px 10px #e5091499);
+}
+
+button{
+  cursor: pointer;
+ /* box-shadow: 0 8px 24px -10px var(--tw-shadow-color, rgba(229,9,20,0.6)); */
 }
 .container {
   margin-left: auto;

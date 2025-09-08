@@ -136,6 +136,7 @@
   font-size: 80px;
   color: var(--btn-color);
   vertical-align: middle;
+  filter:drop-shadow(2px 4px 10px #e5091499) ;
 }
 @media (max-width: 992px) {
   .AboutBanner .items .item .icon svg {

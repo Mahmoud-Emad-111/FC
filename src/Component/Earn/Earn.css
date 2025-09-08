@@ -20,7 +20,7 @@
   height: 224px;
 }
 .Earn .cursor-pointer .image {
-  background-color: #2f314e;
+  background-color: #101010;
   border-radius: 6px;
   padding: 0px 2px;
   height: 130px;
@@ -237,12 +237,12 @@
     
   }
 }
-.Earn .offers .LinkOffers .head_offer h2 {
+.Earn  h2 {
   /* color: var(--text-color); */
   font-size: 1.2rem;
 }
 @media (max-width: 576px) {
-  .Earn .offers .LinkOffers .head_offer h2 {
+  .Earn h2 {
     font-size: 1rem;
   }
 }
@@ -285,7 +285,7 @@
   max-height: 90vh;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #35365a #23243a;
+  scrollbar-color: var(--main-dark-color) var(--main-dark-cart);
   padding: 1.5rem;
   position: relative;
   display: flex;
@@ -468,12 +468,14 @@
   margin: 0;
 }
 .offer-modal-overlay .offer-modal .offer-modal-text {
-  background-color: #2f314e;
+  background-color:var(--main-dark-cart-model);
   padding: 1rem;
   border-radius: 6px;
   color: #A9A9AC;
   width: 100%;
   margin-bottom: 1rem;
+  border: 1px solid #ffffff1c;
+
 }
 @media (max-width: 576px) {
   .offer-modal-overlay .offer-modal .offer-modal-text {

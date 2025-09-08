@@ -1,5 +1,5 @@
 .footer {
-  background-color: #1d1e30;
+  background:linear-gradient(357deg, rgba(0, 0, 0, 0) 35%, rgb(229 9 20 / 19%) 100%);
   color: white;
   padding: 60px 0 30px;
 }
@@ -58,16 +58,14 @@
 .footer .app-download .google-play-btn {
   display: inline-flex;
   align-items: center;
-  background-color: #1d1e30;
+  background-color: var(--main-dark-cart);
   border-radius: 8px;
   padding: 8px 16px;
   color: white;
   text-decoration: none;
   transition: background-color 0.2s;
 }
-.footer .app-download .google-play-btn:hover {
-  background-color: #2a2b40;
-}
+
 .footer .app-download .google-play-btn svg {
   font-size: 24px;
   margin-right: 12px;
@@ -205,7 +203,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: #1d1e30;
+  background-color: var(--main-dark-cart);
   color: var(--text-color);
   transition: all 0.2s;
 }

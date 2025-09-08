@@ -26,7 +26,7 @@ export default function OfferCart(props) {
   };
 
   return (
-    <div className='cart'>
+    <div className='cart cart_dark'>
       <div className="image" style={{ position: 'relative' }}>
         {
           props.icon ? props.icon : <img src={props.image} alt="" />

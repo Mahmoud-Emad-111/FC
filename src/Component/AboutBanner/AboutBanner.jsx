@@ -32,7 +32,7 @@ export default function AboutBanner() {
         
         <div className='items'>
           {benefits.map((benefit, index) => (
-            <div className='item' key={index}>
+            <div className='item cart_dark' key={index}>
               <div className="icon">{benefit.icon}</div>
               <h2>{benefit.title}</h2>
               <p>{benefit.description}</p>

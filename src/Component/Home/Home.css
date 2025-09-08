@@ -30,10 +30,17 @@ width: calc(100% - 32px);
   z-index: 6446;
   cursor: pointer;
   transition: background-color 0.2s;
+  box-shadow: 0 8px 24px -10px var(--tw-shadow-color, rgba(229,9,20,0.6));
 }
+
 @media (max-width: 700px) {
   .primaryButtonHome {
     display: block;
+  }
+  .Home .OfferCartSection{
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
   }
 }
 .ButtonHomeDisable{
@@ -154,4 +161,4 @@ width: calc(100% - 32px);
 }
 .Home .container br {
   display: none;
-}/*# sourceMappingURL=Home.css.map */
+}

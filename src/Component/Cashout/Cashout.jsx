@@ -176,14 +176,14 @@ export default function Cashout() {
         <div className="container">
             <div className="head">
             <h1>Cashout</h1>
-            <p>Redeem your Freecash earnings directly to PayPal, Amazon, Bitcoin and more! Withdraw to your crypto wallet starting at just $0.50, and to Stake starting at $0.25!</p>
+            <p>Redeem your Dumbucks earnings directly to PayPal, Amazon, Bitcoin and more! Withdraw to your crypto wallet starting at just $0.50, and to Stake starting at $0.25!</p>
             <Link to="/Profile">My Withdrawals</Link>
             </div>
             
          
         </div>
 
-        <div className="Payment-methods">
+        <div className="Payment-methods cart_dark">
             <div className="container">
                 <div className="MostPopular">
                     <h2>Most Popular</h2>

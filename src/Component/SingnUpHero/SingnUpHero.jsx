@@ -81,8 +81,8 @@ export default function SignUpHero({ toggleSignUp }) {
   };
 
   return (
-   <div className="SingnUpHero">
-     <div className='container'>
+   <div className="SingnUpHero ">
+     <div className='container cart_dark'>
       <h1 className='title'>Sign Up for Free</h1>
 
       <form onSubmit={handleSubmit}>

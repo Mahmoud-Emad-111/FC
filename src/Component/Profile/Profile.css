@@ -1,6 +1,6 @@
 @charset "UTF-8";
 .profile-page {
-  background-color: #141524;
+  background-color: var(--main-dark-color);
   color: #ffffff;
   min-height: 100vh;
   font-family: "Cairo", sans-serif;
@@ -249,7 +249,7 @@
 .profile-page .profile-settings-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(20, 21, 36, 0.92);
+  background: rgba(21, 21, 22, 0.785);
   z-index: 3000;
   display: flex;
   align-items: center;

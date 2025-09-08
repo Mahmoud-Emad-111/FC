@@ -164,7 +164,7 @@ export default function MyOffers() {
                 offers.map((offer) => (
                   <div 
                     key={offer.id} 
-                    className={`offer-item ${selectedOffer && selectedOffer.id === offer.id ? 'selected' : ''}`}
+                    className={`offer-item  ${selectedOffer && selectedOffer.id === offer.id ? 'selected' : ''}`}
                     onClick={() => setSelectedOffer(offer)}
                   >
                     <div className="offer-item-image">
@@ -192,7 +192,7 @@ export default function MyOffers() {
 
           {/* تفاصيل العرض المحدد */}
           {selectedOffer && (
-            <div className="selected-offer-section">
+            <div className="selected-offer-section cart_dark_model">
               <div className="selected-offer-header" style={{ backgroundImage: `url(${selectedOffer.image_url})` }}>
                 <div className="overlay"></div>
                 <div className="platform-badge">
@@ -239,7 +239,7 @@ export default function MyOffers() {
                   </div> */}
                   <div className="rewards-items">
                     {pendingEvents.map((event) => (
-                      <div key={event.id} className={`reward-item ${event.completed ? 'completed' : ''}`}>
+                      <div key={event.id} className={`reward-item  ${event.completed ? 'completed' : ''}`}>
                         <div className="reward-amount">{formatCurrency(event.payout)}</div>
                         <div className="reward-description">{event.name}</div>
                         <div className="reward-status">

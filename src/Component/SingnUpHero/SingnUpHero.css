@@ -40,7 +40,7 @@
   padding: 0.875rem 1rem 0.875rem 2.5rem;
   border-radius: 6px;
   border: none;
-  background-color: #2d2e3d;
+  background-color: var(--main-dark-color);
   color: #a9b1d6;
   font-size: 1rem;
 }
@@ -66,6 +66,7 @@
   cursor: pointer;
   transition: background-color 0.2s;
   margin-top: 1rem;
+  box-shadow: 0 8px 24px -10px var(--tw-shadow-color, rgba(229,9,20,0.6));
 }
 .SingnUpHero .primaryButton:hover {
   background-color: #cc0000;
