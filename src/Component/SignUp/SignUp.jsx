@@ -84,7 +84,7 @@ export default function SignUp({ toggleSignUp }) {
         console.log('🎉 Registration successful!');
 
         // Redirect to Profile with refresh
-        window.location.href = '/Profile';
+        window.location.href = '/Earn';
 
       } else {
         setError(response.data.message || 'Registration failed');

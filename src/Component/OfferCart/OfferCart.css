@@ -79,7 +79,8 @@
 }
 .cart .cart_data span {
   color: white;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500; 
   display: block;
 }
 .cart .cart_data .task {

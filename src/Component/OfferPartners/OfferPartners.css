@@ -4,6 +4,10 @@
   align-items: center;
   justify-content: space-between;
 }
+.OfferPartners{
+      /* font-family: Arial, sans-serif; */
+
+}
 .OfferPartners .headIcon .text {
   display: flex;
   align-items: center;
@@ -70,12 +74,15 @@
   margin: 0px 5px;
   background: #11998e; /* fallback for old browsers */ /* Chrome 10-25, Safari 5.1-6 */
   background: linear-gradient(180deg, #0d1b2a, #1a3d5c); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-  border-radius: 6px;
+  /* border-radius: 6px; */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: end;
   opacity: 1;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+      border-radius: 16px;
+
 }
 .OfferPartners .PartnersContent a img {
   width: 130px;
@@ -218,16 +225,24 @@
 
 
 .OfferPartners .glow-line {
-   width: 80%;
-   height: 2px;
-   margin: 0 auto;
-   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
-   border-radius: 50%;
-   margin-top: 15px;
+       position: absolute;
+      bottom: 0px; /* 👈 رفعته فوق أكتر */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 1px;
+      /* background: linear-gradient(
+        90deg,
+        rgba(169,77,255,0) 0%,
+        rgba(169,77,255,1) 50%,
+        rgba(169,77,255,0) 100%
+      );
+      box-shadow: 0 0 12px rgba(169,77,255,0.9), 0 0 24px rgba(169,77,255,0.6); */
+      border-radius: 50%;
 }
 .OfferPartners .partner_title{
   position: absolute;
-  bottom: 0px;
+  bottom: 14px;
   width: 100%;
 }
 .OfferPartners .partner_title p{

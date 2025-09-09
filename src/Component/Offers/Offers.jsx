@@ -32,7 +32,27 @@ export default function Offers() {
     message: '',
     onClose: null
   });
+ // When user clicks Play, record the offer in My Offers immediately
+    const handleStartOfferClick = async (e, offer) => {
+        try {
+            const externalOfferId =
+              offer?.offer_id ??
+              offer?.id ??
+              offer?.offer?.offer_id ??
+              offer?.offer?.id;
 
+            if (!externalOfferId) {
+              console.warn('Missing offer_id for start');
+              return;
+            }
+
+            // Fire-and-forget; do not block opening the offer page (target="_blank")
+            https.post('/Offers/start', { offer_id: String(externalOfferId) })
+              .catch(err => console.error('start offer error', err));
+        } catch (err) {
+            console.error('Failed to start offer', err);
+        }
+    };
   // Setup modal handler
   useEffect(() => {
     console.log('🚀 Offers.jsx - Setting up modal handlers...');
@@ -428,7 +448,10 @@ export default function Offers() {
               </div>
             </div>
             {/* Play and Earn Button */}
-            <Link to={(selectedOffer.click_url || selectedOffer.url) || '#'} target="_blank" className="offer-modal-play-btn">
+            <Link 
+                            onClick={(e) => handleStartOfferClick(e, selectedOffer)}
+            
+            to={(selectedOffer.click_url || selectedOffer.url) || '#'} target="_blank" className="offer-modal-play-btn">
               <h3>Play and Earn</h3>
             </Link>
             {/* Description */}

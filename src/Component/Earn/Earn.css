@@ -23,7 +23,8 @@
   background-color: #101010;
   border-radius: 6px;
   padding: 0px 2px;
-  height: 130px;
+  height: 116px;
+  width: 116px;
 }
 /* @media (max-width: 576px) {
   .Earn .cursor-pointer .image {
@@ -87,6 +88,11 @@
     padding: 5px;
     font-size: 12px;
   }
+  .Earn .cursor-pointer .image {
+
+  height: 124px;
+  width: 124px;
+}
 }
 .Earn .head .system-filter .item label {
   display: flex;
@@ -229,7 +235,7 @@
   .Earn .offers .LinkOffers .head_offer svg {
     font-size: 1.2rem;
   }
-  .Earn .offers .deviceFilte{
+  .Earn  .deviceFilte{
     display: none;
   }
   .EarnFooter{

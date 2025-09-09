@@ -6,15 +6,17 @@ import image2 from '../../Assets/partners/Pubscale.png';
 import image4 from '../../Assets/partners/Gleam.png';
 import image5 from '../../Assets/partners/offery.png';
 import image6 from '../../Assets/partners/adm.png';
-import image7 from '../../Assets/partners/Admantium.png';
+import image7 from '../../Assets/partners/admantium.png';
 import image8 from '../../Assets/partners/clickwall.png';
 import image9 from '../../Assets/partners/adspiritmedia.png';
-import image10 from '../../Assets/partners/notik.webp';
-import image11 from '../../Assets/partners/ad2.png';
+import image10 from '../../Assets/partners/notik.png';
+import image11 from '../../Assets/partners/excentiv.png';
 import { Link } from 'react-router-dom';
 import { FaStar, FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import { FaTimes } from 'react-icons/fa';
 import { FiExternalLink } from 'react-icons/fi';
+import { RiStarSFill } from "react-icons/ri";
+
 
 export default function OfferPartners() {
     const userId = localStorage.getItem('ID') || '1'; // use 1 as default if not found
@@ -23,7 +25,8 @@ export default function OfferPartners() {
             image:image1,
             title:"mobivortex",
             link:'https://timewall.io/',
-            bg: 'linear-gradient(to top, rgb(76 72 112), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient(160deg, #181818, #202020, rgba(169,77,255,0.12))',
+            glow: { background: 'linear-gradient(90deg,rgba(169,77,255,0) 0%,rgba(169,77,255,1) 50%,rgba(169,77,255,0) 100%)', boxShadow: '0 0 12px rgba(169,77,255,0.9), 0 0 24px rgba(169,77,255,0.6)' },
             iframe: <iframe 
                       src={`https://vortexwall.com/ow/68a611a69a4744d0753be454/${userId}`} 
                       style={{width: '100%', height: '100%', border: 'none'}} 
@@ -34,7 +37,8 @@ export default function OfferPartners() {
             image:image8,
             title:"clickwall",
             link:'https://clickwall.net',
-            bg: 'linear-gradient(to top, rgb(10 8 227 / 82%), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient(160deg,#181818,#202020,rgba(255, 255, 255, 0.3))',
+            glow: { background: 'linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,5) 50%,rgba(255,255,255,0) 100%)', boxShadow: '0 0 12px rgba(255, 255, 255, 0.9), 0 0 24px rgba(255, 255, 255, 0.6)' },
             iframe:<iframe 
                     style={{width: '100%', height: '100%', border: 'none'}} 
                     src={`https://clickwall.net/app/iframe/10442/${userId}`}>
@@ -42,10 +46,11 @@ export default function OfferPartners() {
         },
 
         {
-          image:'https://excentiv.com/images/app-logo.svg',
+          image:image11,
           title:"Excentiv",
           link:'https://excentiv.com',
-          bg: 'linear-gradient(to top, rgb(15 195 87 / 82%), rgba(17, 153, 142, 0.0666666667))',
+          bg: 'linear-gradient(160deg,#181818,#202020,rgba(0, 153, 255, 0.20) )',
+          glow: { background: 'linear-gradient( 90deg, rgba(0,153,255,0) 0%, rgba(0,153,255,1) 50%, rgba(0,153,255,0) 100% )', boxShadow: '0 0 12px rgba(0, 153, 255, 0.9), 0 0 24px rgba(0, 153, 255, 0.6)' },
           iframe:<iframe 
                     style={{width: '100%', height: '100%', border: 'none'}} 
                     frameBorder="0" 
@@ -56,7 +61,8 @@ export default function OfferPartners() {
             image:'https://bitcotasks.com/assets2/img/logo-nobg1.png',
             title:"Bitcotasks",
             link:'https://bitcotasks.com',
-            bg: 'linear-gradient(to top, rgb(249 172 22 / 82%), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient(to top, rgb(249 172 22 / 8%), rgba(17, 153, 142, 0.067))',
+            glow: { background: 'linear-gradient(90deg, rgba(249,172,22,0.0), rgba(249,172,22,0.95), rgba(249,172,22,0.0))', boxShadow: '0 0 18px rgba(249,172,22,0.9), 0 0 36px rgba(249,172,22,0.3)' },
             iframe:<iframe
             style={{width: '100%', height: '100%', border: 'none'}} 
             frameborder="0" src={`https://bitcotasks.com//offerwall/x0d8ss4ufq0yp1w64gh5b4ghd75f2v/${userId}`}></iframe>
@@ -75,14 +81,16 @@ export default function OfferPartners() {
             image:image2,
             title:"Pubscale",
             link:'https://wow.pubscale.com',
-            bg: 'linear-gradient(to top, rgb(36 196 185 / 82%), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient( 160deg, #181818,    #202020,   rgba(51, 204, 255, 0.20)  )',
+            glow: { background: 'linear-gradient( 90deg, rgba(51,204,255,0) 0%, rgba(51,204,255,1) 50%, rgba(51,204,255,0) 100% )', boxShadow: '0 0 12px rgba(51, 204, 255, 0.9), 0 0 24px rgba(51, 204, 255, 0.6)' },
             iframe:<iframe id="pubscale-wow-iframe" src={`https://wow.pubscale.com?app_id=27027313&user_id=${userId}`}></iframe>
         },
         {
             image:image4,
             title:"Gleamads",
             link:'https://gleamads.com',
-            bg: 'linear-gradient(to top, rgb(17 163 180 /82% ), rgba(17, 153, 142, 0.067))',
+            bg: 'linear-gradient(160deg, #181818, #202020, rgba(0, 204, 204, 0.20))',
+            glow: { background: 'linear-gradient( 90deg, rgba(0,204,204,0) 0%, rgba(0,204,204,1) 50%, rgba(0,204,204,0) 100% )', boxShadow: '0 0 12px rgba(0,204,204,0.9), 0 0 24px rgba(0,204,204,0.6)' },
             iframe: <iframe
             style={{width: '100%', height: '100%', border: 'none'}} 
              src={`https://gleamads.com/offerwall/4sf3dj2wljvmapv2nat3bmgbl7wv04/${userId}`}></iframe>
@@ -94,7 +102,8 @@ export default function OfferPartners() {
       image:image10,
       title:"Notike",
       link:'https://notik.me',
-      bg: 'linear-gradient(to top, rgb(0 173 180 /82% ), rgba(17, 153, 142, 0.067))',
+      bg: 'linear-gradient(160deg, #181818, #202020, rgba(0,162,255,0.2))',
+  glow: { background: 'linear-gradient( 90deg, rgba(0,162,255,0) 0%, rgba(0,255,180,1) 50%, rgba(0,255,180,0) 100% )', boxShadow: '0 0 12px rgba(0,255,180,0.9), 0 0 24px rgba(0,162,255,0.5)' },
       iframe: <iframe 
       src={`https://notik.me/coins?api_key=UFkpUui1jDH7eNccoUP0ZxNaG12KYfTK&pub_id=iivJLe&app_id=22Zjg4GEN6&user_id=${userId}`} style={{width: '100%', height: '100%', border: 'none'}}>
 
@@ -106,7 +115,8 @@ export default function OfferPartners() {
       image:image5,
       title:"Offery",
       link:'https://offery.io',
-      bg: 'linear-gradient(to top, rgb(38 255 245 / 45%), rgba(17, 153, 142, 0.0666666667))',
+      bg: 'linear-gradient( 160deg, #181818,   #202020,  rgba(0, 102, 204, 0.20)  )',
+  glow: { background: 'linear-gradient( 90deg, rgba(0,102,204,0) 0%, rgba(0,102,204,1) 50%, rgba(0,102,204,0) 100% )', boxShadow: '0 0 12px rgba(0, 102, 204, 0.9), 0 0 24px rgba(0, 102, 204, 0.6)' },
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes" frameborder="0" src={`https://offery.io/offerwall/y2xbe5gxhb7lct7k7smfe2zhniw1bd/${userId}`}/>
 
     },
@@ -114,7 +124,8 @@ export default function OfferPartners() {
       image:image7,
       title:"Admantium",
       link:'https://wall.admantium.net',
-      bg: 'linear-gradient(to top, rgb(0 110 152 / 45%), rgba(17, 153, 142, 0.0666666667))',
+      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+  glow: { background: 'linear-gradient(90deg, rgba(0,110,152,0.0), rgba(0,110,152,0.95), rgba(0,110,152,0.0))', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
        frameborder="0" src={`https://wall.admantium.net/wall?apiKey=68af5129a960b990347717&userId=${userId}`}/>
 
@@ -123,7 +134,8 @@ export default function OfferPartners() {
       image:image6,
       title:"Admantium",
       link:'https://www.admantum.com',
-      bg: 'linear-gradient(to top, rgb(9 115 204 / 82%), rgba(17, 153, 142, 0.0666666667))',
+      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+  glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
        frameborder="0" src={`https://www.admantum.com/offers?appid=49243&uid=${userId}`}/>
 
@@ -132,7 +144,8 @@ export default function OfferPartners() {
       image:image9,
       title:"Admantium",
       link:'https://www.admantum.com',
-      bg: 'linear-gradient(to top, rgb(9 115 204 / 82%), rgba(17, 153, 142, 0.0666666667))',
+     bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+  glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
        frameborder="0" src={`https://offerwall.adspiritmedia.com/10356/${userId}`}/>
 
@@ -313,11 +326,17 @@ export default function OfferPartners() {
 
                 <p>{item.title}</p>
                 <div className="rate">
-                  <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                  <RiStarSFill /><RiStarSFill /><RiStarSFill /><RiStarSFill /><RiStarSFill />
                 </div>
 
-                <div class="glow-line"></div>
                 </div>
+                <div
+                  className="glow-line"
+                  style={{
+                    background: item.glow?.background || undefined,
+                    boxShadow: item.glow?.boxShadow || undefined,
+                  }}
+                ></div>
               </a>
             </div>
           ))}
@@ -333,7 +352,13 @@ export default function OfferPartners() {
               <div className="partner-left">
                 <img src={activePartner.image} alt={activePartner.title} className="partner-thumb" />
                 <div className="partner-meta">
-                  <h3 className="partner-title">{activePartner.title}</h3>
+                            <div
+                              className="glow-line"
+                              style={{
+                                background: activePartner.glow?.background || undefined,
+                                boxShadow: activePartner.glow?.boxShadow || undefined,
+                              }}
+                            ></div>
                   <a
                     className="partner-external"
                     href="#"

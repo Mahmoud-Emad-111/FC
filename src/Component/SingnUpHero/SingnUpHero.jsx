@@ -49,7 +49,7 @@ export default function SignUpHero({ toggleSignUp }) {
         setTimeout(async () => {
           try {
             await login(true);
-            window.location.href = '/Profile';
+            window.location.href = '/Earn';
           } catch (error) {
             window.location.href = '/Profile';
           }
