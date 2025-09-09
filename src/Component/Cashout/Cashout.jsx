@@ -5,6 +5,8 @@ import './Cashout.css';
 import image1 from '../../Assets/cashout/1.png';
 import image2 from '../../Assets/cashout/2.jpg';
 import image3 from '../../Assets/cashout/3.jpg';
+import letcoin from '../../Assets/cashout/letcoin.png';
+import payeer from '../../Assets/cashout/payeer.png';
 import Footer from '../Footer/Footer';
 import { FaTimes, FaCheckCircle } from 'react-icons/fa';
 import https from '../https';
@@ -104,6 +106,26 @@ export default function Cashout() {
       requiresAccount: true,
       accountLabel: 'PayPal Email'
     },
+   { 
+      id: 4, 
+      name: 'letcoin', 
+      image: letcoin, 
+      minAmount: '$5.00', 
+      description: 'Withdraw cash directly to your Letcoin account',
+      requiresAccount: true,
+      accountLabel: 'Letcoin Wallet Address'
+    },
+    { 
+      id: 5, 
+      name: 'payeer', 
+      image: payeer, 
+      minAmount: '$5.00', 
+      description: 'Withdraw cash directly to your Payeer account',
+      requiresAccount: true,
+      accountLabel: 'Payeer Account ID'
+    },
+    
+    
   ];
 
   const openPaymentModal = (payment) => {
