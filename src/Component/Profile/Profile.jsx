@@ -181,6 +181,22 @@ export default function Profile() {
     ) // أو استخدم navigate('/') لو عندك useNavigate
   };
 
+  const DeleteAccount=() => {
+    https.post('user/DeleteAccount').then(
+      res => {
+        if (res.status === 200) {
+          localStorage.clear();     
+          window.location.href = "/"; // إعادة توجيه المستخدم إلى الصفحة الرئيسية بعد تسجيل الخروج     
+        }
+
+         // إعادة توجيه المستخدم إلى الصفحة الرئيسية بعد تسجيل الخروج
+      }
+    ).catch(
+      error => {
+        console.error("DeleteAccount error:", error);
+      }
+    ) // أو استخدم navigate('/') لو عندك useNavigate
+  };
   // حساب نسبة التقدم
   const calculateProgress = (offer) => {
     if (!offer || !offer.events || offer.events.length === 0) return 0;
@@ -318,13 +334,31 @@ export default function Profile() {
                           borderRadius: "8px",
                           padding: "8px 28px",
                           fontWeight: "bold",
-                          fontSize: "1rem",
+                          fontSize: "0.9rem",
                           cursor: "pointer",
                           transition: "background 0.2s"
                         }}
                         onClick={Logout}
                       >
                         Logout
+                      </button>
+
+                        <button
+                        className="logout-btn cart_dark_model"
+                        style={{
+                          background: "#ef4444",
+                          color: "#e50914",
+                          border: "1px solid #e50914",
+                          borderRadius: "8px",
+                          padding: "8px 22px",
+                          fontWeight: "bold",
+                          fontSize: "0.9rem",
+                          cursor: "pointer",
+                          transition: "background 0.2s"
+                        }}
+                        onClick={DeleteAccount}
+                      >
+                        Delete Account
                       </button>
                     </div>
                   </div>

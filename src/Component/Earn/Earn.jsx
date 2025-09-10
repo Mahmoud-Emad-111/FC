@@ -482,7 +482,7 @@ export default function Earn() {
         </div>
         <div className="offers-container">
           {/* Featured Offers */}
-          <div className="offers cart_dark">
+          <div className="offers ">
             <div className="LinkOffers">
               <div className="head_offer">
                 <FaFire />
@@ -535,7 +535,7 @@ export default function Earn() {
           </div>
 
           {/* Other Offers */}
-          <div className="other-offers cart_dark">
+          <div className="other-offers ">
             <div className="LinkOffers">
               <div className="head_offer">
                 <TbBoxMultiple />

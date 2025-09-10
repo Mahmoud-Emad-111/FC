@@ -236,7 +236,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  /* margin-bottom: 1rem; */
 }
 /* @media (max-width: 576px) {
   .Earn .offers .LinkOffers {
@@ -275,10 +275,10 @@
     font-size: 1rem;
   }
 }
-.Earn .offers .LinkOffers .arrows {
+.Earn  .LinkOffers .arrows {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  /* flex-direction: column; */
+  align-items: center;
   gap: 8px;
 }
 @media (max-width: 576px) {
@@ -669,7 +669,7 @@
     display: flex;
     /* flex-direction: column; */
     gap: 15px;
-    margin-top: 16px;
+    /* margin-top: 16px; */
 }
 
 .other-offers .cursor-pointer {
@@ -686,7 +686,7 @@
 .Earn .other-offers {
     background: var(--main-dark-cart);
   border-radius: 6px;
-  padding: 16px;
+  padding: 14px;
   margin-top: 2rem;
   box-shadow: 0 6px 18px rgba(0,0,0,0.35);
   min-height: 1px;
@@ -699,7 +699,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  /* margin-bottom: 1rem; */
 }
 .Earn .other-offers .LinkOffers{
   margin-bottom: 0px;
@@ -722,7 +722,7 @@
 .Earn .other-offers .offers-scroll-container {
   overflow-x: auto; /* container is the scroller */
   overflow-y: hidden;
-  margin-top: 8px;
+  margin-top: 5px;
 }
 .Earn .offers .offers-scroll-content,
 .Earn .other-offers .offers-scroll-content {
