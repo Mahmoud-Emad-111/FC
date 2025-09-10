@@ -1,7 +1,7 @@
 .cart {
   padding: 8px 10px;
   border-radius: 15px;
-  background-color: #252539;
+  background-color: var(--main-dark-cart-model);
   /* width: -moz-fit-content; */
   width: 100%;
   height: 100%;
@@ -39,7 +39,7 @@
 .cart .image img {
   display: flex;
   align-items: center;
-  background-color: #101010;
+  background-color: var(--main-dark-cart);
 }
 .cart .image .StartOffer {
   position: absolute;

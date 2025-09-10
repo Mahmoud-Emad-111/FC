@@ -1,11 +1,11 @@
 .terms {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-color: var(--main-dark-color);
 }
 
 .terms-hero {
   padding: 120px 0 80px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-color: var(--main-dark-color);
   color: white;
   text-align: center;
 }
@@ -24,7 +24,7 @@
 }
 
 .hero-content h1 span {
-  color: #ffd700;
+  color: var(--btn-color);
 }
 
 .hero-content > p {
@@ -42,39 +42,31 @@
 }
 
 .terms-intro svg {
-  color: #ffd700;
+  color: var(--btn-color);
   filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
 }
 
-.terms-intro p {
-  font-size: 1.2rem;
-  max-width: 500px;
-  line-height: 1.6;
-}
-
-/* Terms Content */
 .terms-content {
   padding: 80px 0;
-  background: white;
+  background-color: var(--main-dark-cart);
 }
-
 .terms-sections {
   max-width: 900px;
   margin: 0 auto;
   padding: 0 20px;
 }
-
 .terms-section {
-  margin-bottom: 50px;
-  background: linear-gradient(145deg, #ffffff, #f8f9fa);
-  border-radius: 15px;
-  padding: 40px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease;
+  margin-bottom: 40px;
+  background-color: var(--main-dark-color);
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  transition: transform 0.18s ease, border-color 0.18s ease;
 }
-
 .terms-section:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
+  border-color: var(--btn-color);
 }
 
 .section-header {
@@ -88,21 +80,21 @@
 
 .section-header svg {
   font-size: 1.8rem;
-  color: #667eea;
+  color: var(--btn-color);
 }
 
 .section-header h2 {
-  font-size: 1.8rem;
-  color: #333;
+  font-size: 1.6rem;
+  color: var(--text-color);
   font-weight: 700;
   margin: 0;
 }
 
 .section-content p {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.7;
-  color: #555;
-  margin-bottom: 20px;
+  color: var(--text-color);
+  margin-bottom: 14px;
 }
 
 .section-content ul {
@@ -124,7 +116,7 @@
   position: absolute;
   left: 0;
   top: 10px;
-  color: #667eea;
+  color: var(--btn-color);
   font-weight: bold;
   font-size: 1.2rem;
 }

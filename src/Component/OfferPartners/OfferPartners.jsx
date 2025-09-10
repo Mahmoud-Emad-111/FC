@@ -232,7 +232,7 @@ export default function OfferPartners() {
       <div className="headIcon">
         <div className="text">
             <MdGames />
-            <h2>offer partners</h2>
+            <h2>Offer partners</h2>
         </div>
       <div className="arrows">
           <button
@@ -304,7 +304,7 @@ export default function OfferPartners() {
           }}
         >
           {partners.map((item, index) => (
-            <div key={index} className="partner-item-wrap">
+            <div key={index} className="partner-item">
               {/* prevent navigation, open modal instead. Ignore clicks when dragging */}
               <a
                 href={item.link}
@@ -322,6 +322,7 @@ export default function OfferPartners() {
                 }}
               >
                 <img src={item.image} alt={item.title} />
+                <div className="play-icon"></div>
                 <div className="partner_title">
 
                 <p>{item.title}</p>

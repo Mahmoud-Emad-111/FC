@@ -1,6 +1,5 @@
 @charset "UTF-8";
 .Earn {
-  text-transform: capitalize;
 }
 .Earn .custom-checkbox {
   -webkit-appearance: none;
@@ -20,11 +19,11 @@
   height: 224px;
 }
 .Earn .cursor-pointer .image {
-  background-color: #101010;
+  background-color: var(--main-dark-cart);
   border-radius: 6px;
   padding: 0px 2px;
   height: 116px;
-  width: 116px;
+  width: 100%;
 }
 /* @media (max-width: 576px) {
   .Earn .cursor-pointer .image {
@@ -90,8 +89,8 @@
   }
   .Earn .cursor-pointer .image {
 
-  height: 124px;
-  width: 124px;
+  /* height: 124px;
+  width: 124px; */
 }
 }
 .Earn .head .system-filter .item label {
@@ -104,7 +103,7 @@
   color: var(--btn-color);
 }
 .Earn .offers {
-  background: rgba(33, 34, 54, 0.69);
+  background: var(--main-dark-cart);
   align-items: center;
   gap: 1rem;
   padding: 16px;
@@ -190,26 +189,50 @@
 
 /* Scroll container styles */
 .Earn .offers-scroll-container {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch; /* iOS momentum scrolling */
-}
-
-.Earn .offers-scroll-container::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, and Opera */
+  /* make the container the scrolling viewport */
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  padding: 10px 0;
+  overscroll-behavior: contain; /* prevent scroll chaining to body */
+  -webkit-overflow-scrolling: touch;
 }
 
 .Earn .offers-scroll-content {
-    display: flex;
-    /* gap: 10px; */
-    padding: 0 8px;
-    min-width: max-content;
-    gap: 10px;
+  display: flex;
+  gap: 12px;
+  /* do NOT set overflow here; content should be wide and let the container scroll */
+  scroll-behavior: smooth;
+  user-select: none;
+  min-width: max-content; /* ensure horizontal scrolling when children exceed container */
+  width: auto;
 }
-.Earn .offers .LinkOffers {
+
+/* hide scrollbar visually while keeping scrollable */
+.Earn .offers-scroll-container::-webkit-scrollbar,
+.Earn .offers-scroll-content::-webkit-scrollbar {
+  height: 0px;
+  width: 0px;
+}
+.Earn .offers-scroll-container {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.Earn .offers-scroll-content::-webkit-scrollbar {
+    display: none;
+}
+
+.Earn .offers-scroll-content > * {
+  flex-shrink: 0;
+}
+
+/* ensure each wrapper has expected width so scroll works reliably */
+.Earn .offers-scroll-content > .cursor-pointer {
+  flex: 0 0 145px; /* same width as OfferCart styling */
+}
+
+.Earn  .LinkOffers {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -222,12 +245,12 @@
     gap: 0.5rem;
   }
 } */
-.Earn .offers .LinkOffers .head_offer {
+.Earn .offers-container .LinkOffers .head_offer {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
-.Earn .offers .LinkOffers .head_offer svg {
+.Earn .offers-container .LinkOffers .head_offer svg {
   color: var(--btn-color);
   font-size: 1.5rem;
 }
@@ -254,8 +277,9 @@
 }
 .Earn .offers .LinkOffers .arrows {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
 }
 @media (max-width: 576px) {
   .Earn .offers .LinkOffers .arrows {
@@ -263,15 +287,69 @@
     justify-content: space-between;
   }
 }
-.Earn .offers .LinkOffers .arrows a {
+.Earn  .LinkOffers .arrows a {
   color: var(--btn-color);
   font-weight: 600;
   font-size: 0.9rem;
 }
-.Earn .offers .LinkOffers .arrows a:hover {
+.Earn  .LinkOffers .arrows a:hover {
   text-decoration: underline;
 }
 
+/* nav-arrows hidden by default on small screens */
+.Earn .LinkOffers .nav-arrows {
+  display: none;
+  gap: 8px;
+  align-items: center;
+  z-index: 20; /* ensure visible above other elements */
+}
+
+/* show arrows on desktop */
+@media (min-width: 769px) {
+  .Earn .LinkOffers .nav-arrows {
+    display: flex;
+  }
+}
+
+/* arrow button styles (common) */
+.Earn .LinkOffers .nav-arrows .arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-color, #fff);
+  cursor: pointer;
+  transition: background .12s ease, transform .12s ease, opacity .12s;
+  pointer-events: auto;
+  position: relative;
+  z-index: 30;
+}
+.Earn .LinkOffers .nav-arrows .arrow:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.04);
+}
+
+/* locked (disabled) appearance for Other Offers arrows */
+.Earn .LinkOffers .nav-arrows.locked .arrow,
+.Earn .LinkOffers .nav-arrows .arrow[disabled] {
+  opacity: 0.36;
+  cursor: not-allowed;
+  transform: none;
+  background: #000000a3;
+  border-color: rgba(255,255,255,0.02);
+  pointer-events: none;
+}
+
+/* ensure scroll container behavior for featured section */
+.Earn .offers-scroll-container { /* container is the scroller */ overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.Earn .offers-scroll-content {
+  /* content should not define overflow; container scrolls */
+  scroll-behavior: smooth;
+}
 .offer-modal-overlay {
   position: fixed;
   inset: 0;
@@ -565,3 +643,218 @@
     transform: scale(1);
   }
 }/*# sourceMappingURL=Earn.css.map */
+/* Offers Container Layout */
+.offers-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* each takes half */
+    gap: 20px;
+    width: 100%;
+    align-items: start;
+}
+
+.offers {
+    flex: 2;
+    min-width: 0; /* Important for flex items */
+}
+
+.other-offers {
+    flex: 1;
+    min-width: 0; /* Important for flex items */
+    background: var(--main-dark-cart);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.other-offers .offers-scroll-content {
+    display: flex;
+    /* flex-direction: column; */
+    gap: 15px;
+    margin-top: 16px;
+}
+
+.other-offers .cursor-pointer {
+    width: 100%;
+}
+
+.other-offers .offerItem {
+    width: 100%;
+    height: 100%;
+}
+
+/* Make 'other-offers' share the exact same layout & card sizing as 'offers' */
+.Earn .offers,
+.Earn .other-offers {
+    background: var(--main-dark-cart);
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 2rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  min-height: 1px;
+}
+
+
+/* Header (title + view all) same */
+.Earn .offers .LinkOffers,
+.Earn .other-offers .LinkOffers {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.Earn .other-offers .LinkOffers{
+  margin-bottom: 0px;
+
+}
+.Earn .offers .LinkOffers .head_offer,
+.Earn .other-offers .LinkOffers .head_offer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.Earn .offers .LinkOffers .head_offer svg,
+.Earn .other-offers .LinkOffers .head_offer svg {
+  color: var(--btn-color);
+  font-size: 1.4rem;
+}
+
+/* Scroll container and content same */
+.Earn .offers .offers-scroll-container,
+.Earn .other-offers .offers-scroll-container {
+  overflow-x: auto; /* container is the scroller */
+  overflow-y: hidden;
+  margin-top: 8px;
+}
+.Earn .offers .offers-scroll-content,
+.Earn .other-offers .offers-scroll-content {
+  display: flex;
+  gap: 12px;
+  padding: 0 8px;
+  min-width: max-content;
+}
+
+/* Each card same fixed width/height as featured */
+.Earn .offers .offers-scroll-content > .cursor-pointer,
+.Earn .other-offers .offers-scroll-content > .cursor-pointer {
+  flex: 0 0 140px; /* card width */
+}
+.Earn .offers .offerItem,
+.Earn .other-offers .offerItem {
+  width: 140px;
+  height: 220px; /* match featured height */
+}
+
+/* image sizing inside card */
+.Earn .offers .offerItem .image,
+.Earn .other-offers .offerItem .image {
+  width: 120px;
+  height: 120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ensure names/prices use same text rules */
+.Earn .offers .offerItem .name,
+.Earn .other-offers .offerItem .name {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+/* Keep same hover/transition */
+.Earn .offers .cursor-pointer,
+.Earn .other-offers .cursor-pointer {
+  transition: transform 0.2s ease;
+}
+/* .Earn .offers .cursor-pointer:hover,
+.Earn .other-offers .cursor-pointer:hover {
+  transform: translateY(-4px);
+} */
+
+/* Make sure other-offers block visually matches (padding / radius) */
+.Earn .other-offers {
+  border-radius: 12px;
+  padding: 14px;
+}
+
+/* Layout: each takes half width on desktop */
+.offers-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* featured | other */
+  gap: 20px;
+  width: 100%;
+  align-items: start;
+}
+
+/* Mobile: stack and make other-offers content horizontal */
+@media (max-width: 768px) {
+  .offers-container {
+    grid-template-columns: 1fr;
+  }
+  .Earn .other-offers .offers-scroll-content {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .Earn .other-offers .offers-scroll-content > .cursor-pointer {
+    flex: 0 0 145px;
+  }
+}
+
+/* ensure the scroll content is the scrollable element (this is the element with ref) */
+.Earn .offers-scroll-container {
+  overflow: hidden; /* wrapper hides overflow */
+  position: relative;
+}
+
+/* THIS must be the scrollable element (ref attached here) */
+.Earn .offers-scroll-content {
+  display: flex;
+  gap: 12px;
+  padding: 0 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  white-space: nowrap;
+  min-width: max-content; /* allow horizontal scroll */
+}
+
+/* make each card fixed width so scroll moves by cards */
+.Earn .offers-scroll-content > .cursor-pointer {
+  flex: 0 0 145px; /* same card width as OfferCart */
+}
+
+/* ensure OfferCart uses full available size */
+.Earn .offerItem {
+  width: 145px;
+  height: 220px;
+}
+
+/* make arrows clickable above content (avoid being covered) */
+.Earn .LinkOffers {
+  position: relative;
+  z-index: 5;
+}
+.Earn .LinkOffers .nav-arrows {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+/* arrow button tweaks */
+.Earn .LinkOffers .nav-arrows .arrow {
+  pointer-events: auto;
+}
+
+/* hide arrows on small screens as before */
+@media (max-width: 768px) {
+  .Earn .LinkOffers .nav-arrows { display: none; }
+}
+
+/* optional: if you hide scrollbars visually, keep element scrollable */
+.Earn .offers-scroll-content::-webkit-scrollbar { height: 8px; }
+.Earn .offers-scroll-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 6px; }

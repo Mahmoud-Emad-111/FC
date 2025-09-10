@@ -99,7 +99,7 @@ export default function Surveys() {
         <div className="container">
             <div className="headIcon">
                 <FaSquarePollHorizontal />
-                <h2>featured Surveys</h2>
+                <h2>Featured Surveys</h2>
             </div>
         </div>
         <div className="SurveysContent container">

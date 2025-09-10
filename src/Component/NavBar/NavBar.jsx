@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { TbCashRegister, TbFileInvoice } from 'react-icons/tb'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import './NavBar.css';
 import './InviteModal.css';
 import { SlKey } from 'react-icons/sl'
@@ -18,7 +18,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { FaWhatsapp, FaFacebookF, FaTelegram, FaCopy, FaRedo } from 'react-icons/fa';
 import image from '../../Assets/image.png';
 import { FaBell, FaSyncAlt } from 'react-icons/fa';
-import icon from '../../Assets/icon.png';
+import icon from '../../Assets/image.png';
 export default function NavBar({ toggleSignIn }) {
   const { isAuthenticated, user, logout, loading } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -199,19 +199,19 @@ export default function NavBar({ toggleSignIn }) {
           <div className={`navbar-menu ${menuOpen ? 'active' : ''}`}>
             <div className="navbar-links">
               {isAuthenticated && (
-                <Link to="/Earn" onClick={closeMenu}>
+                <NavLink to="/Earn" className={({isActive}) => isActive ? 'nav-link active-link' : 'nav-link'} onClick={closeMenu}>
                   <FaMoneyBillTransfer /> <span>earn</span>
-                </Link>
+                </NavLink>
               )}
               {isAuthenticated && (
-                <Link to="/Cashout" onClick={closeMenu}>
+                <NavLink to="/Cashout" className={({isActive}) => isActive ? 'nav-link active-link' : 'nav-link'} onClick={closeMenu}>
                   <TbCashRegister /> <span>cashout</span>
-                </Link>
+                </NavLink>
               )}
               {isAuthenticated && (
-                <Link to="/my-offers" onClick={closeMenu}>
+                <NavLink to="/my-offers" className={({isActive}) => isActive ? 'nav-link active-link' : 'nav-link'} onClick={closeMenu}>
                   <IoGameController /> <span>My offers</span>
-                </Link>
+                </NavLink>
               )}
               {isAuthenticated && (
                 <div className="linkMenue">

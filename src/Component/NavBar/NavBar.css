@@ -819,3 +819,28 @@
     display: flex !important;
   }
 }
+
+.main_navBar .nav-link {
+  color: var(--text-color, #fff);
+  transition: color .15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* active link style */
+.main_navBar .nav-link.active-link,
+.main_navBar .nav-link.active-link span {
+  color: var(--btn-color);
+}
+
+/* if links contain svgs */
+.main_navBar .nav-link.active-link svg {
+  color: var(--btn-color);
+  fill: var(--btn-color);
+}
+
+/* optional: stronger emphasis */
+.main_navBar .nav-link.active-link {
+  font-weight: 600;
+}
