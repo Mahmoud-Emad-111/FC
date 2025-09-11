@@ -187,10 +187,10 @@ export default function NavBar({ toggleSignIn }) {
   
     <div className={`navbar-container main_navBar ${isAuthenticated && isSmall ? 'hidden-on-small' : ''}`}>
           <div className="navbar-logo">
-            <Link to='/' className="navbar-brand">
+            <a href='/' className="navbar-brand" onClick={() => { closeMenu(); /* full reload */ window.location.href = '/'; }}>
               <img src={image} alt="DumBucks Logo" className="navbar-logo-img" /> 
               <h1 className="navbar-logo-text"><span>um</span>bucks</h1>
-            </Link>
+            </a>
             <button className="menu-toggle" onClick={toggleMenu}>
               {menuOpen ? <FaTimes /> : <FaBars />}
             </button>
