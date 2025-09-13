@@ -7,6 +7,7 @@ import './Earn.css';
 import { Link } from "react-router-dom";
 import Surveys from "../Surveys/Surveys";
 import OfferPartners from "../OfferPartners/OfferPartners";
+import OffeerSurves from "../OffeerSurves/OffeerSurves";
 import Footer from '../Footer/Footer';
 import SEOHead from '../../components/SEO/SEOHead';
 import { seoConfig, structuredDataTemplates } from '../../components/SEO/seoConfig';
@@ -640,6 +641,10 @@ export default function Earn() {
       )}
       <Surveys />
       <OfferPartners />
+      <br />
+      <br />
+
+      <OffeerSurves />
       <br />
       <br />
       <br />

@@ -2,10 +2,10 @@
 export const seoConfig = {
   home: {
     title: "DumBucks - Earn Money Online Fast & Easy",
-    description: "Join DumBucks and start earning money online today! Complete surveys, play games, test apps and get paid instantly. Over $2M paid to users worldwide. Sign up free!",
+    description: "Join DumBucks and start earning money online today! Complete surveys, play games, test apps and get paid instantly. Over $3M paid to users worldwide. Sign up free!",
     keywords: "earn money online, make money fast, paid surveys, cash rewards, online income, free money, get paid online, DumBucks",
     canonical: "/",
-    ogImage: "/og-home.jpg"
+    ogImage: "/image.png"
   },
   
   login: {
@@ -13,7 +13,7 @@ export const seoConfig = {
     description: "Sign in to your DumBucks account to access exclusive earning opportunities. Complete offers, track your earnings, and cash out instantly.",
     keywords: "DumBucks login, sign in, account access, member login",
     canonical: "/signin",
-    ogImage: "/og-login.jpg"
+    ogImage: "/image.png"
   },
   
   register: {
@@ -21,7 +21,7 @@ export const seoConfig = {
     description: "Create your free DumBucks account and start earning money in minutes! Join thousands of users who have already earned over $2M. No fees, instant payouts.",
     keywords: "DumBucks signup, register account, join DumBucks, create account, start earning",
     canonical: "/signup",
-    ogImage: "/og-register.jpg"
+    ogImage: "/image.png"
   },
   
   earn: {
@@ -29,7 +29,7 @@ export const seoConfig = {
     description: "Browse hundreds of earning opportunities on DumBucks. Play games, complete surveys, test apps, and earn cash rewards. New offers added daily!",
     keywords: "earn money, paid offers, surveys, games, app testing, cash rewards, online tasks",
     canonical: "/earn",
-    ogImage: "/og-earn.jpg"
+    ogImage: "/image.png"
   },
   
   faq: {
@@ -37,7 +37,7 @@ export const seoConfig = {
     description: "Find answers to common questions about DumBucks. Learn how to earn money, cash out, troubleshoot issues, and maximize your earnings.",
     keywords: "DumBucks FAQ, help, support, questions, how to earn, cash out help",
     canonical: "/faq",
-    ogImage: "/og-faq.jpg"
+    ogImage: "/image.png"
   },
   
   contest: {
@@ -45,7 +45,7 @@ export const seoConfig = {
     description: "Participate in DumBucks contests and competitions to win extra cash prizes. Weekly challenges, leaderboards, and special events with big rewards!",
     keywords: "DumBucks contest, competitions, cash prizes, leaderboard, challenges, win money",
     canonical: "/contest",
-    ogImage: "/og-contest.jpg"
+    ogImage: "/image.png"
   },
   
   profile: {
@@ -53,7 +53,7 @@ export const seoConfig = {
     description: "Manage your DumBucks account, track earnings, view completed offers, and access your personal dashboard. Monitor your progress and cash out.",
     keywords: "DumBucks profile, dashboard, account management, earnings tracker",
     canonical: "/profile",
-    ogImage: "/og-profile.jpg",
+    ogImage: "/image.png",
     noindex: true // Private page
   },
   
@@ -62,7 +62,7 @@ export const seoConfig = {
     description: "Cash out your DumBucks earnings instantly. Multiple payment methods available including PayPal, gift cards, and cryptocurrency. Minimum $1 withdrawal.",
     keywords: "cash out, withdraw money, PayPal, gift cards, instant payout, DumBucks withdrawal",
     canonical: "/cashout",
-    ogImage: "/og-cashout.jpg"
+    ogImage: "/image.png"
   }
 };
 

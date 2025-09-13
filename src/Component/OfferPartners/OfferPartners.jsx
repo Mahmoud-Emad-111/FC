@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react'
+import React, { useRef, useState, useEffect, useMemo } from 'react'
 import { MdGames } from 'react-icons/md'
 import './OfferPartners.css';
 import image1 from '../../Assets/partners/mobivortex.png';
@@ -16,6 +16,8 @@ import { FaStar, FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import { FaTimes } from 'react-icons/fa';
 import { FiExternalLink } from 'react-icons/fi';
 import { RiStarSFill } from "react-icons/ri";
+import { useAuth } from '../../contexts/AuthContext';
+import { FaLock } from 'react-icons/fa';
 
 
 export default function OfferPartners() {
@@ -171,6 +173,26 @@ export default function OfferPartners() {
  // new: modal state for partner iframe
  const [activePartner, setActivePartner] = useState(null);
 
+ // user level and required levels mapping
+ const { user } = useAuth();
+ const userBalance = Number((user?.wallet ?? user?.total_earnings ?? 0)) || 0;
+ const userLevel = Math.max(0, Math.floor(userBalance / 10));
+ const levels = { 
+   mobivortex: 0, 
+   clickwall: 0, 
+   Excentiv: 1, 
+   Bitcotasks: 1, 
+   Pubscale: 2, 
+   Gleamads: 2, 
+   Notike: 3, 
+   Offery: 1, 
+   Admantium: 2 
+ };
+ const items = useMemo(() => partners.map(p => ({
+   ...p,
+   level: (typeof p.level === 'number' ? p.level : (levels[p.title] ?? levels[p.title?.toLowerCase?.()] ?? 0))
+ })), [partners]);
+
     var settings = {
         dots: false,
         infinite: false,
@@ -303,7 +325,7 @@ export default function OfferPartners() {
             isDraggingRef.current = false;
           }}
         >
-          {partners.map((item, index) => (
+          {items.slice(0, partners.length).map((item, index) => (
             <div key={index} className="partner-item">
               {/* prevent navigation, open modal instead. Ignore clicks when dragging */}
               <a
@@ -313,15 +335,20 @@ export default function OfferPartners() {
                     e.preventDefault();
                     return;
                   }
+                  const isLocked = userLevel < (item.level || 0);
+                  if (isLocked) {
+                    e.preventDefault();
+                    return;
+                  }
                   e.preventDefault();
                   setActivePartner(item);
                 }}
-                className="partner-link"
+                className={`partner-link ${userLevel < (item.level || 0) ? 'locked' : ''}`}
                 style={{
                   background: item.bg || 'transparent',
                 }}
               >
-                <img src={item.image} alt={item.title} />
+                <img src={item.image} alt={item.title} style={userLevel < (item.level || 0) ? { filter: 'blur(2px) grayscale(0.5)' } : undefined} />
                 <div className="play-icon"></div>
                 <div className="partner_title">
 
@@ -338,6 +365,11 @@ export default function OfferPartners() {
                     boxShadow: item.glow?.boxShadow || undefined,
                   }}
                 ></div>
+                <div style={{ position: 'absolute', inset: 0, display: (userLevel < (item.level || 0)) ? 'flex' : 'none', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.35)', zIndex: 4, backdropFilter: 'blur(1px)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, color: '#fff', fontSize: 14 }}>
+                    <FaLock /> <span>Level {item.level} required</span>
+                  </div>
+                </div>
               </a>
             </div>
           ))}

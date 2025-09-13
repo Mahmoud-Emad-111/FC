@@ -209,7 +209,12 @@ export default function Profile() {
     // return `$${(cents / 100000).toFixed(2)}`;
     return `$${(cents)}`;
   };
-
+  //User Levles
+  const wallet = Number(profile?.wallet ?? profile?.total_earnings ?? 0) || 0;
+  const level = Math.max(0, Math.floor(wallet / 10));
+  const currentLevelStart = level * 10;
+  const inLevel = Math.min(10, Math.max(0, wallet - currentLevelStart));
+  const progressPercent = Math.round((inLevel / 10) * 100);
   const cartItmes = [
     {
       title: "Total Earnings",
@@ -222,8 +227,8 @@ export default function Profile() {
       icon: <FaCoins />,
     },
     {
-      title: "Users Referred",
-      number: loading ? "..." : (profile?.referrals_count ?? 0),
+      title: "Current Level",
+      number: level,
       icon: <FaUsers />,
     },
     {
@@ -402,6 +407,21 @@ export default function Profile() {
               <div className="user-details">
                 <h2>{loading ? "Loading..." : profile?.name || "User"}</h2>
                 <p className="join-date">{loading ? "Loading..." : profile?.email || "No email"}</p>
+                {/* User Level */}
+                {(() => {
+               
+                  return (
+                    <div style={{ marginTop: 10 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                        <span style={{ color: '#bbb', fontSize: 13 }}>Level</span>
+                        <span style={{ color: '#fff', fontWeight: 700 }}>Lv. {level} — ${inLevel.toFixed(2)} / $10</span>
+                      </div>
+                      <div style={{ width: '100%', height: 8, background: 'rgba(255,255,255,0.08)', borderRadius: 999, overflow: 'hidden' }}>
+                        <div style={{ width: `${progressPercent}%`, height: '100%', background: 'linear-gradient(90deg, #590106, #ff000d)', boxShadow: '0 0 8px rgba(185, 16, 16, 0.6)' }} />
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
             </div>
           </div>
