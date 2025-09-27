@@ -10,8 +10,8 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 .navbar .profile-avatar-fallback {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   background: var(--btn-color);
   color: white;
   display: flex;
@@ -20,6 +20,13 @@
   font-weight: bold;
   border-radius: 50%;
   font-size: 1rem;
+}
+.navbar .profile-avatar-main{
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  gap: 5px;
+  border-radius: 5px;
 }
 @media (max-width: 576px) {
   .navbar .profile-avatar-fallback {

@@ -249,6 +249,23 @@ export default function OfferPartners() {
       }
     };
   
+  // new: handle mouse wheel -> horizontal scroll
+  const handleWheel = (e) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    // ignore pinch/zoom (ctrl) and let touch devices use native behavior
+    if (e.ctrlKey) return;
+    const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    if (isTouch) return;
+    // convert vertical wheel to horizontal scroll
+    const delta = e.deltaY !== 0 ? e.deltaY : e.deltaX;
+    // smaller multiplier for smoother step
+    const multiplier = 1.25;
+    // prevent page vertical scroll while over the container
+    e.preventDefault();
+    el.scrollBy({ left: delta * multiplier, behavior: 'auto' });
+  };
+
   return (
     <div className='OfferPartners container'> 
       <div className="headIcon">
@@ -288,20 +305,21 @@ export default function OfferPartners() {
         <div
           className="partners-scroll"
           ref={scrollRef}
+          onWheel={handleWheel}
           onPointerDown={(e) => {
-            // only intercept mouse drags; allow touch to use native scrolling on mobile
-            if (e.pointerType && e.pointerType !== 'mouse') return;
+            // منع سحب العناصر بالماوس — فقط السماح للأجهزة اللمسية (touch/pen)
+            if (e.pointerType && e.pointerType === 'mouse') return;
+            // touch/pen handling (ابقَ كما هو للموبايل)
             isDownRef.current = true;
             startXRef.current = e.clientX || 0;
             scrollLeftRef.current = scrollRef.current ? scrollRef.current.scrollLeft : 0;
             isDraggingRef.current = false;
-            // add dragging class to prevent text selection
             scrollRef.current && scrollRef.current.classList.add('dragging');
-            // capture pointer for consistent events
             try { e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); } catch (err) {}
           }}
           onPointerMove={(e) => {
-            if (e.pointerType && e.pointerType !== 'mouse') return; // ignore touch
+            // تجاهل تحريك الماوس
+            if (e.pointerType && e.pointerType === 'mouse') return;
             if (!isDownRef.current || !scrollRef.current) return;
             const x = e.clientX || 0;
             const walk = (startXRef.current - x);
@@ -309,16 +327,14 @@ export default function OfferPartners() {
             scrollRef.current.scrollLeft = scrollLeftRef.current + walk;
           }}
           onPointerUp={(e) => {
-            if (e.pointerType && e.pointerType !== 'mouse') return;
+            if (e.pointerType && e.pointerType === 'mouse') return;
             isDownRef.current = false;
-            // restore
             scrollRef.current && scrollRef.current.classList.remove('dragging');
             try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (err) {}
-            // small timeout to avoid click firing right after drag
             setTimeout(() => { isDraggingRef.current = false; }, 50);
           }}
           onPointerCancel={(e) => {
-            if (e.pointerType && e.pointerType !== 'mouse') return;
+            if (e.pointerType && e.pointerType === 'mouse') return;
             isDownRef.current = false;
             scrollRef.current && scrollRef.current.classList.remove('dragging');
             try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (err) {}

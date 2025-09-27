@@ -248,7 +248,7 @@ export default function Profile() {
         {/* Settings button */}
         <div className="settings-button">
           <button onClick={() => setShowSettings(true)}>
-            <FaCog />
+            <FaCog /> Settings
           </button>
         </div>
 

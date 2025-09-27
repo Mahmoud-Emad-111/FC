@@ -92,7 +92,7 @@ export default function Cashout() {
       id: 2, 
       name: 'visa', 
       image: image2, 
-      minAmount: '$5.00', 
+      minAmount: '$0.25', 
       description: 'Get a virtual VISA gift card',
       requiresAccount: true, // تغيير من false إلى true
       accountLabel: 'Email Address' // إضافة accountLabel
@@ -101,7 +101,7 @@ export default function Cashout() {
       id: 3, 
       name: 'paypal', 
       image: image3, 
-      minAmount: '$5.00', 
+      minAmount: '$0.25', 
       description: 'Withdraw cash directly to your PayPal account',
       requiresAccount: true,
       accountLabel: 'PayPal Email'
@@ -110,7 +110,7 @@ export default function Cashout() {
       id: 4, 
       name: 'letcoin', 
       image: letcoin, 
-      minAmount: '$5.00', 
+      minAmount: '$0.25', 
       description: 'Withdraw cash directly to your Letcoin account',
       requiresAccount: true,
       accountLabel: 'Letcoin Wallet Address'
@@ -119,7 +119,7 @@ export default function Cashout() {
       id: 5, 
       name: 'payeer', 
       image: payeer, 
-      minAmount: '$5.00', 
+      minAmount: '$0.25', 
       description: 'Withdraw cash directly to your Payeer account',
       requiresAccount: true,
       accountLabel: 'Payeer Account ID'

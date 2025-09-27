@@ -46,16 +46,16 @@
 .profile-page .settings-button button {
   background: transparent;
   border: none;
-  color: #ffffff;
-  font-size: 24px;
+  color: var(--btn-color);
+  font-size: 18px;
   cursor: pointer;
   padding: 8px;
-  border-radius: 50%;
+  /* border-radius: 50%; */
   transition: background-color 0.3s;
 }
-.profile-page .settings-button button:hover {
+/* .profile-page .settings-button button:hover {
   background-color: rgba(255, 255, 255, 0.1);
-}
+} */
 .profile-page .top-section {
   display: flex;
   gap: 20px;

@@ -325,3 +325,46 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* make the outer container the scroller and prevent page from scrolling while interacting */
+.partners-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  min-width: 100%;
+  white-space: nowrap;
+  /* prevent wheel scroll chaining to the page */
+  overscroll-behavior: contain;
+}
+
+/* hide default horizontal scrollbar if desired (visual only) */
+.partners-scroll::-webkit-scrollbar {
+  height: 8px;
+  display: none; /* hide on webkit */
+}
+.partners-scroll {
+  scrollbar-width: none; /* firefox */
+  -ms-overflow-style: none; /* ie 10+ */
+}
+
+/* keep children inline/fixed width so horizontal scroll works */
+.partner-item {
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* افتراضي: لا تظهر أي cursor grab على الديسكتوب */
+.OfferPartners .partners-scroll {
+  cursor: default;
+}
+
+/* لكن على الأجهزة الصغيرة (لمسية) نحتفظ بالـ grab لمؤشر أفضل */
+@media (max-width: 768px) {
+  .OfferPartners .partners-scroll {
+    cursor: grab;
+  }
+}
+
+/* keep dragging class behavior for touch if used */
+.OfferPartners .partners-scroll.dragging { user-select: none; cursor: grabbing !important; }

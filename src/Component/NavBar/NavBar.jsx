@@ -62,6 +62,7 @@ export default function NavBar({ toggleSignIn }) {
   const userImage = user?.image || '';
   const userWallet = user?.wallet || '0';
   const userName = user?.name || '';
+  const Email = user?.email || '';
 
   // Mobile nav links
   const navLinks = [
@@ -229,8 +230,11 @@ export default function NavBar({ toggleSignIn }) {
             <div className="btn_auth">
               {loading ? null : isAuthenticated ? (
                 <Link to="/Profile" className="user-info-navbar" onClick={closeMenu}>
-                  <span className="wallet-balance">${userWallet}</span>
-                  <div className="user-name">
+              <button className="mobile-balance cart_dark_model">
+                <span className="refresh-icon"><img src={icon} alt="" /></span>
+                <span className="balance-value">${parseFloat(userWallet || 0).toFixed(2)}</span>
+              </button>       
+                <div className="user-name">
                     {userImage ? (
                       <img
                         src={userImage}
@@ -238,9 +242,15 @@ export default function NavBar({ toggleSignIn }) {
                         className="profile-avatar"
                       />
                     ) : (
-                      <div className="profile-avatar-fallback">
-                        {userName ? userName.charAt(0).toUpperCase() : "U"}
+                    <div className='cart_dark_model profile-avatar-main'>
+                       <div className="profile-avatar-fallback ">
+                        {Email ? Email.charAt(0).toUpperCase() : "U"}
                       </div>
+                      <div>
+                        {userName ? userName.split(' ')[0] : userName}
+
+                      </div>
+                    </div>
                     )}
                     {/* <span className="profile-username">{userName}</span> */}
                   </div>

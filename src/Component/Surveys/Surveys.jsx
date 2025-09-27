@@ -10,56 +10,56 @@ export default function Surveys() {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
                 {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
                 {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
                 {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
         {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
         {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
         {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
         {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
                 
@@ -67,28 +67,28 @@ export default function Surveys() {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
                 {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
                 {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
                 {
             icon:<TbMoneybag  />,
             title:"Mobile Ga...",
             time:"3 mins",
-            price:"$25.50",
+            price:"25.50",
             rate:"4.6",
         },
         
@@ -105,7 +105,7 @@ export default function Surveys() {
         <div className="SurveysContent container">
                 <div className="publicItem">
 
-                <OfferCart icon={<MdOutlineDiamond  />}  name='Premium...' task='2 mins' price='$ 0.10' rate='5'  />
+                <OfferCart icon={<MdOutlineDiamond  />}  name='Premium...' task='2 mins' price='0.10' rate='5'  />
                 </div>
 
             <div className="PrivateItems">
