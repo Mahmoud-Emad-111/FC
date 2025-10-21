@@ -222,7 +222,7 @@ export default function NavBar({ toggleSignIn }) {
                   <div className='linkMenue-content cart_dark'>
                     <Link to="/bonuses" onClick={closeMenu}><TbFileInvoice /> <span>Quests</span></Link>
                     <Link to="/leaderboard" onClick={closeMenu}><FaTrophy /> <span>Leaderboard</span></Link>
-                    {/* <Link to="#" onClick={handleInviteFriends}><IoMdPersonAdd /> <span>Invite friends</span></Link> */}
+                    <Link to="#"  onClick={handleInviteFriends}><IoMdPersonAdd /> <span>Invite friends</span></Link>
                   </div>
                 </div>
               )}
@@ -280,7 +280,7 @@ export default function NavBar({ toggleSignIn }) {
             <div className='linkMenue-content cart_dark'>
               <Link to="/bonuses" onClick={closeMobileRewardsMenu}><TbFileInvoice /> <span>Quests</span></Link>
               <Link to="/leaderboard" onClick={closeMobileRewardsMenu}><FaTrophy /> <span>Leaderboard</span></Link>
-              {/* <Link to="#" onClick={(e) => { closeMobileRewardsMenu(); handleInviteFriends(e); }}><IoMdPersonAdd /> <span>Invite friends</span></Link> */}
+              <Link to="#"  onClick={(e) => { closeMobileRewardsMenu(); handleInviteFriends(e); }}><IoMdPersonAdd /> <span>Invite friends</span></Link>
             </div>
           </div>
         </div>
@@ -289,7 +289,7 @@ export default function NavBar({ toggleSignIn }) {
       {/* Invite Friends Modal */}
       {showInviteModal && (
         <div className="modal-overlay" onClick={() => setShowInviteModal(false)}>
-          <div className="modal-content invite-modal" onClick={e => e.stopPropagation()}>
+          <div className="modal-content invite-modal cart_dark_model" onClick={e => e.stopPropagation()}>
             <button
               className="modal-close"
               onClick={() => setShowInviteModal(false)}

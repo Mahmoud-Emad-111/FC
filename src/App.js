@@ -92,6 +92,7 @@ function AppContent() {
         </div>
       )}
       <Routes>
+        <Route path="/ref/:id" element={<HomeWrapper />} />
         <Route path="/" element={<HomeWrapper />} />
         <Route path="/signup" element={<SignIn />} />
         <Route path="/signin" element={<SignIn />} />

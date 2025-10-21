@@ -239,3 +239,42 @@
   margin-bottom: 0.5rem;
   font-size: 1rem;
 }/*# sourceMappingURL=Cashout.css.map */
+
+/* Payment progress row under each payment method */
+.Cashout .Payment-methods .items .item .payment-progress-row {
+  width: 100%;
+  padding: 8px 6px 12px;
+  box-sizing: border-box;
+}
+.Cashout .Payment-methods .items .item .progress-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  margin-bottom: 6px;
+}
+.Cashout .Payment-methods .items .item .progress-labels .balance-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--btn-color);
+  font-weight: 700;
+}
+.Cashout .Payment-methods .items .item .progress-labels .min-right {
+  color: #bfc3d6;
+}
+.Cashout .Payment-methods .items .item .progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.Cashout .Payment-methods .items .item .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #360101,var(--btn-color));
+  width: 0%;
+  transition: width 500ms cubic-bezier(.2,.9,.2,1);
+  will-change: width;
+}

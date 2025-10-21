@@ -21,6 +21,7 @@ export default function Cashout() {
   const [amountValue, setAmountValue] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(null);
+  const [animateProgress, setAnimateProgress] = useState(false);
 
   // Modal state
   const [modalState, setModalState] = useState({
@@ -65,8 +66,11 @@ export default function Cashout() {
       try {
         setLoading(true);
         const response = await https.get('/Cashout/stats');
+        console.log('Cashout stats response:', response?.data);
         if (response.data) {
-          setCashoutStats(response.data);
+          // if API nests data under `data`, accept both shapes
+          const payload = response.data.data || response.data;
+          setCashoutStats(payload);
         }
       } catch (error) {
         console.error('Error fetching cashout stats:', error);
@@ -77,6 +81,17 @@ export default function Cashout() {
 
     fetchCashoutStats();
   }, []);
+
+  // trigger progress bar animation after stats load
+  useEffect(() => {
+    if (cashoutStats) {
+      // small delay to allow DOM paint then animate
+      const t = setTimeout(() => setAnimateProgress(true), 120);
+      return () => clearTimeout(t);
+    } else {
+      setAnimateProgress(false);
+    }
+  }, [cashoutStats]);
 
   const paymentMethods = [
     { 
@@ -210,16 +225,39 @@ export default function Cashout() {
                 <div className="MostPopular">
                     <h2>Most Popular</h2>
                     <div className="items">
-                        {paymentMethods.map((payment) => (
-                            <div 
-                                key={payment.id} 
-                                className="item" 
-                                onClick={() => openPaymentModal(payment)}
-                            >
-                                <h3>{payment.name}</h3>
-                                <img src={payment.image} alt={payment.name} />
-                            </div>
-                        ))}
+                        {paymentMethods.map((payment, index) => {
+                            const currentBalance = parseFloat(cashoutStats?.current_balance || 0) || 0;
+                            const minVal = parseFloat(String(payment.minAmount || '').replace('$', '')) || 0;
+                            const percent = minVal <= 0 ? 100 : Math.min(100, Math.round((currentBalance / minVal) * 100));
+                            const displayBalance = currentBalance.toFixed(2);
+                            const delayMs = index * 80; // stagger animation
+                            return (
+                                <div 
+                                    key={payment.id} 
+                                    className="item" 
+                                    onClick={() => openPaymentModal(payment)}
+                                >
+                                    <h3>{payment.name}</h3>
+                                    <img src={payment.image} alt={payment.name} />
+                                    {/* progress row: shows current balance and min amount + progress bar */}
+                                    <div className="payment-progress-row">
+                                        <div className="progress-labels">
+                                          <span className="balance-left">${displayBalance}</span>
+                                          <span className="min-right">min {payment.minAmount}</span>
+                                        </div>
+                                        <div className="progress-bar" aria-hidden>
+                                          <div
+                                            className="progress-fill"
+                                            style={{
+                                              width: animateProgress ? `${percent}%` : '0%',
+                                              transitionDelay: `${delayMs}ms`
+                                            }}
+                                          />
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
                 <p>The merchants represented are not sponsors of the rewards or otherwise affiliated with Tango Card, Inc. The logos and other identifying marks attached are trademarks of and owned by each represented company and/or its affiliates. Please visit each company's website for additional terms and conditions.</p>

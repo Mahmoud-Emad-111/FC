@@ -25,8 +25,8 @@ export default function OfferPartners() {
     const partners=[
         {
             image:image1,
-            title:"mobivortex",
-            link:'https://timewall.io/',
+            title:"Mobivortex",
+            link:'https://vortexwall.com',
             bg: 'linear-gradient(160deg, #181818, #202020, rgba(169,77,255,0.12))',
             glow: { background: 'linear-gradient(90deg,rgba(169,77,255,0) 0%,rgba(169,77,255,1) 50%,rgba(169,77,255,0) 100%)', boxShadow: '0 0 12px rgba(169,77,255,0.9), 0 0 24px rgba(169,77,255,0.6)' },
             iframe: <iframe 
@@ -37,7 +37,7 @@ export default function OfferPartners() {
         },
         {
             image:image8,
-            title:"clickwall",
+            title:"Clickwall",
             link:'https://clickwall.net',
             bg: 'linear-gradient(160deg,#181818,#202020,rgba(255, 255, 255, 0.3))',
             glow: { background: 'linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,5) 50%,rgba(255,255,255,0) 100%)', boxShadow: '0 0 12px rgba(255, 255, 255, 0.9), 0 0 24px rgba(255, 255, 255, 0.6)' },
@@ -134,7 +134,7 @@ export default function OfferPartners() {
     },
     {
       image:image6,
-      title:"Admantium",
+      title:"admantum",
       link:'https://www.admantum.com',
       bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
   glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
@@ -144,12 +144,42 @@ export default function OfferPartners() {
     },
     {
       image:image9,
-      title:"Admantium",
-      link:'https://www.admantum.com',
+      title:"adspiritmedia",
+      link:'https://www.adspiritmedia.com',
      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
   glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
        frameborder="0" src={`https://offerwall.adspiritmedia.com/10356/${userId}`}/>
+
+    },
+    {
+      image:'https://revtoo.com/assets/offerwall/images/revtoo-dark.svg',
+      title:"revtoo",
+      link:'https://revtoo.com',
+      bg: 'linear-gradient( 180deg, rgb(24, 24, 24), rgb(32, 32, 32), rgb(92 225 230 / 36%))',
+      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+      frameborder="0" src={`https://revtoo.com/offerwall/fsjf4n8wj6b78ejh2kk9b4l5jwrexf/${userId}`}/>
+
+    },
+       {
+      image:'https://www.prizesloot.net/dashboard/assets/images/brand/logo-3.png',
+      title:"prizesloot",
+      link:'https://prizesloot.net',
+      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+      frameborder="0" src={`https://prizesloot.net/iframe?app_id=187&user_id${userId}`}/>
+
+    },
+         {
+      image:'https://adswedmedia.com/asset/storage/photos/logo-img.png',
+      title:"adswedmedia",
+      link:'https://adswedmedia.com',
+      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+      frameborder="0" src={`https://adswedmedia.com/offer/Lx8Ac8/${userId}`}/>
 
     },
   //  {
@@ -180,13 +210,13 @@ export default function OfferPartners() {
  const levels = { 
    mobivortex: 0, 
    clickwall: 0, 
-   Excentiv: 1, 
-   Bitcotasks: 1, 
-   Pubscale: 2, 
-   Gleamads: 2, 
-   Notike: 3, 
-   Offery: 1, 
-   Admantium: 2 
+   Excentiv: 0, 
+   Bitcotasks: 0, 
+   Pubscale: 0, 
+   Gleamads: 0, 
+   Notike: 0, 
+   Offery: 0, 
+   Admantium: 0 
  };
  const items = useMemo(() => partners.map(p => ({
    ...p,
@@ -249,23 +279,6 @@ export default function OfferPartners() {
       }
     };
   
-  // new: handle mouse wheel -> horizontal scroll
-  const handleWheel = (e) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    // ignore pinch/zoom (ctrl) and let touch devices use native behavior
-    if (e.ctrlKey) return;
-    const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    if (isTouch) return;
-    // convert vertical wheel to horizontal scroll
-    const delta = e.deltaY !== 0 ? e.deltaY : e.deltaX;
-    // smaller multiplier for smoother step
-    const multiplier = 1.25;
-    // prevent page vertical scroll while over the container
-    e.preventDefault();
-    el.scrollBy({ left: delta * multiplier, behavior: 'auto' });
-  };
-
   return (
     <div className='OfferPartners container'> 
       <div className="headIcon">
@@ -305,36 +318,37 @@ export default function OfferPartners() {
         <div
           className="partners-scroll"
           ref={scrollRef}
-          onWheel={handleWheel}
-          onPointerDown={(e) => {
-            // منع سحب العناصر بالماوس — فقط السماح للأجهزة اللمسية (touch/pen)
-            if (e.pointerType && e.pointerType === 'mouse') return;
-            // touch/pen handling (ابقَ كما هو للموبايل)
-            isDownRef.current = true;
-            startXRef.current = e.clientX || 0;
-            scrollLeftRef.current = scrollRef.current ? scrollRef.current.scrollLeft : 0;
-            isDraggingRef.current = false;
-            scrollRef.current && scrollRef.current.classList.add('dragging');
-            try { e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); } catch (err) {}
-          }}
+          // onPointerDown={(e) => {
+          //   // only intercept mouse drags; allow touch to use native scrolling on mobile
+          //   if (e.pointerType && e.pointerType !== 'mouse') return;
+          //   isDownRef.current = true;
+          //   startXRef.current = e.clientX || 0;
+          //   scrollLeftRef.current = scrollRef.current ? scrollRef.current.scrollLeft : 0;
+          //   isDraggingRef.current = false;
+          //   // add dragging class to prevent text selection
+          //   scrollRef.current && scrollRef.current.classList.add('dragging');
+          //   // capture pointer for consistent events
+          //   try { e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId); } catch (err) {}
+          // }}
           onPointerMove={(e) => {
-            // تجاهل تحريك الماوس
-            if (e.pointerType && e.pointerType === 'mouse') return;
+            if (e.pointerType && e.pointerType !== 'mouse') return; // ignore touch
             if (!isDownRef.current || !scrollRef.current) return;
             const x = e.clientX || 0;
             const walk = (startXRef.current - x);
             if (Math.abs(walk) > 5) isDraggingRef.current = true;
             scrollRef.current.scrollLeft = scrollLeftRef.current + walk;
           }}
-          onPointerUp={(e) => {
-            if (e.pointerType && e.pointerType === 'mouse') return;
-            isDownRef.current = false;
-            scrollRef.current && scrollRef.current.classList.remove('dragging');
-            try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (err) {}
-            setTimeout(() => { isDraggingRef.current = false; }, 50);
-          }}
+          // onPointerUp={(e) => {
+          //   if (e.pointerType && e.pointerType !== 'mouse') return;
+          //   isDownRef.current = false;
+          //   // restore
+          //   scrollRef.current && scrollRef.current.classList.remove('dragging');
+          //   try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (err) {}
+          //   // small timeout to avoid click firing right after drag
+          //   setTimeout(() => { isDraggingRef.current = false; }, 50);
+          // }}
           onPointerCancel={(e) => {
-            if (e.pointerType && e.pointerType === 'mouse') return;
+            if (e.pointerType && e.pointerType !== 'mouse') return;
             isDownRef.current = false;
             scrollRef.current && scrollRef.current.classList.remove('dragging');
             try { e.target.releasePointerCapture && e.target.releasePointerCapture(e.pointerId); } catch (err) {}
