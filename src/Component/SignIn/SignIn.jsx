@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FcGoogle } from 'react-icons/fc';
+import { FcGoogle, FcSteam } from 'react-icons/fc';
 import { FaFacebook } from 'react-icons/fa';
 import { FiMail, FiLock, FiEye, FiEyeOff, FiX } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
@@ -8,6 +8,7 @@ import https from '../https';
 import SEOHead from '../../components/SEO/SEOHead';
 import { seoConfig } from '../../components/SEO/seoConfig';
 import { useAuth } from '../../contexts/AuthContext';
+import { SiSteam } from 'react-icons/si';
 
 export default function SignIn({ toggleSignIn }) {
    const [email, setEmail] = useState('');
@@ -248,6 +249,10 @@ export default function SignIn({ toggleSignIn }) {
           <button className="social-button google-button" onClick={handleGoogleLogin}>
             <FcGoogle />
             <span>Sign in with Google</span>
+          </button>
+          <button className="social-button steam-button" >
+            <SiSteam />
+            <span>Sign in with Steam</span>
           </button>
           
           {/* <button className="social-button facebook-button" onClick={handleFacebookLogin}>

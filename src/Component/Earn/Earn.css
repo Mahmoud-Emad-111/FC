@@ -194,7 +194,12 @@
   overflow-y: hidden;
   position: relative;
   padding: 10px 0;
-  overscroll-behavior: contain; /* prevent scroll chaining to body */
+  /* allow vertical page scrolling when user swipes vertically inside the offers area on touch devices
+     but keep horizontal scroll behavior for the container itself */
+  overscroll-behavior-x: contain; /* prevent horizontal scroll chaining */
+  overscroll-behavior-y: auto; /* allow vertical scroll chaining to the page */
+  /* allow vertical pan gestures to pass to the page; enable horizontal when user intends */
+  touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
 }
 

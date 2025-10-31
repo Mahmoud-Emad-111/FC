@@ -5,6 +5,7 @@ import { FiMail, FiLock, FiEye, FiEyeOff, FiUser, FiX, FiGift } from 'react-icon
 import { Link } from 'react-router-dom';
 import './SignUp.css';
 import https from '../https';
+import { SiSteam } from 'react-icons/si';
 
 export default function SignUp({ toggleSignUp }) {
   const [form, setForm] = useState({
@@ -131,6 +132,12 @@ export default function SignUp({ toggleSignUp }) {
                    <FcGoogle />
                    <span>Sign in with Google</span>
                  </button>
+
+    <button className="social-button steam-button" style={{backgroundColor:'#2c2d42ff',color:'white', border:'1px solid #4b5563' }}>
+            <SiSteam />
+            <span>Sign in with Steam</span>
+          </button>
+          
           {/* <button className="social-button facebook-button" type="button" onClick={handleFacebookLogin}>
             <FaFacebook />
             <span>Sign in with Facebook</span>
