@@ -3,6 +3,7 @@ import { TbCashRegister, TbFileInvoice } from 'react-icons/tb'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import './NavBar.css';
 import './InviteModal.css';
+import './custom-notif-dropdown.css';
 import { SlKey } from 'react-icons/sl'
 import { FaBars, FaMoneyBillTransfer, FaRegUser, FaTrophy } from 'react-icons/fa6';
 import { FaGift, FaTimes } from 'react-icons/fa';
@@ -17,10 +18,12 @@ import https from '../https';
 import { useAuth } from '../../contexts/AuthContext';
 import { FaWhatsapp, FaFacebookF, FaTelegram, FaCopy, FaRedo } from 'react-icons/fa';
 import image from '../../Assets/image.png';
-import { FaBell, FaSyncAlt } from 'react-icons/fa';
+import { FaBell } from 'react-icons/fa';
 import icon from '../../Assets/image.png';
+import Pusher from 'pusher-js';
+
 export default function NavBar({ toggleSignIn }) {
-  const { isAuthenticated, user, logout, loading } = useAuth();
+  const { isAuthenticated, user, loading } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
@@ -32,16 +35,20 @@ export default function NavBar({ toggleSignIn }) {
   const [isSmall, setIsSmall] = useState(window.innerWidth < 800);
   const [mobileRewardsOpen, setMobileRewardsOpen] = useState(false);
 
-  // For mobile nav indicator
+  // Notifications state
+  const [notifications, setNotifications] = useState([]); // each: {id, data:{title,body,action_url,extra}, read_at}
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notifOpen, setNotifOpen] = useState(false);
+
   const location = useLocation();
   const navLinksRef = useRef([]);
   const indicatorRef = useRef();
+  const notifDropdownRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll);
     
-    // إضافة مراقبة لتغيير حجم الشاشة
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 853);
       setIsSmall(window.innerWidth < 800);
@@ -51,20 +58,27 @@ export default function NavBar({ toggleSignIn }) {
       }
     };
     window.addEventListener('resize', handleResize);
+
+    const handleClickOutside = (e) => {
+      if (notifDropdownRef.current && !notifDropdownRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
 
-  // استخدام بيانات المستخدم من AuthContext
+  // Using user data
   const userImage = user?.image || '';
   const userWallet = user?.wallet || '0';
   const userName = user?.name || '';
   const Email = user?.email || '';
 
-  // Mobile nav links
   const navLinks = [
     { to: "/Earn", label: "earn", icon: <FaMoneyBillTransfer /> },
     { to: "/Cashout", label: "cashout", icon: <BiMoneyWithdraw /> },
@@ -72,7 +86,6 @@ export default function NavBar({ toggleSignIn }) {
     { to: "/Profile", label: "Rewards", icon: <FaGift /> }
   ];
 
-  // Move indicator on active link
   useEffect(() => {
     if (!navLinksRef.current) return;
     const activeIdx = navLinks.findIndex(link => location.pathname.startsWith(link.to));
@@ -85,11 +98,9 @@ export default function NavBar({ toggleSignIn }) {
     }
   }, [location.pathname]);
 
-  // Menu toggles
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
 
-  // Mobile Rewards submenu controls
   const openMobileRewardsMenu = (e) => {
     e.preventDefault();
     setMobileRewardsOpen(true);
@@ -101,7 +112,6 @@ export default function NavBar({ toggleSignIn }) {
     if (menuOpen) setMenuOpen(false);
   };
 
-  // Local Sign In modal toggle (fallback when no prop is provided)
   const handleToggleSignIn = () => {
     setShowSignIn(v => !v);
     if (menuOpen) setMenuOpen(false);
@@ -110,9 +120,7 @@ export default function NavBar({ toggleSignIn }) {
   const handleInviteFriends = (e) => {
     e.preventDefault();
     setShowInviteModal(true);
-    if (isMobile) {
-      setMenuOpen(false);
-    }
+    if (isMobile) setMenuOpen(false);
   };
 
   const copyToClipboard = () => {
@@ -127,16 +135,114 @@ export default function NavBar({ toggleSignIn }) {
   };
 
   const generateNewLink = () => {
-    // In a real app, you would call an API to generate a new link
-    // For now, we'll just simulate it with a random string
     const randomString = Math.random().toString(36).substring(2, 8);
     setReferralLink(`http://dumbucks.com/ref/${randomString}`);
   };
 
-  // تحقق من حالة btn-Fake-Lead في localStorage
   const showFakeLead = localStorage.getItem('btn-Live-Lead') == 'false' ? false : true;
 
-  // Mobile topbar component (rendered only if authenticated)
+  // Fetch notifications list
+  const fetchNotifications = async () => {
+    try {
+      const { data } = await https.get('/user/notifications');
+      setNotifications(Array.isArray(data?.data) ? data.data : []);
+      setUnreadCount(Number(data?.unread_count || 0));
+    } catch (e) {
+      // Non-blocking
+      console.error('Failed to fetch notifications', e);
+    }
+  };
+
+  // Subscribe to user channel for real-time notifications
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id) return;
+
+    fetchNotifications();
+
+    // ربط مع قناة عامة في Pusher
+    const pusher = new Pusher('b11a6020153faceec728', {
+      cluster: 'eu'
+    });
+    const channelName = `App.Models.User.${user.id}`;
+    const channel = pusher.subscribe(channelName);
+    // استقبال إشعار Laravel الافتراضي
+    channel.bind('Illuminate\\Notifications\\Events\\BroadcastNotificationCreated', function(data) {
+      console.log('Pusher notification event received:', data);
+      setNotifications(prev => [{ id: data?.id || String(Date.now()), data: data, read_at: null }, ...prev].slice(0, 50));
+      setUnreadCount(prev => prev + 1);
+    });
+    // استقبال event AdminPusherNotification
+    channel.bind('AdminPusherNotification', function(data) {
+      console.log('AdminPusherNotification event received:', data);
+      setNotifications(prev => [{ id: String(Date.now()), data: data, read_at: null }, ...prev].slice(0, 50));
+      setUnreadCount(prev => prev + 1);
+    });
+    return () => {
+      try { channel.unbind('Illuminate\\Notifications\\Events\\BroadcastNotificationCreated'); } catch (_) {}
+      try { channel.unbind('AdminPusherNotification'); } catch (_) {}
+      try { pusher.unsubscribe(channelName); pusher.disconnect(); } catch (_) {}
+    };
+  }, [isAuthenticated, user?.id]);
+
+  // ربط Pusher مثل FakeLead
+  useEffect(() => {
+    // جلب user_id من localStorage
+    const userId = localStorage.getItem('ID');
+    if (!userId) return;
+
+    // إعدادات Pusher من .env
+    const key = process.env.REACT_APP_PUSHER_KEY || 'b11a6020153faceec728';
+    const cluster = process.env.REACT_APP_PUSHER_CLUSTER || 'eu';
+
+    const pusher = new Pusher(key, {
+      cluster,
+      forceTLS: true,
+    });
+
+    // قناة المستخدم المحدد
+    const channelName = `App.Models.User.${userId}`;
+    const channel = pusher.subscribe(channelName);
+
+    // استقبال الإشعار
+    const onNotification = (data) => {
+      console.log('Pusher notification:', data);
+      setNotifications(prev => [{ id: data?.id || String(Date.now()), data: data, read_at: null }, ...prev].slice(0, 50));
+      setUnreadCount(prev => prev + 1);
+    };
+    channel.bind('Illuminate\\Notifications\\Events\\BroadcastNotificationCreated', onNotification);
+
+    return () => {
+      try { channel.unbind('Illuminate\\Notifications\\Events\\BroadcastNotificationCreated', onNotification); } catch (_) {}
+      try { pusher.unsubscribe(channelName); } catch (_) {}
+      try { pusher.disconnect(); } catch (_) {}
+    };
+  }, []);
+
+  // Mark single notification read
+  const markAsRead = async (id) => {
+    try {
+      await https.post(`/user/notifications/read/${id}`);
+      setNotifications(prev => prev.map(n => (n.id === id ? { ...n, read_at: new Date().toISOString() } : n)));
+      setUnreadCount(prev => Math.max(0, prev - 1));
+    } catch (e) {
+      console.error('Failed to mark as read', e);
+    }
+  };
+
+  // Mark all as read
+  const markAllAsRead = async () => {
+    try {
+      await https.post('/user/notifications/read-all');
+      setNotifications(prev => prev.map(n => ({ ...n, read_at: new Date().toISOString() })));
+      setUnreadCount(0);
+    } catch (e) {
+      console.error('Failed to mark all as read', e);
+    }
+  };
+
+  // Toggle dropdown open/close
+  const toggleNotif = () => setNotifOpen(v => !v);
+
   const MobileTopBar = isSmall && isAuthenticated ? (
     <div className="navbar-container navbar-mobile">
       <div className="navbar-mobile-left">
@@ -151,12 +257,54 @@ export default function NavBar({ toggleSignIn }) {
         </button>
       </div>
       <div className="navbar-mobile-right">
-        <button className="mobile-bell" aria-label="Notifications"><FaBell /></button>
+        <button className="mobile-bell" aria-label="Notifications" onClick={toggleNotif}>
+          <FaBell className={notifOpen ? 'bell-active' : ''} />
+          {unreadCount > 0 && <span className="badge-dot" />}
+        </button>
+        {notifOpen && (
+          <div className="notifications-dropdown custom-notif-dropdown mobile-notif-dropdown">
+            <div className="notifications-header">
+              <span className="head_text">notifications</span>
+              {unreadCount > 0 && (
+                <button className="mark-all" onClick={markAllAsRead}>Mark all as read</button>
+              )}
+            </div>
+            <div className="notifications-list">
+              {notifications.length === 0 ? (
+                <div className="empty">No notifications yet</div>
+              ) : (
+                notifications.map((n) => {
+                  const title = n?.data?.title ?? 'إشعار';
+                  const body = n?.data?.body ?? '';
+                  const actionUrl = n?.data?.action_url;
+                  const isRead = !!n.read_at;
+                  return (
+                    <div key={n.id} className={`notif-item ${isRead ? 'read' : 'unread'}`}>
+                      <div className="notif-texts" onClick={() => !isRead && markAsRead(n.id)}>
+                        <div className="notif-title">{title}</div>
+                        <div className="notif-body">{body}</div>
+                      </div>
+                      <div className="notif-actions">
+                        {!isRead && (
+                          <button title="Mark all as read" onClick={() => markAsRead(n.id)}>
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="11" fill="#e50914"/><path d="M7 11.5L10 14.5L15 9.5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                          </button>
+                        )}
+                        {actionUrl && (
+                          <a className="notif-link" href={actionUrl} target="_blank" rel="noreferrer">عرض</a>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   ) : null;
 
-  // داخل الـ return الرئيسي
   return (
     <>
       {MobileTopBar}
@@ -165,7 +313,6 @@ export default function NavBar({ toggleSignIn }) {
           <div className="NavBar-mobile">
             <div className="container">
               <div className="navbar-links" style={{ position: "relative" }}>
-                {/* <div className="nav-indicator" ref={indicatorRef}></div> */}
                 {navLinks.map((link, idx) => {
                   const isRewards = link.label === "Rewards";
                   const onClickHandler = isMobile && isRewards ? openMobileRewardsMenu : closeMenu;
@@ -186,9 +333,9 @@ export default function NavBar({ toggleSignIn }) {
           </div>
         )}
   
-    <div className={`navbar-container main_navBar ${isAuthenticated && isSmall ? 'hidden-on-small' : ''}`}>
+        <div className={`navbar-container main_navBar ${isAuthenticated && isSmall ? 'hidden-on-small' : ''}`}>
           <div className="navbar-logo">
-            <a href='/' className="navbar-brand" onClick={() => { closeMenu(); /* full reload */ window.location.href = '/'; }}>
+            <a href='/' className="navbar-brand" onClick={() => { closeMenu(); window.location.href = '/'; }}>
               <img src={image} alt="DumBucks Logo" className="navbar-logo-img" /> 
               <h1 className="navbar-logo-text"><span>um</span>bucks</h1>
             </a>
@@ -229,35 +376,78 @@ export default function NavBar({ toggleSignIn }) {
             </div>
             <div className="btn_auth">
               {loading ? null : isAuthenticated ? (
-                <Link to="/Profile" className="user-info-navbar" onClick={closeMenu}>
-              <button className="mobile-balance cart_dark_model">
-                <span className="refresh-icon"><img src={icon} alt="" /></span>
-                <span className="balance-value">${parseFloat(userWallet || 0).toFixed(2)}</span>
-              </button>       
-                <div className="user-name">
+                <div className="user-info-navbar">
+                  <button className="mobile-balance cart_dark_model">
+                    <span className="refresh-icon"><img src={icon} alt="" /></span>
+                    <span className="balance-value">${parseFloat(userWallet || 0).toFixed(2)}</span>
+                  </button>       
+                  <div className="profile-avatar-main cart_dark_model">
                     {userImage ? (
-                      <img
-                        src={userImage}
-                        alt="profile"
-                        className="profile-avatar"
-                      />
+                      <img src={userImage} alt="profile" className="profile-avatar" />
                     ) : (
-                    <div className='cart_dark_model profile-avatar-main'>
-                       <div className="profile-avatar-fallback ">
-                        {Email ? Email.charAt(0).toUpperCase() : "U"}
-                      </div>
-                      <div>
-                        {userName ? userName.split(' ')[0] : userName}
-
-                      </div>
-                    </div>
+                      <>
+                        <div className="profile-avatar-fallback ">
+                          {Email ? Email.charAt(0).toUpperCase() : "U"}
+                        </div>
+                        <div>
+                          {userName ? userName.split(' ')[0] : userName}
+                        </div>
+                      </>
                     )}
-                    {/* <span className="profile-username">{userName}</span> */}
                   </div>
-                  <span className="notification-bell">
-                    <IoNotificationsSharp />
-                  </span>
-                </Link>
+
+                  {/* Notifications */}
+                  <div className="notifications-wrapper" ref={notifDropdownRef}>
+                    <button className="notification-bell" onClick={toggleNotif} aria-label="Notifications">
+                      <FaBell style={{ fontSize: 23, color: '#f11423' }} />
+                      {unreadCount > 0 && <span className="badge">{unreadCount > 99 ? '99+' : unreadCount}</span>}
+                    </button>
+                    {notifOpen && (
+                      <div className="notifications-dropdown custom-notif-dropdown cart_model_dark">
+                        <div className="notifications-header">
+                          <span style={{fontWeight:'bold',fontSize:'1.2rem',color:'#f11423',letterSpacing:'1px'}}>Notifications</span>
+                          {unreadCount > 0 && (
+                            <button className="mark-all" onClick={markAllAsRead} style={{background:'#f11423',color:'#fff',borderRadius:'7px',padding:'4px 14px',marginLeft:'10px',border:'none',cursor:'pointer',fontWeight:'bold'}}>Mark all as read</button>
+                          )}
+                        </div>
+                        <div className="notifications-list">
+                          {notifications.length === 0 ? (
+                            <div className="empty" style={{textAlign:'center',color:'#888',padding:'1.5rem'}}>No notifications yet</div>
+                          ) : (
+                            notifications.map((n) => {
+                              const title = n?.data?.title ?? 'إشعار';
+                              const body = n?.data?.body ?? '';
+                              const actionUrl = n?.data?.action_url;
+                              const isRead = !!n.read_at;
+                              return (
+                                <div key={n.id} className={`notif-item ${isRead ? 'read' : 'unread'}`} style={{
+                                 color:'white',
+                                  transition:'background 0.3s',
+                                  position:'relative',
+                                }}>
+                                  <div className="notif-texts" style={{cursor:!isRead?'pointer':'default',padding:'10px 16px'}} onClick={() => !isRead && markAsRead(n.id)}>
+                                    <div className="notif-title" style={{fontWeight:'bold',fontSize:'1.05rem',color:'#f11423'}}>{title}</div>
+                                    <div className="notif-body" style={{color:'white',marginTop:'2px'}}>{body}</div>
+                                  </div>
+                                  <div className="notif-actions" style={{position:'absolute',top:'10px',right:'16px'}}>
+                                    {!isRead && (
+                                      <button title="تحديد كمقروء" onClick={() => markAsRead(n.id)} style={{background:'none',border:'none',cursor:'pointer'}}>
+                                        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="11" fill="#f11423"/><path d="M7 11.5L10 14.5L15 9.5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                                      </button>
+                                    )}
+                                    {actionUrl && (
+                                      <a className="notif-link" href={actionUrl} target="_blank" rel="noreferrer" style={{color:'#f11423',fontWeight:'bold',marginLeft:'8px',textDecoration:'underline'}}>عرض</a>
+                                    )}
+                                  </div>
+                                </div>
+                              );
+                            })
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               ) : (
                 <>
                   <button className="signin-btn" onClick={toggleSignIn || handleToggleSignIn}>
@@ -363,6 +553,7 @@ export default function NavBar({ toggleSignIn }) {
       {showSignIn && <SignIn toggleSignIn={handleToggleSignIn} />}
       {showSignUp && <SignUp toggleSignIn={handleToggleSignIn} toggleSignUp={toggleSignUp} />}
       {showFakeLead && <FakeLead />}
+      {/* <NotificationSender /> */}
     </>
   )
 }
