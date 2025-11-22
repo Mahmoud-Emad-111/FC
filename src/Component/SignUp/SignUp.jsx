@@ -69,29 +69,25 @@ export default function SignUp({ toggleSignUp }) {
     }
 
     try {
-      console.log('📝 Attempting registration...');
-
-      const response = await https.post('/user/Register', {
+      // Check for invite code in localStorage
+      const inviteCode = localStorage.getItem('invite_code');
+      const payload = {
         name: form.name,
         email: form.email,
         password: form.password,
         password_confirmation: form.confirmPassword
-        // referral_code سيتم إضافته لاحقاً عند تطبيق نظام الإحالة
-      });
+      };
+      if (inviteCode) payload.invite_code = inviteCode;
 
-      console.log('✅ Registration response:', response.data);
+      const response = await https.post('/user/Register', payload);
 
       if (response.data.status === 'success') {
-        console.log('🎉 Registration successful!');
-
-        // Redirect to Profile with refresh
-        window.location.href = '/Earn';
-
+        if (inviteCode) localStorage.removeItem('invite_code');
+        window.location.href = '/Profile';
       } else {
         setError(response.data.message || 'Registration failed');
       }
     } catch (error) {
-      console.error('❌ Registration failed:', error);
       if (error.response?.data?.message) {
         setError(error.response.data.message);
       } else if (error.response?.data?.errors) {

@@ -29,7 +29,7 @@ export default function NavBar({ toggleSignIn }) {
   const [showSignUp, setShowSignUp] = useState(false);
   const [showSignIn, setShowSignIn] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
-  const [referralLink, setReferralLink] = useState('https://dumbucks.com/ref/user123');
+  const [referralLink, setReferralLink] = useState('');
   const [copySuccess, setCopySuccess] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 853);
   const [isSmall, setIsSmall] = useState(window.innerWidth < 800);
@@ -87,6 +87,18 @@ export default function NavBar({ toggleSignIn }) {
   ];
 
   useEffect(() => {
+  
+
+    // If URL contains an invite code like /ref/uqbL83atxuNQpHzd, save the code to localStorage
+    try {
+      const match = location.pathname.match(/^\/ref\/([^\/\?#]+)/i);
+      if (match && match[1]) {
+        localStorage.setItem('invite', match[1]);
+      }
+    } catch (e) {
+      console.error('Failed to parse/save invite code from URL', e);
+    }
+
     if (!navLinksRef.current) return;
     const activeIdx = navLinks.findIndex(link => location.pathname.startsWith(link.to));
     const activeLink = navLinksRef.current[activeIdx];
@@ -102,7 +114,16 @@ export default function NavBar({ toggleSignIn }) {
   const closeMenu = () => setMenuOpen(false);
 
   const openMobileRewardsMenu = (e) => {
-    e.preventDefault();
+    // e.preventDefault();
+    console.log('da')
+       https.post('/invite/create')
+      .then((res) => {
+        console.log(res.data);
+        setReferralLink(`https://dumbucks.com/ref/${res.data.invitation.token}`);
+      })
+      .catch(err => {
+        console.error('Failed to generate new link:', err);
+      });
     setMobileRewardsOpen(true);
   };
   const closeMobileRewardsMenu = () => setMobileRewardsOpen(false);
@@ -135,8 +156,17 @@ export default function NavBar({ toggleSignIn }) {
   };
 
   const generateNewLink = () => {
-    const randomString = Math.random().toString(36).substring(2, 8);
-    setReferralLink(`http://dumbucks.com/ref/${randomString}`);
+    // const randomString = Math.random().toString(36).substring(2, 8);
+    https.post('/invite/create')
+      .then((res) => {
+        console.log(res.data.invitation.token);
+        setReferralLink(`https://dumbucks.com/ref/${res.data.invitation.token}`);
+      })
+      .catch(err => {
+        console.error('Failed to generate new link:', err);
+      });
+
+    
   };
 
   const showFakeLead = localStorage.getItem('btn-Live-Lead') == 'false' ? false : true;
@@ -183,6 +213,28 @@ export default function NavBar({ toggleSignIn }) {
       try { pusher.unsubscribe(channelName); pusher.disconnect(); } catch (_) {}
     };
   }, [isAuthenticated, user?.id]);
+
+  // When a user logs in, if there's an invite code saved in localStorage, register it with the API
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    try {
+      const inviteCode = localStorage.getItem('invite');
+      if (!inviteCode) return;
+
+      https.post('/invite/register', { invite: inviteCode })
+        .then((res) => {
+          // If the server responds with HTTP 200, remove the invite code from storage
+          if (res && (res.status === 200 || (res.data && res.data.status === 200))) {
+            localStorage.removeItem('invite');
+          }
+        })
+        .catch(err => {
+          console.error('Failed to register invite code:', err);
+        });
+    } catch (e) {
+      console.error('Error while sending invite code:', e);
+    }
+  }, [isAuthenticated]);
 
   // ربط Pusher مثل FakeLead
   useEffect(() => {
@@ -381,7 +433,7 @@ export default function NavBar({ toggleSignIn }) {
                     <span className="refresh-icon"><img src={icon} alt="" /></span>
                     <span className="balance-value">${parseFloat(userWallet || 0).toFixed(2)}</span>
                   </button>       
-                  <div className="profile-avatar-main cart_dark_model">
+                  <Link to="/profile" className="profile-avatar-main cart_dark_model">
                     {userImage ? (
                       <img src={userImage} alt="profile" className="profile-avatar" />
                     ) : (
@@ -394,7 +446,7 @@ export default function NavBar({ toggleSignIn }) {
                         </div>
                       </>
                     )}
-                  </div>
+                  </Link>
 
                   {/* Notifications */}
                   <div className="notifications-wrapper" ref={notifDropdownRef}>

@@ -46,6 +46,26 @@ function App() {
 }
 
 function AppContent() {
+  // حفظ invite_code من URL في localStorage عند أول تحميل
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const inviteParam = urlParams.get('invite');
+    if (inviteParam) {
+      // إذا كان inviteParam رابط كامل (https://api.dumbucks.com/invite/XXXX)
+      let code = '';
+      try {
+        const url = new URL(inviteParam);
+        const parts = url.pathname.split('/');
+        code = parts[parts.length - 1];
+      } catch {
+        // إذا لم يكن رابط كامل، اعتبره كود مباشر
+        code = inviteParam;
+      }
+      if (code) {
+        localStorage.setItem('invite_code', code);
+      }
+    }
+  }, []);
   const loading = useSyncExternalStore(loadingManager.subscribe, loadingManager.isVisible);
   const [online, setOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const location = useLocation();

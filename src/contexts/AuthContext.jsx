@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
     // تجنب multiple calls
     if (authChecked) return;
 
-    console.log('🔍 Checking auth status via cookies...');
+    // console.log('🔍 Checking auth status via cookies...');
     setLoading(true);
 
     try {
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
         setUser(null);
       }
     } catch (error) {
-      console.error('❌ Auth check failed');
+      // console.error('❌ Auth check failed');
       setIsAuthenticated(false);
       setUser(null);
     } finally {

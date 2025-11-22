@@ -25,6 +25,7 @@ import Trustpilot from '../Trustpilot/Trustpilot';
 import AboutSlider from '../AboutSlider/AboutSlider';
 import AskedHome from '../AskedHome/AskedHome';
 import HomeVideo from '../HomeVideo/HomeVideo';
+import { useParams } from "react-router-dom";
 
 export default function Home() {
   const { isAuthenticated } = useAuth();
@@ -44,13 +45,16 @@ export default function Home() {
     onClose: null
   });
 
+  const { id } = useParams();
+  // console.log('🚀 Route param id:', id);
+  localStorage.setItem('referral_id', id || '');
    
 
   // Setup modal handler
   useEffect(() => {
   
     const showModal = (modalData) => {
-      console.log('🎯 showModal called with:', modalData);
+      // console.log('🎯 showModal called with:', modalData);
       setModalState({
         isOpen: true,
         ...modalData

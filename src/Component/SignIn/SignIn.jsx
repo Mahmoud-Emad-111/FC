@@ -70,7 +70,7 @@ export default function SignIn({ toggleSignIn }) {
         setTimeout(async () => {
           try {
             await login(true); // انتظار الكوكيز
-            window.location.href = '/Earn';
+            window.location.href = '/Profile';
           } catch (error) {
             console.error('❌ Failed to update auth context after login');
             // إعادة توجيه حتى لو فشل تحديث الـ context
