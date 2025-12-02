@@ -9,6 +9,38 @@ export const setGlobalModalHandler = (handler) => {
   console.log('setGlobalModalHandler called with:', typeof handler);
   globalModalHandler = handler;
   console.log('Modal handler set. Current type:', typeof globalModalHandler);
+  // If a pending modal payload was stored before handler registration, show it now
+  try {
+    const stored = sessionStorage.getItem('pending_modal_payload');
+    if (stored) {
+      const payload = JSON.parse(stored);
+      if (globalModalHandler && typeof globalModalHandler === 'function') {
+        globalModalHandler({
+          ...payload,
+          onClose: () => {
+            try { sessionStorage.removeItem('pending_modal_payload'); } catch (e){}
+            if (payload.onClose) payload.onClose();
+          }
+        });
+      }
+    }
+  } catch (e) {
+    console.error('Error showing stored pending modal payload', e);
+  }
+};
+
+// Programmatic show: attempt to show modal via handler or persist payload
+export const showGlobalModal = (opts) => {
+  try {
+    if (globalModalHandler && typeof globalModalHandler === 'function') {
+      globalModalHandler(opts);
+    } else {
+      // fallback: store payload so it will be shown once handler registers
+      sessionStorage.setItem('pending_modal_payload', JSON.stringify(opts));
+    }
+  } catch (e) {
+    console.error('showGlobalModal error', e);
+  }
 };
 
 const https = axios.create({
@@ -54,6 +86,43 @@ https.interceptors.request.use(
 https.interceptors.response.use(
   response => {
     loadingManager.hide(); // Hide loader on successful response
+
+    try {
+      const data = response?.data;
+      const accountStatus = data?.account_status;
+      const suspendedReason = data?.suspended_reason;
+
+      // Case 1: backend returns structured account_status (preferred)
+      if (data && accountStatus && accountStatus === 'pending') {
+        const payload = {
+          type: 'pending',
+          title: 'Account Suspended',
+          message: suspendedReason || 'Your account has been temporarily disabled due to country change or offer availability. Please contact support.'
+        };
+        if (globalModalHandler && typeof globalModalHandler === 'function') {
+          globalModalHandler({ ...payload, onClose: () => { console.log('Pending modal closed by user'); } });
+        } else {
+          try { sessionStorage.setItem('pending_modal_payload', JSON.stringify(payload)); console.log('Saved pending modal payload to sessionStorage'); } catch (e) { console.error('Failed to save pending modal payload', e); }
+        }
+      }
+
+      // Case 2: Some endpoints return a 200 with { status: 'error', error_type: 'account_pending' }
+      if (data && (data.status === 'error' || data.status === 'failed') && data.error_type === 'account_pending') {
+        const payload = {
+          type: 'pending',
+          title: 'Account Pending',
+          message: data.message || 'Your account is pending approval. Please wait for admin approval.'
+        };
+        if (globalModalHandler && typeof globalModalHandler === 'function') {
+          globalModalHandler({ ...payload, onClose: () => { console.log('Pending modal closed by user'); } });
+        } else {
+          try { sessionStorage.setItem('pending_modal_payload', JSON.stringify(payload)); console.log('Saved pending modal payload to sessionStorage (from error-type)'); } catch (e) { console.error('Failed to save pending modal payload', e); }
+        }
+      }
+    } catch (e) {
+      console.error('Error handling account_status in response interceptor', e);
+    }
+
     return response;
   },
   async (error) => {

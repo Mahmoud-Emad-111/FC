@@ -11,6 +11,7 @@ import image8 from '../../Assets/partners/clickwall.png';
 import image9 from '../../Assets/partners/adspiritmedia.png';
 import image10 from '../../Assets/partners/notik.png';
 import image11 from '../../Assets/partners/excentiv.png';
+import image12 from '../../Assets/partners/as.png';
 import { Link } from 'react-router-dom';
 import { FaStar, FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import { FaTimes } from 'react-icons/fa';
@@ -172,7 +173,7 @@ export default function OfferPartners() {
       frameborder="0" src={`https://prizesloot.net/iframe?app_id=187&user_id${userId}`}/>
 
     },
-         {
+    {
       image:'https://adswedmedia.com/asset/storage/photos/logo-img.png',
       title:"adswedmedia",
       link:'https://adswedmedia.com',
@@ -180,6 +181,26 @@ export default function OfferPartners() {
       glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
       frameborder="0" src={`https://adswedmedia.com/offer/Lx8Ac8/${userId}`}/>
+
+    },
+    {
+      image:'https://asmwall.com/framework/public/packages/adscend/images/logo.svg',
+      title:"Asmwall",
+      link:'https://asmwall.com',
+      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+      iframe: <iframe src={`https://asmwall.com/adwall/publisher/116600/profile/20056?subid1=${userId}`} allow="camera https://asmwall.com;" frameborder="0" allowfullscreen></iframe>
+
+
+    },
+    {
+      image:'https://torox.io/images/logo_torox_hd.png',
+      title:"Torox",
+      link:'https://torox.io',
+      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+      iframe: <iframe src={`https://torox.io/ifr/show/30622/${userId}/16113`} allow="camera https://asmwall.com;" frameborder="0" allowfullscreen></iframe>
+
 
     },
   //  {
@@ -216,7 +237,9 @@ export default function OfferPartners() {
    Gleamads: 0, 
    Notike: 0, 
    Offery: 0, 
-   Admantium: 0 
+   Admantium: 0,
+   Asmwall:0,
+   Torox:0
  };
  const items = useMemo(() => partners.map(p => ({
    ...p,

@@ -71,12 +71,16 @@ export default function SignUp({ toggleSignUp }) {
     try {
       // Check for invite code in localStorage
       const inviteCode = localStorage.getItem('invite_code');
+      // Try to detect country code from browser locale (e.g. en-US -> US)
+      const locale = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : null;
+      const detectedCountry = locale && locale.includes('-') ? locale.split('-')[1] : null;
       const payload = {
         name: form.name,
         email: form.email,
         password: form.password,
         password_confirmation: form.confirmPassword
       };
+      if (detectedCountry) payload.country_code = detectedCountry;
       if (inviteCode) payload.invite_code = inviteCode;
 
       const response = await https.post('/user/Register', payload);
@@ -106,11 +110,19 @@ export default function SignUp({ toggleSignUp }) {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = "https://api.dumbucks.com/api/auth/google/redirect";
+    const locale = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : null;
+    const detectedCountry = locale && locale.includes('-') ? locale.split('-')[1] : null;
+    const url = new URL("https://api.dumbucks.com/api/auth/google/redirect");
+    if (detectedCountry) url.searchParams.set('country_code', detectedCountry);
+    window.location.href = url.toString();
   };
 
   const handleFacebookLogin = () => {
-    window.location.href = "https://api.dumbucks.com/api/auth/facebook/redirect";
+    const locale = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : null;
+    const detectedCountry = locale && locale.includes('-') ? locale.split('-')[1] : null;
+    const url = new URL("https://api.dumbucks.com/api/auth/facebook/redirect");
+    if (detectedCountry) url.searchParams.set('country_code', detectedCountry);
+    window.location.href = url.toString();
   };
 
   return (

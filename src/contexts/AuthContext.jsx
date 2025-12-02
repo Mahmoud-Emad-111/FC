@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import https from '../Component/https';
+import https, { showGlobalModal } from '../Component/https';
 
 const AuthContext = createContext();
 
@@ -33,6 +33,14 @@ export const AuthProvider = ({ children }) => {
       }
       if (res.data.status === 'success') {
         setUser(res.data.data);
+        // If account is pending, show modal immediately
+        if (res.data.data && res.data.data.status === 'pending') {
+          showGlobalModal({
+            type: 'pending',
+            title: 'The account has been temporarily disabled.',
+            message: res.data.data.suspended_reason || 'Your account has been temporarily disabled due to country change or offer availability. Please contact support.'
+          });
+        }
         setIsAuthenticated(true);
       } else {
         setIsAuthenticated(false);

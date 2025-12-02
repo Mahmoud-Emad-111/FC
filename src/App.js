@@ -23,6 +23,8 @@ import Bonuses from './Component/Bonuses/Bonuses';
 import NotFound from './Component/NotFound/NotFound';
 import Loading from './Component/Loading/Loading';
 import Leaderboard from './Component/Leaderboard/Leaderboard';
+import AlertModal from './Component/Modal/AlertModal';
+import { setGlobalModalHandler } from './Component/https';
 
 function HomeWrapper() {
   const { isAuthenticated } = useAuth();
@@ -69,6 +71,7 @@ function AppContent() {
   const loading = useSyncExternalStore(loadingManager.subscribe, loadingManager.isVisible);
   const [online, setOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const location = useLocation();
+  const [modal, setModal] = useState({ isOpen: false, type: null, title: '', message: '', onClose: null });
 
   useEffect(() => {
     // Show loader on route change
@@ -95,8 +98,31 @@ function AppContent() {
     };
   }, []);
 
+  // Register global modal handler for https
+  useEffect(() => {
+    setGlobalModalHandler((opts) => {
+      setModal({
+        isOpen: true,
+        type: opts.type || 'info',
+        title: opts.title || '',
+        message: opts.message || '',
+        onClose: () => {
+          setModal((m) => ({ ...m, isOpen: false }));
+          if (typeof opts.onClose === 'function') opts.onClose();
+        }
+      });
+    });
+  }, []);
+
   return (
     <div className="App">
+      <AlertModal
+        isOpen={modal.isOpen}
+        type={modal.type}
+        title={modal.title}
+        message={modal.message}
+        onClose={modal.onClose}
+      />
       {loading && <Loading />}
       {!online && (
         <div className="offline-overlay" role="alert" aria-live="assertive">
