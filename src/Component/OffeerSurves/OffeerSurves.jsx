@@ -97,6 +97,18 @@ export default function OffeerSurves() {
   const isDraggingRef = useRef(false);
 
   const [activePartner, setActivePartner] = useState(null);
+  const [blockedModal, setBlockedModal] = useState({ open: false, message: '' });
+
+  const resolveClientCountry = async () => {
+    try {
+      const res = await fetch('https://ipwho.is/');
+      if (!res.ok) return null;
+      const json = await res.json();
+      return (json?.country_code || json?.country || '')?.toString()?.toUpperCase() || null;
+    } catch (err) {
+      return null;
+    }
+  };
 
   // Level system
   const { user } = useAuth();
@@ -193,7 +205,7 @@ export default function OffeerSurves() {
             <div key={index} className="partner-item">
               <a
                 href={item.link}
-                onClick={(e) => {
+                onClick={async (e) => {
                   if (isDraggingRef.current) {
                     e.preventDefault();
                     return;
@@ -204,6 +216,12 @@ export default function OffeerSurves() {
                     return;
                   }
                   e.preventDefault();
+                  const clientCountry = await resolveClientCountry();
+                  const userCountry = (user?.country_code || '')?.toString()?.toUpperCase() || null;
+                  if (userCountry && clientCountry && userCountry !== clientCountry) {
+                    setBlockedModal({ open: true, message: `Your account country is ${userCountry} but your current location appears to be ${clientCountry}. Disable VPN or connect from your country to open this partner.` });
+                    return;
+                  }
                   setActivePartner(item);
                 }}
                 className={`partner-link ${userLevel < (item.level || 0) ? 'locked' : ''}`}
@@ -252,8 +270,14 @@ export default function OffeerSurves() {
                   <a
                     className="partner-external"
                     href="#"
-                    onClick={(e) => {
+                    onClick={async (e) => {
                       e.preventDefault();
+                      const clientCountry = await resolveClientCountry();
+                      const userCountry = (user?.country_code || '')?.toString()?.toUpperCase() || null;
+                      if (userCountry && clientCountry && userCountry !== clientCountry) {
+                        setBlockedModal({ open: true, message: `Your account country is ${userCountry} but your current location appears to be ${clientCountry}. Disable VPN or connect from your country to open this partner.` });
+                        return;
+                      }
                       const iframeSrc = activePartner.iframe ? activePartner.iframe.props.src : activePartner.link;
                       window.open(iframeSrc, '_blank', 'noopener,noreferrer');
                     }}
@@ -286,6 +310,28 @@ export default function OffeerSurves() {
               </div>
             </div>
 
+          </div>
+        </div>
+      )}
+      {blockedModal.open && (
+        <div className="partner-modal-overlay" onClick={() => setBlockedModal({ open: false, message: '' })}>
+          <div className="partner-modal-container" onClick={(e) => e.stopPropagation()}>
+            <header className="partner-modal-header">
+              <div className="partner-left">
+                <div className="partner-meta">
+                  <h3 style={{ margin: 0 }}>Location mismatch</h3>
+                </div>
+              </div>
+              <button className="partner-modal-close" onClick={() => setBlockedModal({ open: false, message: '' })} aria-label="Close">
+                <FaTimes />
+              </button>
+            </header>
+            <div className="partner-modal-body" style={{ padding: 20 }}>
+              <p style={{ color: '#ddd' }}>{blockedModal.message}</p>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
+                <button onClick={() => setBlockedModal({ open: false, message: '' })} style={{ padding: '8px 12px', borderRadius: 6 }}>Close</button>
+              </div>
+            </div>
           </div>
         </div>
       )}

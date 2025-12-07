@@ -158,8 +158,8 @@ https.interceptors.response.use(
           console.log('Showing pending modal via globalModalHandler');
           globalModalHandler({
             type: 'pending',
-            title: 'The account has been temporarily disabled.',
-            message: 'If you dont know the reason, please contact support.',
+            title: "Your account activity shows a recent country change.For security reasons — to prevent fraud, protect our partners, and ensure offer compliance,  your action/rewards are temporarily pending.",
+            message: 'Please confirm your location to resume normal activity.',
             onClose: () => {
               console.log('Pending modal closed');
             }
