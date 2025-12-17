@@ -25,6 +25,47 @@ export default function OfferPartners() {
     const userId = localStorage.getItem('ID') || '1'; // use 1 as default if not found
     const partners=[
         {
+          image:'https://torox.io/images/logo_torox_hd.png',
+          title:"Torox",
+          link:'https://torox.io',
+          bg: 'linear-gradient(160deg, #181818, #202020, rgba(169,77,255,0.12))',
+          glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+          iframe: <iframe src={`https://torox.io/ifr/show/30622/${userId}/16113`} allow="camera https://asmwall.com;" frameborder="0" allowfullscreen></iframe>
+
+
+        },
+    {
+      image:'https://asmwall.com/framework/public/packages/adscend/images/logo.svg',
+      title:"Adscendmedia",
+      link:'https://asmwall.com',
+      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+      iframe: <iframe src={`https://asmwall.com/adwall/publisher/116600/profile/20056?subid1=${userId}`} allow="camera https://asmwall.com;" frameborder="0" allowfullscreen></iframe>
+
+
+    },
+    {
+      image:'https://files.readme.io/c24493b-small-logo-white.png',
+      title:"Revlum",
+      link:'https://revlum.com',
+      bg: 'linear-gradient(to top, rgb(249 172 22 / 8%), rgba(17, 153, 142, 0.067))',
+      glow: { background: 'linear-gradient(90deg, rgba(249,172,22,0.0), rgba(249,172,22,0.95), rgba(249,172,22,0.0))', boxShadow: '0 0 18px rgba(249,172,22,0.9), 0 0 36px rgba(249,172,22,0.3)' },
+      iframe:<iframe
+      style={{width: '100%', height: '100%', border: 'none'}} 
+      frameborder="0" src={`https://revlum.com/offerwall/q274i7rfzendbuzbfd6m6x8a2a7egl/${userId}`}></iframe>
+
+    },
+    {
+      image:'https://publisher.monlix.com/assets/logo-lsO4ljrR.svg',
+      title:"monlix",
+      link:'https://monlix.com',
+      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+      iframe: <iframe src={`https://offers.monlix.com/?appid=5119&userid=${userId}`} allow="camera https://asmwall.com;" frameborder="0" allowfullscreen></iframe>
+
+
+    },
+        {
             image:image1,
             title:"Mobivortex",
             link:'https://vortexwall.com',
@@ -48,18 +89,18 @@ export default function OfferPartners() {
                   </iframe>,
         },
 
-        {
-          image:image11,
-          title:"Excentiv",
-          link:'https://excentiv.com',
-          bg: 'linear-gradient(160deg,#181818,#202020,rgba(0, 153, 255, 0.20) )',
-          glow: { background: 'linear-gradient( 90deg, rgba(0,153,255,0) 0%, rgba(0,153,255,1) 50%, rgba(0,153,255,0) 100% )', boxShadow: '0 0 12px rgba(0, 153, 255, 0.9), 0 0 24px rgba(0, 153, 255, 0.6)' },
-          iframe:<iframe 
-                    style={{width: '100%', height: '100%', border: 'none'}} 
-                    frameBorder="0" 
-                    src={`https://excentiv.com/offerwall/?userid=${userId}&key=4DsP7EIJZF36BhjWYx5O`}>
-                 </iframe>,  
-        },
+        // {
+        //   image:image11,
+        //   title:"Excentiv",
+        //   link:'https://excentiv.com',
+        //   bg: 'linear-gradient(160deg,#181818,#202020,rgba(0, 153, 255, 0.20) )',
+        //   glow: { background: 'linear-gradient( 90deg, rgba(0,153,255,0) 0%, rgba(0,153,255,1) 50%, rgba(0,153,255,0) 100% )', boxShadow: '0 0 12px rgba(0, 153, 255, 0.9), 0 0 24px rgba(0, 153, 255, 0.6)' },
+        //   iframe:<iframe 
+        //             style={{width: '100%', height: '100%', border: 'none'}} 
+        //             frameBorder="0" 
+        //             src={`https://excentiv.com/offerwall/?userid=${userId}&key=4DsP7EIJZF36BhjWYx5O`}>
+        //          </iframe>,  
+        // },
         {
             image:'https://bitcotasks.com/assets2/img/logo-nobg1.png',
             title:"Bitcotasks",
@@ -68,7 +109,7 @@ export default function OfferPartners() {
             glow: { background: 'linear-gradient(90deg, rgba(249,172,22,0.0), rgba(249,172,22,0.95), rgba(249,172,22,0.0))', boxShadow: '0 0 18px rgba(249,172,22,0.9), 0 0 36px rgba(249,172,22,0.3)' },
             iframe:<iframe
             style={{width: '100%', height: '100%', border: 'none'}} 
-            frameborder="0" src={`https://bitcotasks.com//offerwall/x0d8ss4ufq0yp1w64gh5b4ghd75f2v/${userId}`}></iframe>
+            frameborder="0" src={`https://bitcotasks.com//offerwall/yh2m1wwk4989u58jehawb8nh3geacz/${userId}`}></iframe>
 
         },
         // {
@@ -86,7 +127,7 @@ export default function OfferPartners() {
             link:'https://wow.pubscale.com',
             bg: 'linear-gradient( 160deg, #181818,    #202020,   rgba(51, 204, 255, 0.20)  )',
             glow: { background: 'linear-gradient( 90deg, rgba(51,204,255,0) 0%, rgba(51,204,255,1) 50%, rgba(51,204,255,0) 100% )', boxShadow: '0 0 12px rgba(51, 204, 255, 0.9), 0 0 24px rgba(51, 204, 255, 0.6)' },
-            iframe:<iframe id="pubscale-wow-iframe" src={`https://wow.pubscale.com?app_id=27027313&user_id=${userId}`}></iframe>
+            iframe:<iframe id="pubscale-wow-iframe" src={`https://wow.pubscale.com?app_id=62937926&user_id=${userId}`}></iframe>
         },
         {
             image:image4,
@@ -103,7 +144,7 @@ export default function OfferPartners() {
 
       {
       image:image10,
-      title:"Notike",
+      title:"Notik",
       link:'https://notik.me',
       bg: 'linear-gradient(160deg, #181818, #202020, rgba(0,162,255,0.2))',
   glow: { background: 'linear-gradient( 90deg, rgba(0,162,255,0) 0%, rgba(0,255,180,1) 50%, rgba(0,255,180,0) 100% )', boxShadow: '0 0 12px rgba(0,255,180,0.9), 0 0 24px rgba(0,162,255,0.5)' },
@@ -120,7 +161,7 @@ export default function OfferPartners() {
       link:'https://offery.io',
       bg: 'linear-gradient( 160deg, #181818,   #202020,  rgba(0, 102, 204, 0.20)  )',
   glow: { background: 'linear-gradient( 90deg, rgba(0,102,204,0) 0%, rgba(0,102,204,1) 50%, rgba(0,102,204,0) 100% )', boxShadow: '0 0 12px rgba(0, 102, 204, 0.9), 0 0 24px rgba(0, 102, 204, 0.6)' },
-      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes" frameborder="0" src={`https://offery.io/offerwall/y2xbe5gxhb7lct7k7smfe2zhniw1bd/${userId}`}/>
+      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes" frameborder="0" src={`https://offery.io/offerwall/uwqswobkiw5smjwb1pv9v1hsgyvdtz/${userId}`}/>
 
     },
     {
@@ -133,16 +174,16 @@ export default function OfferPartners() {
        frameborder="0" src={`https://wall.admantium.net/wall?apiKey=68af5129a960b990347717&userId=${userId}`}/>
 
     },
-    {
-      image:image6,
-      title:"admantum",
-      link:'https://www.admantum.com',
-      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
-  glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
-      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
-       frameborder="0" src={`https://www.admantum.com/offers?appid=49243&uid=${userId}`}/>
+  //   {
+  //     image:image6,
+  //     title:"admantum",
+  //     link:'https://www.admantum.com',
+  //     bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+  // glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+  //     iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+  //      frameborder="0" src={`https://www.admantum.com/offers?appid=49243&uid=${userId}`}/>
 
-    },
+  //   },
     {
       image:image9,
       title:"adspiritmedia",
@@ -163,16 +204,16 @@ export default function OfferPartners() {
       frameborder="0" src={`https://revtoo.com/offerwall/fsjf4n8wj6b78ejh2kk9b4l5jwrexf/${userId}`}/>
 
     },
-       {
-      image:'https://www.prizesloot.net/dashboard/assets/images/brand/logo-3.png',
-      title:"prizesloot",
-      link:'https://prizesloot.net',
-      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
-      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
-      iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
-      frameborder="0" src={`https://prizesloot.net/iframe?app_id=187&user_id${userId}`}/>
+    //    {
+    //   image:'https://www.prizesloot.net/dashboard/assets/images/brand/logo-3.png',
+    //   title:"prizesloot",
+    //   link:'https://prizesloot.net',
+    //   bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
+    //   glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
+    //   iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
+    //   frameborder="0" src={`https://prizesloot.net/iframe?app_id=187&user_id${userId}`}/>
 
-    },
+    // },
     {
       image:'https://adswedmedia.com/asset/storage/photos/logo-img.png',
       title:"adswedmedia",
@@ -181,26 +222,6 @@ export default function OfferPartners() {
       glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
       iframe: <iframe   style={{width: '100%', height: '100%', border: 'none'}}  scrolling="yes"
       frameborder="0" src={`https://adswedmedia.com/offer/Lx8Ac8/${userId}`}/>
-
-    },
-    {
-      image:'https://asmwall.com/framework/public/packages/adscend/images/logo.svg',
-      title:"Asmwall",
-      link:'https://asmwall.com',
-      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
-      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
-      iframe: <iframe src={`https://asmwall.com/adwall/publisher/116600/profile/20056?subid1=${userId}`} allow="camera https://asmwall.com;" frameborder="0" allowfullscreen></iframe>
-
-
-    },
-    {
-      image:'https://torox.io/images/logo_torox_hd.png',
-      title:"Torox",
-      link:'https://torox.io',
-      bg: 'linear-gradient( 160deg, #181818,   #202020, rgba(0,109,152, 0.20)  )',
-      glow: { background: 'linear-gradient( 90deg, rgba(0,109,152,0) 0%, rgba(0,109,152,1) 50%, rgba(0,109,152,0) 100% )', boxShadow: '0 0 12px rgba(0,109,152, 0.9), 0 0 24px rgba(0,109,152, 0.6)' },
-      iframe: <iframe src={`https://torox.io/ifr/show/30622/${userId}/16113`} allow="camera https://asmwall.com;" frameborder="0" allowfullscreen></iframe>
-
 
     },
   //  {
@@ -249,11 +270,17 @@ export default function OfferPartners() {
    Bitcotasks: 0, 
    Pubscale: 0, 
    Gleamads: 0, 
-   Notike: 0, 
+   Notik: 0, 
    Offery: 0, 
    Admantium: 0,
+   Admantum: 0,
    Asmwall:0,
-   Torox:0
+   Torox:0,
+   adswedmedia:0,
+   revtoo:0,
+   adspiritmedia:0,
+   Rrevlum:0,
+    monlix:0,
  };
  const items = useMemo(() => partners.map(p => ({
    ...p,

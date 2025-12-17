@@ -56,7 +56,7 @@ export default function OffeerSurves() {
     },
     {
       image: imageNotik,
-      title: 'Notike',
+      title: 'Notik',
       link: 'https://notik.me',
       bg: 'linear-gradient(160deg, #181818, #202020, rgba(0,162,255,0.2))',
       glow: {
