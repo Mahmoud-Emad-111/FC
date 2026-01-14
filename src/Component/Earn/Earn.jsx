@@ -11,6 +11,7 @@ import OffeerSurves from "../OffeerSurves/OffeerSurves";
 import Footer from '../Footer/Footer';
 import SEOHead from '../../components/SEO/SEOHead';
 import { seoConfig, structuredDataTemplates } from '../../components/SEO/seoConfig';
+import AlertModal from '../Modal/AlertModal';
 
 import https from "../https";
 import { FaApple, FaChevronLeft, FaChevronRight, FaFire, FaStar } from "react-icons/fa6";
@@ -33,6 +34,12 @@ export default function Earn() {
   const [loading, setLoading] = useState(true);
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [selectedDevice, setSelectedDevice] = useState('all'); // all | PC | Android | iOS
+  const [alertModalCtx, setAlertModalCtx] = useState({
+    isOpen: false,
+    type: 'warning',
+    title: '',
+    message: ''
+  });
 
   const SCROLL_AMOUNT = 460; // مقدار التمرير لكل ضغطة (عدل إذا احتجت)
 
@@ -224,6 +231,15 @@ export default function Earn() {
               setOffers(res.data?.data || []);
           } catch (err) {
               console.error('Error fetching offers (Offery):', err);
+              if (err.response && err.response.status === 403) {
+                // Show warning modal for location mismatch / blocked / pending
+                setAlertModalCtx({
+                  isOpen: true,
+                  type: 'warning',
+                  title: 'Access Restricted',
+                  message: err.response.data?.message || 'Please disable VPN to access offers.'
+                });
+              }
               setOffers([]);
           } finally {
               setLoading(false);
@@ -656,6 +672,13 @@ export default function Earn() {
       <div className="EarnFooter">
         <Footer />
       </div>
+      <AlertModal
+        isOpen={alertModalCtx.isOpen}
+        type={alertModalCtx.type}
+        title={alertModalCtx.title}
+        message={alertModalCtx.message}
+        onClose={() => setAlertModalCtx({ ...alertModalCtx, isOpen: false })}
+      />
     </div>
   )
 }
