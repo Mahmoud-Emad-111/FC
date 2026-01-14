@@ -66,6 +66,11 @@ export default function SignIn({ toggleSignIn }) {
       if (response.data.status === 'success') {
         console.log('🎉 Login successful!');
 
+        // Save token as fallback for cookies
+        if (response.data.token) {
+            localStorage.setItem('auth_token', response.data.token);
+        }
+
         // انتظار حفظ الكوكيز ثم تحديث الـ auth context
         setTimeout(async () => {
           try {
@@ -160,6 +165,10 @@ export default function SignIn({ toggleSignIn }) {
       });
 
       if (response.data.status === 'success') {
+        // Save token if returned verifyOtp (it returns token)
+        if (response.data.token) {
+            localStorage.setItem('auth_token', response.data.token);
+        }
         setShowOtpVerification(false);
         setShowNewPassword(true);
         setForgotMessage('');

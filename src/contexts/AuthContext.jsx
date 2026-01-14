@@ -93,6 +93,7 @@ export const AuthProvider = ({ children }) => {
     } finally {
       setIsAuthenticated(false);
       setUser(null);
+      localStorage.removeItem('auth_token'); // Clear fallback token
       setAuthChecked(false); // إعادة تعيين للسماح بـ auth check جديد
       console.log('✅ Logout completed');
     }

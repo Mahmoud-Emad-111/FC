@@ -175,6 +175,13 @@ https.interceptors.response.use(
 );
 
 const getTokenFromCookies = () => {
+  // 1. Try LocalStorage (Panic Backup for Localhost/Cross-Domain)
+  const localToken = localStorage.getItem('auth_token');
+  if (localToken) {
+    console.log('🍪 Found auth_token in localStorage');
+    return localToken;
+  }
+
   console.log('🍪 All cookies:', document.cookie);
 
   if (!document.cookie) {
